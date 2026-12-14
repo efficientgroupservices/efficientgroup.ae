@@ -14,7 +14,7 @@ export const site = {
   whatsapp: '971529086662',
   email: 'info@efficientgroup.ae',
   address: {
-    street: 'Office No. 209, Al Qusais 2, Near Al Tawar Center',
+    street: 'Office No. 209, Arzoo Building, Al Qusais 2, Near Al Tawar Center',
     locality: 'Dubai',
     region: 'Dubai',
     country: 'AE',
