@@ -1,0 +1,320 @@
+[
+ {
+  "id": 2078,
+  "title": "Dark Contact",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-phone",
+    "required": true
+   },
+   {
+    "type": "text",
+    "name": "your-website",
+    "required": false
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<div class=\"row\">\n<div class=\"col-sm-6\">[text* your-name placeholder \"Name\"]</div> \n<div class=\"col-sm-6\">[email* your-email placeholder \"E-Mail\"]</div>\n<div class=\"col-sm-6\">[text* your-phone placeholder \"Phone Number\"]</div>\n<div class=\"col-sm-6\">[text your-website placeholder \"Your Website\"]</div>\n<div class=\"col-sm-12\">[textarea your-message placeholder \"Your Message Here\"]</div>\n<div class=\"form-button col-sm-12\">\n  <p class=\"submit-btn\">[submit \"Submit Now\"]</p>\n</div>\n</div>",
+  "send_to": "xyz@rstheme.com",
+  "subject": "Reobiz - Multipurpose Business WordPress Theme \"[your-subject]\"",
+  "used_on": [
+   "/uae-visa-services/",
+   "/biz-solutions/",
+   "/business-setup/",
+   "/onepage/",
+   "/partners/",
+   "/contact/",
+   "/about/",
+   "/"
+  ]
+ },
+ {
+  "id": 2097,
+  "title": "Main Contact",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-phone",
+    "required": true
+   },
+   {
+    "type": "text",
+    "name": "your-website",
+    "required": false
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<div class=\"row\">\n<div class=\"col-sm-6\"><label for=\"name\">Enter your name</label>[text* your-name placeholder \"Enter your name\"]</div> \n<div class=\"col-sm-6\"><label for=\"name\">Enter your email</label>[email* your-email placeholder \"Enter your email\"]</div>\n<div class=\"col-sm-6\"><label for=\"name\">Enter Phone Number</label>[text* your-phone placeholder \"Enter phone number\"]</div>\n<div class=\"col-sm-6\"><label for=\"name\">Enter your website</label>[text your-website placeholder \"Enter your website\"]</div>\n<div class=\"col-sm-12\"><label for=\"name\">Enter your message</label>[textarea your-message placeholder \"Enter your message\"]</div>\n<div class=\"form-button col-sm-12\">\n  <p class=\"submit-btn\">[submit \"Submit Now\"]</p>\n</div>\n</div>",
+  "send_to": "xyz@rstheme.com",
+  "subject": "Reobiz - Multipurpose Business WordPress Theme \"[your-subject]\"",
+  "used_on": []
+ },
+ {
+  "id": 7609,
+  "title": "FAQ",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-phone",
+    "required": true
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<div class=\"row\">\n<div class=\"col-sm-12\">[text* your-name placeholder \"Name\"]</div> \n<div class=\"col-sm-12\">[email* your-email placeholder \"E-Mail\"]</div>\n<div class=\"col-sm-12\">[text* your-phone placeholder \"Phone Number\"]</div>\n<div class=\"col-sm-12\">[textarea your-message placeholder \"Enter Query Here\"]</div>\n<div class=\"form-button col-sm-12\">\n  <p class=\"submit-btn\">[submit \"Submit Now\"]</p>\n</div>\n</div>",
+  "send_to": "xyz@rstheme.com",
+  "subject": "Reobiz - Multipurpose Business WordPress Theme \"[your-subject]\"",
+  "used_on": [
+   "/faq/"
+  ]
+ },
+ {
+  "id": 8065,
+  "title": "Quick Contact (Insurance)",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "select*",
+    "name": "insurancetype",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-employment",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "annual-income",
+    "required": true
+   }
+  ],
+  "template": "<div class=\"row\">\n<div class=\"col-sm-12\"><label for=\"name\">Enter Your Name</label>[text* your-name placeholder \"Enter Your Name\"]</div> \n<div class=\"col-sm-12\"><label for=\"name\">Enter Your Email</label>[email* your-email placeholder \"Enter Your Email\"]</div>\n<div class=\"col-sm-12\"><label for=\"name\">Type of Insurance</label> [select* insurancetype include_blank \"Health Insurance\" \"Car Insurance\" \"Home Insurance\" \"Business Insurance\" \"Life Insurance\" \"Travel Insurance\"]</div>\n<div class=\"col-sm-12\"><label for=\"name\">Your Employment</label>[text* your-employment placeholder \"Your Employment\"]</div>\n<div class=\"col-sm-12\"><label for=\"name\">Annual Income</label>[text* annual-income placeholder \"Annual Income\"]</div>\n\n<div class=\"form-button col-sm-12\">\n  <p class=\"submit-btn\">[submit \"Get Quote Now\"]</p>\n</div>\n</div>",
+  "send_to": "xyz@rstheme.com",
+  "subject": "Reobiz - Multipurpose Business WordPress Theme \"[your-subject]\"",
+  "used_on": []
+ },
+ {
+  "id": 11966,
+  "title": "Contact form 1",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-subject",
+    "required": true
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<label> Your name\n    [text* your-name autocomplete:name] </label>\n\n<label> Your email\n    [email* your-email autocomplete:email] </label>\n\n<label> Subject\n    [text* your-subject] </label>\n\n<label> Your message (optional)\n    [textarea your-message] </label>\n\n[submit \"Submit\"]",
+  "send_to": "[_site_admin_email]",
+  "subject": "[_site_title] \"[your-subject]\"",
+  "used_on": [
+   "/contact/"
+  ]
+ },
+ {
+  "id": 12040,
+  "title": "Website SEO",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "website-url",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   }
+  ],
+  "template": "<div class=\"row\">\n<div class=\"col-sm-5\">[text* website-url placeholder \"Name\"]</div> \n<div class=\"col-sm-5\">[email* your-email placeholder \"E-Mail\"]</div>\n<div class=\"form-button col-lg-2\">\n  <span class=\"submit-btn\">[submit \"Submit Now\"]</span>\n</div>\n</div>",
+  "send_to": "xyz@rstheme.com",
+  "subject": "Reobiz - Multipurpose Business WordPress Theme \"[your-subject]\"",
+  "used_on": []
+ },
+ {
+  "id": 13438,
+  "title": "Contact form 1",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text",
+    "name": "your-subject",
+    "required": false
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<label> Your Name (required)\n    [text* your-name] </label>\n\n<label> Your Email (required)\n    [email* your-email] </label>\n\n<label> Subject\n    [text your-subject] </label>\n\n<label> Your Message\n    [textarea your-message] </label>\n\n[submit \"Send\"]",
+  "send_to": "xyz@rstheme.com",
+  "subject": "Reobiz - Multipurpose Business WordPress Theme \"[your-subject]\"",
+  "used_on": []
+ },
+ {
+  "id": 13713,
+  "title": "Contact form 1",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-subject",
+    "required": true
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<label> Your name\n    [text* your-name autocomplete:name] </label>\n\n<label> Your email\n    [email* your-email autocomplete:email] </label>\n\n<label> Subject\n    [text* your-subject] </label>\n\n<label> Your message (optional)\n    [textarea your-message] </label>\n\n[submit \"Submit\"]",
+  "send_to": "[_site_admin_email]",
+  "subject": "[_site_title] \"[your-subject]\"",
+  "used_on": []
+ },
+ {
+  "id": 14667,
+  "title": "Contact form 1",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-subject",
+    "required": true
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<label> Your name\n    [text* your-name autocomplete:name] </label>\n\n<label> Your email\n    [email* your-email autocomplete:email] </label>\n\n<label> Subject\n    [text* your-subject] </label>\n\n<label> Your message (optional)\n    [textarea your-message] </label>\n\n[submit \"Submit\"]",
+  "send_to": "[_site_admin_email]",
+  "subject": "[_site_title] \"[your-subject]\"",
+  "used_on": []
+ },
+ {
+  "id": 14680,
+  "title": "Contact form 1",
+  "fields": [
+   {
+    "type": "text*",
+    "name": "your-name",
+    "required": true
+   },
+   {
+    "type": "email*",
+    "name": "your-email",
+    "required": true
+   },
+   {
+    "type": "text*",
+    "name": "your-subject",
+    "required": true
+   },
+   {
+    "type": "textarea",
+    "name": "your-message",
+    "required": false
+   }
+  ],
+  "template": "<label> Your name\n    [text* your-name autocomplete:name] </label>\n\n<label> Your email\n    [email* your-email autocomplete:email] </label>\n\n<label> Subject\n    [text* your-subject] </label>\n\n<label> Your message (optional)\n    [textarea your-message] </label>\n\n[submit \"Submit\"]",
+  "send_to": "[_site_admin_email]",
+  "subject": "[_site_title] \"[your-subject]\"",
+  "used_on": []
+ }
+]

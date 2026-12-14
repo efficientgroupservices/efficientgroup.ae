@@ -1,0 +1,67 @@
+{
+ "name": "Efficient Group of Companies",
+ "tagline": "",
+ "url": "https://efficientgroup.ae",
+ "language": "en_US",
+ "permalinks": {
+  "posts": "/%year%/%monthnum%/%day%/%postname%/",
+  "categories": "/category/%slug%/",
+  "tags": "/tag/%slug%/",
+  "trailing_slash": true
+ },
+ "front_page": {
+  "id": 13439,
+  "path": "/"
+ },
+ "blog_page": {
+  "id": 13529,
+  "path": "/blog/"
+ },
+ "site_icon": {
+  "id": 44215,
+  "url": "https://efficientgroup.ae/wp-content/uploads/2023/09/TikTok-4.png",
+  "path": "/wp-content/uploads/2023/09/TikTok-4.png",
+  "alt": "",
+  "width": 500,
+  "height": 500
+ },
+ "email": "info@efficientgroup.ae",
+ "contact_details_found_on_pages": [
+  {
+   "label": "Phone Number",
+   "value": "+971529086662"
+  },
+  {
+   "label": "Email Address",
+   "value": "info@efficientgroup.ae"
+  },
+  {
+   "label": "Office Address",
+   "value": "Sharjah Islamic Building , Office No. 209, Al Qusais 2, Near Al Tawar Center. Dubai, UAE"
+  }
+ ],
+ "addresses_found_on_pages": [
+  "Arzoo Building, Office No.209 Floor No. 2 Al Qusais 2, Near Al Tawar Center, P.O.Box 20835, Dubai, UAE"
+ ],
+ "seo_defaults": {
+  "title_template": "{title} - Efficient Group of Companies",
+  "separator": "-",
+  "home_title": "Efficient Group of Companies",
+  "post_description_from": "excerpt (first ~160 chars)",
+  "page_description_from": "content (first ~160 chars)"
+ },
+ "archives": [
+  {
+   "path": "/events/",
+   "title": "Events - Efficient Group of Companies",
+   "description": ""
+  },
+  {
+   "path": "/web-stories/",
+   "title": "Stories - Efficient Group of Companies",
+   "description": ""
+  }
+ ],
+ "old_theme": "reobiz",
+ "woocommerce_installed": true
+}

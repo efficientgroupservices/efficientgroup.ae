@@ -1,0 +1,287 @@
+[
+ {
+  "id": 1926,
+  "type": "testimonials",
+  "slug": "monty-moni",
+  "path": "/testimonials/monty-moni/",
+  "url": "https://efficientgroup.ae/testimonials/monty-moni/",
+  "title": "Monty Moni",
+  "date": "2020-04-12T07:21:57",
+  "modified": "2020-04-12T07:21:57",
+  "author": "admin",
+  "excerpt": "",
+  "featured_image": {
+   "id": 1890,
+   "url": "https://efficientgroup.ae/wp-content/uploads/2019/10/5-2-1.jpg",
+   "path": "/wp-content/uploads/2019/10/5-2-1.jpg",
+   "alt": "",
+   "width": 130,
+   "height": 130
+  },
+  "categories": [],
+  "tags": [],
+  "taxonomies": {
+   "testimonial-category": [
+    {
+     "name": "Business",
+     "slug": "business",
+     "path": "/testimonial-category/business/"
+    }
+   ]
+  },
+  "parent_id": null,
+  "menu_order": 0,
+  "template": null,
+  "is_front_page": false,
+  "is_posts_page": false,
+  "content_source": "post_content",
+  "content_html": "<p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.</p>",
+  "word_count": 30,
+  "seo": {
+   "title": "Monty Moni - Efficient Group of Companies",
+   "description": "Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.",
+   "canonical": "https://efficientgroup.ae/testimonials/monty-moni/",
+   "robots": {
+    "noindex": false,
+    "nofollow": false
+   },
+   "focus_keyphrase": null,
+   "og": {
+    "title": null,
+    "description": null,
+    "image": null
+   },
+   "custom_title_template": null,
+   "custom_description_template": null
+  },
+  "theme_demo_content_found": []
+ },
+ {
+  "id": 1925,
+  "type": "testimonials",
+  "slug": "mike-hotten",
+  "path": "/testimonials/mike-hotten/",
+  "url": "https://efficientgroup.ae/testimonials/mike-hotten/",
+  "title": "Mike Hotten",
+  "date": "2020-04-12T07:20:55",
+  "modified": "2020-04-12T07:20:55",
+  "author": "admin",
+  "excerpt": "",
+  "featured_image": {
+   "id": 1889,
+   "url": "https://efficientgroup.ae/wp-content/uploads/2019/10/4-2-1.jpg",
+   "path": "/wp-content/uploads/2019/10/4-2-1.jpg",
+   "alt": "",
+   "width": 130,
+   "height": 130
+  },
+  "categories": [],
+  "tags": [],
+  "taxonomies": {
+   "testimonial-category": [
+    {
+     "name": "Business",
+     "slug": "business",
+     "path": "/testimonial-category/business/"
+    }
+   ]
+  },
+  "parent_id": null,
+  "menu_order": 0,
+  "template": null,
+  "is_front_page": false,
+  "is_posts_page": false,
+  "content_source": "post_content",
+  "content_html": "<p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.</p>",
+  "word_count": 30,
+  "seo": {
+   "title": "Mike Hotten - Efficient Group of Companies",
+   "description": "Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.",
+   "canonical": "https://efficientgroup.ae/testimonials/mike-hotten/",
+   "robots": {
+    "noindex": false,
+    "nofollow": false
+   },
+   "focus_keyphrase": null,
+   "og": {
+    "title": null,
+    "description": null,
+    "image": null
+   },
+   "custom_title_template": null,
+   "custom_description_template": null
+  },
+  "theme_demo_content_found": []
+ },
+ {
+  "id": 1924,
+  "type": "testimonials",
+  "slug": "john-bhai",
+  "path": "/testimonials/john-bhai/",
+  "url": "https://efficientgroup.ae/testimonials/john-bhai/",
+  "title": "John Bhai",
+  "date": "2020-04-12T07:19:59",
+  "modified": "2020-04-12T07:19:59",
+  "author": "admin",
+  "excerpt": "",
+  "featured_image": {
+   "id": 1888,
+   "url": "https://efficientgroup.ae/wp-content/uploads/2019/10/3-2-1.jpg",
+   "path": "/wp-content/uploads/2019/10/3-2-1.jpg",
+   "alt": "",
+   "width": 130,
+   "height": 130
+  },
+  "categories": [],
+  "tags": [],
+  "taxonomies": {
+   "testimonial-category": [
+    {
+     "name": "Business",
+     "slug": "business",
+     "path": "/testimonial-category/business/"
+    }
+   ]
+  },
+  "parent_id": null,
+  "menu_order": 0,
+  "template": null,
+  "is_front_page": false,
+  "is_posts_page": false,
+  "content_source": "post_content",
+  "content_html": "<p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.</p>",
+  "word_count": 30,
+  "seo": {
+   "title": "John Bhai - Efficient Group of Companies",
+   "description": "Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.",
+   "canonical": "https://efficientgroup.ae/testimonials/john-bhai/",
+   "robots": {
+    "noindex": false,
+    "nofollow": false
+   },
+   "focus_keyphrase": null,
+   "og": {
+    "title": null,
+    "description": null,
+    "image": null
+   },
+   "custom_title_template": null,
+   "custom_description_template": null
+  },
+  "theme_demo_content_found": []
+ },
+ {
+  "id": 1923,
+  "type": "testimonials",
+  "slug": "jorina-bibi",
+  "path": "/testimonials/jorina-bibi/",
+  "url": "https://efficientgroup.ae/testimonials/jorina-bibi/",
+  "title": "Jorina Bibi",
+  "date": "2020-04-12T07:17:01",
+  "modified": "2020-04-12T07:17:01",
+  "author": "admin",
+  "excerpt": "",
+  "featured_image": {
+   "id": 1887,
+   "url": "https://efficientgroup.ae/wp-content/uploads/2019/10/2-3-1.jpg",
+   "path": "/wp-content/uploads/2019/10/2-3-1.jpg",
+   "alt": "",
+   "width": 130,
+   "height": 130
+  },
+  "categories": [],
+  "tags": [],
+  "taxonomies": {
+   "testimonial-category": [
+    {
+     "name": "Business",
+     "slug": "business",
+     "path": "/testimonial-category/business/"
+    }
+   ]
+  },
+  "parent_id": null,
+  "menu_order": 0,
+  "template": null,
+  "is_front_page": false,
+  "is_posts_page": false,
+  "content_source": "post_content",
+  "content_html": "<p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.</p>",
+  "word_count": 30,
+  "seo": {
+   "title": "Jorina Bibi - Efficient Group of Companies",
+   "description": "Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.",
+   "canonical": "https://efficientgroup.ae/testimonials/jorina-bibi/",
+   "robots": {
+    "noindex": false,
+    "nofollow": false
+   },
+   "focus_keyphrase": null,
+   "og": {
+    "title": null,
+    "description": null,
+    "image": null
+   },
+   "custom_title_template": null,
+   "custom_description_template": null
+  },
+  "theme_demo_content_found": []
+ },
+ {
+  "id": 1922,
+  "type": "testimonials",
+  "slug": "delu-beta",
+  "path": "/testimonials/delu-beta/",
+  "url": "https://efficientgroup.ae/testimonials/delu-beta/",
+  "title": "Delu Beta",
+  "date": "2020-04-12T07:16:08",
+  "modified": "2020-04-12T07:16:08",
+  "author": "admin",
+  "excerpt": "",
+  "featured_image": {
+   "id": 1886,
+   "url": "https://efficientgroup.ae/wp-content/uploads/2019/10/1-2-1.jpg",
+   "path": "/wp-content/uploads/2019/10/1-2-1.jpg",
+   "alt": "",
+   "width": 130,
+   "height": 130
+  },
+  "categories": [],
+  "tags": [],
+  "taxonomies": {
+   "testimonial-category": [
+    {
+     "name": "Business",
+     "slug": "business",
+     "path": "/testimonial-category/business/"
+    }
+   ]
+  },
+  "parent_id": null,
+  "menu_order": 0,
+  "template": null,
+  "is_front_page": false,
+  "is_posts_page": false,
+  "content_source": "post_content",
+  "content_html": "<p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.</p>",
+  "word_count": 30,
+  "seo": {
+   "title": "Delu Beta - Efficient Group of Companies",
+   "description": "Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway.",
+   "canonical": "https://efficientgroup.ae/testimonials/delu-beta/",
+   "robots": {
+    "noindex": false,
+    "nofollow": false
+   },
+   "focus_keyphrase": null,
+   "og": {
+    "title": null,
+    "description": null,
+    "image": null
+   },
+   "custom_title_template": null,
+   "custom_description_template": null
+  },
+  "theme_demo_content_found": []
+ }
+]

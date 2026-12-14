@@ -1,0 +1,54 @@
+# efficientgroup.ae: Next.js website
+
+This is the new efficientgroup.ae website, built with Next.js 15 (App Router), TypeScript and Tailwind CSS 4.
+It replaces the WordPress site. Every URL stays exactly the same, so existing Google rankings are kept.
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env.local      # optional settings, see below
+npm run dev                     # http://localhost:3000
+npm run build && npm start      # production
+```
+
+## Settings (`.env.local`)
+
+| Variable | What it does |
+| --- | --- |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | Your AdSense publisher ID (`ca-pub-…`). While it is empty, ads are switched off and no empty ad boxes are shown. |
+| `NEXT_PUBLIC_SHOW_AD_PLACEHOLDERS` | `1` shows grey "Advertisement" boxes where the ads will go. Use it for design previews only. |
+| `NEXT_PUBLIC_NEWSLETTER_ACTION` | The form URL from Mailchimp, Brevo or another email tool. The newsletter box stays hidden until this is set. |
+
+Business details (phone, email, address, social links, team, reviews) are all in `src/lib/site.ts`.
+
+## Project layout
+
+```
+data/                    Content exported from the WordPress database (pages, posts, SEO, menus, media, redirects)
+src/app/                 Routes (page.tsx = homepage)
+src/components/          Header, Footer, AdSlot, PostCard, Newsletter, Skyline, JsonLd …
+src/lib/content.ts       Reads the data/ JSON files
+src/lib/nav.ts           Main menu (built from the WordPress menu) and footer links
+src/lib/schema.ts        Structured data (JSON-LD) for Google and AI assistants
+src/lib/site.ts          Business details and settings
+```
+
+## Images
+
+The WordPress uploads must keep their paths. Download every file listed in `image-urls-to-download.txt` (from the export) into
+`public/wp-content/uploads/…` with the same folder structure. Old image URLs indexed by Google Images will then keep working.
+
+`public/images/about-temp.jpg` was cut from the design mockup and is low resolution. Replace it with the real photo.
+
+## Status
+
+- [x] Design system: header with mega menus, footer, trust bar, service cards, CTA banners, AdSense slots
+- [x] Homepage, matching the approved design (hero without a person, as requested)
+- [x] `/services/` hub page linking to every service and visa page
+- [x] Same title, description and canonical as the live site; Organization and WebSite JSON-LD
+- [x] The 53 old-slug 301 redirects; `trailingSlash: true`
+- [ ] Page templates: service page, visa page, blog post, blog list, category/tag, contact, about, FAQ
+- [ ] `sitemap.xml`, `robots.txt` (allowing GPTBot, ClaudeBot, PerplexityBot, Google-Extended), `llms.txt`
+- [ ] Script that checks all 309 old URLs against the new build before launch
+- [ ] Real logo, team photos and social links

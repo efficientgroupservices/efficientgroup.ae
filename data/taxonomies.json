@@ -1,0 +1,1139 @@
+{
+ "category": [
+  {
+   "id": 1,
+   "name": "Uncategorized",
+   "slug": "uncategorized",
+   "path": "/category/uncategorized/",
+   "url": "https://efficientgroup.ae/category/uncategorized/",
+   "description": "",
+   "parent_id": null,
+   "count": 39,
+   "seo": {
+    "title": "Uncategorized - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/uncategorized/"
+   }
+  },
+  {
+   "id": 74,
+   "name": "Pro Services",
+   "slug": "pro-services",
+   "path": "/category/pro-services/",
+   "url": "https://efficientgroup.ae/category/pro-services/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Pro Services - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/pro-services/"
+   }
+  },
+  {
+   "id": 76,
+   "name": "Visit Visa Dubai",
+   "slug": "visit-visa-dubai",
+   "path": "/category/visit-visa-dubai/",
+   "url": "https://efficientgroup.ae/category/visit-visa-dubai/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Visit Visa Dubai - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/visit-visa-dubai/"
+   }
+  },
+  {
+   "id": 77,
+   "name": "International Visa",
+   "slug": "international-visa",
+   "path": "/category/international-visa/",
+   "url": "https://efficientgroup.ae/category/international-visa/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "International Visa - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/international-visa/"
+   }
+  },
+  {
+   "id": 78,
+   "name": "Business Services",
+   "slug": "business-services",
+   "path": "/category/business-services/",
+   "url": "https://efficientgroup.ae/category/business-services/",
+   "description": "",
+   "parent_id": null,
+   "count": 26,
+   "seo": {
+    "title": "Business Services - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/business-services/"
+   }
+  },
+  {
+   "id": 79,
+   "name": "Absconding and Fine",
+   "slug": "absconding-and-fine",
+   "path": "/category/absconding-and-fine/",
+   "url": "https://efficientgroup.ae/category/absconding-and-fine/",
+   "description": "",
+   "parent_id": null,
+   "count": 4,
+   "seo": {
+    "title": "Absconding and Fine - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/absconding-and-fine/"
+   }
+  },
+  {
+   "id": 80,
+   "name": "Manpower Services",
+   "slug": "manpower-services",
+   "path": "/category/manpower-services/",
+   "url": "https://efficientgroup.ae/category/manpower-services/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Manpower Services - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/manpower-services/"
+   }
+  },
+  {
+   "id": 81,
+   "name": "Travel and Tourism",
+   "slug": "travel-and-tourism",
+   "path": "/category/travel-and-tourism/",
+   "url": "https://efficientgroup.ae/category/travel-and-tourism/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Travel and Tourism - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/travel-and-tourism/"
+   }
+  },
+  {
+   "id": 82,
+   "name": "Jobs",
+   "slug": "jobs",
+   "path": "/category/jobs/",
+   "url": "https://efficientgroup.ae/category/jobs/",
+   "description": "",
+   "parent_id": null,
+   "count": 2,
+   "seo": {
+    "title": "Jobs - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/jobs/"
+   }
+  },
+  {
+   "id": 83,
+   "name": "2 Year Residency Visa",
+   "slug": "2-year-residency-visa",
+   "path": "/category/2-year-residency-visa/",
+   "url": "https://efficientgroup.ae/category/2-year-residency-visa/",
+   "description": "",
+   "parent_id": null,
+   "count": 7,
+   "seo": {
+    "title": "2 Year Residency Visa - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/2-year-residency-visa/"
+   }
+  },
+  {
+   "id": 84,
+   "name": "Dubai Information",
+   "slug": "dubai-information",
+   "path": "/category/dubai-information/",
+   "url": "https://efficientgroup.ae/category/dubai-information/",
+   "description": "",
+   "parent_id": null,
+   "count": 35,
+   "seo": {
+    "title": "Dubai Information - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/dubai-information/"
+   }
+  },
+  {
+   "id": 85,
+   "name": "Dubai Laws",
+   "slug": "dubai-laws",
+   "path": "/category/dubai-laws/",
+   "url": "https://efficientgroup.ae/category/dubai-laws/",
+   "description": "",
+   "parent_id": null,
+   "count": 6,
+   "seo": {
+    "title": "Dubai Laws - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/dubai-laws/"
+   }
+  },
+  {
+   "id": 86,
+   "name": "UAE Government News",
+   "slug": "uae-government-news",
+   "path": "/category/uae-government-news/",
+   "url": "https://efficientgroup.ae/category/uae-government-news/",
+   "description": "",
+   "parent_id": null,
+   "count": 9,
+   "seo": {
+    "title": "UAE Government News - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/category/uae-government-news/"
+   }
+  }
+ ],
+ "post_tag": [
+  {
+   "id": 28,
+   "name": "business",
+   "slug": "business",
+   "path": "/tag/business/",
+   "url": "https://efficientgroup.ae/tag/business/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "business - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/business/"
+   }
+  },
+  {
+   "id": 29,
+   "name": "creative",
+   "slug": "creative",
+   "path": "/tag/creative/",
+   "url": "https://efficientgroup.ae/tag/creative/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "creative - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/creative/"
+   }
+  },
+  {
+   "id": 30,
+   "name": "finance",
+   "slug": "finance",
+   "path": "/tag/finance/",
+   "url": "https://efficientgroup.ae/tag/finance/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "finance - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/finance/"
+   }
+  },
+  {
+   "id": 31,
+   "name": "technology",
+   "slug": "technology",
+   "path": "/tag/technology/",
+   "url": "https://efficientgroup.ae/tag/technology/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "technology - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/technology/"
+   }
+  },
+  {
+   "id": 95,
+   "name": "Compliance Corner",
+   "slug": "compliance-corner",
+   "path": "/tag/compliance-corner/",
+   "url": "https://efficientgroup.ae/tag/compliance-corner/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Compliance Corner - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/compliance-corner/"
+   }
+  },
+  {
+   "id": 96,
+   "name": "UAE firm",
+   "slug": "uae-firm",
+   "path": "/tag/uae-firm/",
+   "url": "https://efficientgroup.ae/tag/uae-firm/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "UAE firm - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/uae-firm/"
+   }
+  },
+  {
+   "id": 97,
+   "name": "GCC countries",
+   "slug": "gcc-countries",
+   "path": "/tag/gcc-countries/",
+   "url": "https://efficientgroup.ae/tag/gcc-countries/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "GCC countries - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/gcc-countries/"
+   }
+  },
+  {
+   "id": 98,
+   "name": "If you’re in the UAE or planning to visit",
+   "slug": "if-youre-in-the-uae-or-planning-to-visit",
+   "path": "/tag/if-youre-in-the-uae-or-planning-to-visit/",
+   "url": "https://efficientgroup.ae/tag/if-youre-in-the-uae-or-planning-to-visit/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "If you’re in the UAE or planning to visit - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/if-youre-in-the-uae-or-planning-to-visit/"
+   }
+  },
+  {
+   "id": 99,
+   "name": "it's important to keep track of your visa status to ensure you comply with local regulations. Fortunately",
+   "slug": "its-important-to-keep-track-of-your-visa-status-to-ensure-you-comply-with-local-regulations-fortunately",
+   "path": "/tag/its-important-to-keep-track-of-your-visa-status-to-ensure-you-comply-with-local-regulations-fortunately/",
+   "url": "https://efficientgroup.ae/tag/its-important-to-keep-track-of-your-visa-status-to-ensure-you-comply-with-local-regulations-fortunately/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "it's important to keep track of your visa status to ensure you comply with local regulations. Fortunately - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/its-important-to-keep-track-of-your-visa-status-to-ensure-you-comply-with-local-regulations-fortunately/"
+   }
+  },
+  {
+   "id": 100,
+   "name": "check visa status uae",
+   "slug": "check-visa-status-uae",
+   "path": "/tag/check-visa-status-uae/",
+   "url": "https://efficientgroup.ae/tag/check-visa-status-uae/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "check visa status uae - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/check-visa-status-uae/"
+   }
+  },
+  {
+   "id": 101,
+   "name": "Dubai Visa Status Check",
+   "slug": "dubai-visa-status-check",
+   "path": "/tag/dubai-visa-status-check/",
+   "url": "https://efficientgroup.ae/tag/dubai-visa-status-check/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Dubai Visa Status Check - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/dubai-visa-status-check/"
+   }
+  },
+  {
+   "id": 102,
+   "name": "How to Check Your Traffic Fines",
+   "slug": "how-to-check-your-traffic-fines",
+   "path": "/tag/how-to-check-your-traffic-fines/",
+   "url": "https://efficientgroup.ae/tag/how-to-check-your-traffic-fines/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "How to Check Your Traffic Fines - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/how-to-check-your-traffic-fines/"
+   }
+  },
+  {
+   "id": 103,
+   "name": "Check Etisalat Balance",
+   "slug": "check-etisalat-balance",
+   "path": "/tag/check-etisalat-balance/",
+   "url": "https://efficientgroup.ae/tag/check-etisalat-balance/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Check Etisalat Balance - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/check-etisalat-balance/"
+   }
+  },
+  {
+   "id": 104,
+   "name": "How to Check Visa Status",
+   "slug": "how-to-check-visa-status",
+   "path": "/tag/how-to-check-visa-status/",
+   "url": "https://efficientgroup.ae/tag/how-to-check-visa-status/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "How to Check Visa Status - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/how-to-check-visa-status/"
+   }
+  },
+  {
+   "id": 105,
+   "name": "How to Check NOL Card Balance: A Step-by-Step Guide",
+   "slug": "how-to-check-nol-card-balance-a-step-by-step-guide",
+   "path": "/tag/how-to-check-nol-card-balance-a-step-by-step-guide/",
+   "url": "https://efficientgroup.ae/tag/how-to-check-nol-card-balance-a-step-by-step-guide/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "How to Check NOL Card Balance: A Step-by-Step Guide - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/how-to-check-nol-card-balance-a-step-by-step-guide/"
+   }
+  },
+  {
+   "id": 106,
+   "name": "How to Check NOL Card Balance",
+   "slug": "how-to-check-nol-card-balance",
+   "path": "/tag/how-to-check-nol-card-balance/",
+   "url": "https://efficientgroup.ae/tag/how-to-check-nol-card-balance/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "How to Check NOL Card Balance - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/how-to-check-nol-card-balance/"
+   }
+  },
+  {
+   "id": 107,
+   "name": "iPhone 15 Pro Max",
+   "slug": "iphone-15-pro-max",
+   "path": "/tag/iphone-15-pro-max/",
+   "url": "https://efficientgroup.ae/tag/iphone-15-pro-max/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "iPhone 15 Pro Max - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/iphone-15-pro-max/"
+   }
+  },
+  {
+   "id": 108,
+   "name": "iPhone 16 UAE",
+   "slug": "iphone-16-uae",
+   "path": "/tag/iphone-16-uae/",
+   "url": "https://efficientgroup.ae/tag/iphone-16-uae/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "iPhone 16 UAE - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/iphone-16-uae/"
+   }
+  },
+  {
+   "id": 109,
+   "name": "visa free countries for uae residents",
+   "slug": "visa-free-countries-for-uae-residents",
+   "path": "/tag/visa-free-countries-for-uae-residents/",
+   "url": "https://efficientgroup.ae/tag/visa-free-countries-for-uae-residents/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "visa free countries for uae residents - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/visa-free-countries-for-uae-residents/"
+   }
+  },
+  {
+   "id": 110,
+   "name": "Online Jobs in UAE",
+   "slug": "online-jobs-in-uae",
+   "path": "/tag/online-jobs-in-uae/",
+   "url": "https://efficientgroup.ae/tag/online-jobs-in-uae/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Online Jobs in UAE - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/online-jobs-in-uae/"
+   }
+  },
+  {
+   "id": 111,
+   "name": "Jobs in Dubai",
+   "slug": "jobs-in-dubai",
+   "path": "/tag/jobs-in-dubai/",
+   "url": "https://efficientgroup.ae/tag/jobs-in-dubai/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Jobs in Dubai - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/jobs-in-dubai/"
+   }
+  },
+  {
+   "id": 112,
+   "name": "etisalat quick pay",
+   "slug": "etisalat-quick-pay",
+   "path": "/tag/etisalat-quick-pay/",
+   "url": "https://efficientgroup.ae/tag/etisalat-quick-pay/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "etisalat quick pay - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/etisalat-quick-pay/"
+   }
+  },
+  {
+   "id": 113,
+   "name": "Du Quick Pay",
+   "slug": "du-quick-pay",
+   "path": "/tag/du-quick-pay/",
+   "url": "https://efficientgroup.ae/tag/du-quick-pay/",
+   "description": "",
+   "parent_id": null,
+   "count": 2,
+   "seo": {
+    "title": "Du Quick Pay - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/du-quick-pay/"
+   }
+  },
+  {
+   "id": 114,
+   "name": "dubai world trade centre",
+   "slug": "dubai-world-trade-centre",
+   "path": "/tag/dubai-world-trade-centre/",
+   "url": "https://efficientgroup.ae/tag/dubai-world-trade-centre/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "dubai world trade centre - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/dubai-world-trade-centre/"
+   }
+  },
+  {
+   "id": 115,
+   "name": "NOL Card Recharge Online",
+   "slug": "nol-card-recharge-online",
+   "path": "/tag/nol-card-recharge-online/",
+   "url": "https://efficientgroup.ae/tag/nol-card-recharge-online/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "NOL Card Recharge Online - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/nol-card-recharge-online/"
+   }
+  },
+  {
+   "id": 116,
+   "name": "Etisalat",
+   "slug": "etisalat",
+   "path": "/tag/etisalat/",
+   "url": "https://efficientgroup.ae/tag/etisalat/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Etisalat - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/etisalat/"
+   }
+  },
+  {
+   "id": 117,
+   "name": "Manpower Supply",
+   "slug": "manpower-supply",
+   "path": "/tag/manpower-supply/",
+   "url": "https://efficientgroup.ae/tag/manpower-supply/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Manpower Supply - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/manpower-supply/"
+   }
+  },
+  {
+   "id": 118,
+   "name": "Pro Services",
+   "slug": "pro-services",
+   "path": "/tag/pro-services/",
+   "url": "https://efficientgroup.ae/tag/pro-services/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Pro Services - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/pro-services/"
+   }
+  },
+  {
+   "id": 119,
+   "name": "Business Setup in the UAE: A Comprehensive Guide to Starting and Expanding Your Enterprise",
+   "slug": "business-setup-in-the-uae-a-comprehensive-guide-to-starting-and-expanding-your-enterprise",
+   "path": "/tag/business-setup-in-the-uae-a-comprehensive-guide-to-starting-and-expanding-your-enterprise/",
+   "url": "https://efficientgroup.ae/tag/business-setup-in-the-uae-a-comprehensive-guide-to-starting-and-expanding-your-enterprise/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Business Setup in the UAE: A Comprehensive Guide to Starting and Expanding Your Enterprise - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/business-setup-in-the-uae-a-comprehensive-guide-to-starting-and-expanding-your-enterprise/"
+   }
+  },
+  {
+   "id": 120,
+   "name": "Business Setup in UAE",
+   "slug": "business-setup-in-uae",
+   "path": "/tag/business-setup-in-uae/",
+   "url": "https://efficientgroup.ae/tag/business-setup-in-uae/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Business Setup in UAE - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/business-setup-in-uae/"
+   }
+  },
+  {
+   "id": 121,
+   "name": "Business Setup in the UAE",
+   "slug": "business-setup-in-the-uae",
+   "path": "/tag/business-setup-in-the-uae/",
+   "url": "https://efficientgroup.ae/tag/business-setup-in-the-uae/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Business Setup in the UAE - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/business-setup-in-the-uae/"
+   }
+  },
+  {
+   "id": 122,
+   "name": "Golden Visa Requirements",
+   "slug": "golden-visa-requirements",
+   "path": "/tag/golden-visa-requirements/",
+   "url": "https://efficientgroup.ae/tag/golden-visa-requirements/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Golden Visa Requirements - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/golden-visa-requirements/"
+   }
+  },
+  {
+   "id": 123,
+   "name": "Golden Visa",
+   "slug": "golden-visa",
+   "path": "/tag/golden-visa/",
+   "url": "https://efficientgroup.ae/tag/golden-visa/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Golden Visa - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/golden-visa/"
+   }
+  },
+  {
+   "id": 124,
+   "name": "Business Village",
+   "slug": "business-village",
+   "path": "/tag/business-village/",
+   "url": "https://efficientgroup.ae/tag/business-village/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Business Village - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/business-village/"
+   }
+  },
+  {
+   "id": 125,
+   "name": "document clearing services",
+   "slug": "document-clearing-services",
+   "path": "/tag/document-clearing-services/",
+   "url": "https://efficientgroup.ae/tag/document-clearing-services/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "document clearing services - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/document-clearing-services/"
+   }
+  },
+  {
+   "id": 126,
+   "name": "VAT Services",
+   "slug": "vat-services",
+   "path": "/tag/vat-services/",
+   "url": "https://efficientgroup.ae/tag/vat-services/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "VAT Services - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/vat-services/"
+   }
+  },
+  {
+   "id": 127,
+   "name": "Consultation Services",
+   "slug": "consultation-services",
+   "path": "/tag/consultation-services/",
+   "url": "https://efficientgroup.ae/tag/consultation-services/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Consultation Services - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/consultation-services/"
+   }
+  },
+  {
+   "id": 128,
+   "name": "National Day Celebrations",
+   "slug": "national-day-celebrations",
+   "path": "/tag/national-day-celebrations/",
+   "url": "https://efficientgroup.ae/tag/national-day-celebrations/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "National Day Celebrations - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/national-day-celebrations/"
+   }
+  },
+  {
+   "id": 129,
+   "name": "Expo City Dubai: Major Developments and the Future of Global Innovation",
+   "slug": "expo-city-dubai-major-developments-and-the-future-of-global-innovation",
+   "path": "/tag/expo-city-dubai-major-developments-and-the-future-of-global-innovation/",
+   "url": "https://efficientgroup.ae/tag/expo-city-dubai-major-developments-and-the-future-of-global-innovation/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Expo City Dubai: Major Developments and the Future of Global Innovation - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/expo-city-dubai-major-developments-and-the-future-of-global-innovation/"
+   }
+  },
+  {
+   "id": 130,
+   "name": "Foreign Trade",
+   "slug": "foreign-trade",
+   "path": "/tag/foreign-trade/",
+   "url": "https://efficientgroup.ae/tag/foreign-trade/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Foreign Trade - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/tag/foreign-trade/"
+   }
+  }
+ ],
+ "portfolio-category": [
+  {
+   "id": 34,
+   "name": "Business",
+   "slug": "business",
+   "path": "/portfolio-category/business/",
+   "url": "https://efficientgroup.ae/portfolio-category/business/",
+   "description": "",
+   "parent_id": null,
+   "count": 2,
+   "seo": {
+    "title": "Business - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/business/"
+   }
+  },
+  {
+   "id": 37,
+   "name": "Business Advice",
+   "slug": "business-advice",
+   "path": "/portfolio-category/business-advice/",
+   "url": "https://efficientgroup.ae/portfolio-category/business-advice/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Business Advice - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/business-advice/"
+   }
+  },
+  {
+   "id": 40,
+   "name": "Consulting",
+   "slug": "consulting",
+   "path": "/portfolio-category/consulting/",
+   "url": "https://efficientgroup.ae/portfolio-category/consulting/",
+   "description": "",
+   "parent_id": null,
+   "count": 2,
+   "seo": {
+    "title": "Consulting - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/consulting/"
+   }
+  },
+  {
+   "id": 41,
+   "name": "Crimenal Law",
+   "slug": "crimenal-law",
+   "path": "/portfolio-category/crimenal-law/",
+   "url": "https://efficientgroup.ae/portfolio-category/crimenal-law/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Crimenal Law - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/crimenal-law/"
+   }
+  },
+  {
+   "id": 42,
+   "name": "Data",
+   "slug": "data",
+   "path": "/portfolio-category/data/",
+   "url": "https://efficientgroup.ae/portfolio-category/data/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Data - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/data/"
+   }
+  },
+  {
+   "id": 43,
+   "name": "Digital Agency",
+   "slug": "digital-agency",
+   "path": "/portfolio-category/digital-agency/",
+   "url": "https://efficientgroup.ae/portfolio-category/digital-agency/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Digital Agency - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/digital-agency/"
+   }
+  },
+  {
+   "id": 44,
+   "name": "Digital Marketing",
+   "slug": "digital-marketing",
+   "path": "/portfolio-category/digital-marketing/",
+   "url": "https://efficientgroup.ae/portfolio-category/digital-marketing/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Digital Marketing - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/digital-marketing/"
+   }
+  },
+  {
+   "id": 46,
+   "name": "Finance",
+   "slug": "finance",
+   "path": "/portfolio-category/finance/",
+   "url": "https://efficientgroup.ae/portfolio-category/finance/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Finance - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/finance/"
+   }
+  },
+  {
+   "id": 51,
+   "name": "Health Law",
+   "slug": "health-law",
+   "path": "/portfolio-category/health-law/",
+   "url": "https://efficientgroup.ae/portfolio-category/health-law/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Health Law - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/health-law/"
+   }
+  },
+  {
+   "id": 52,
+   "name": "Illustration",
+   "slug": "illustration",
+   "path": "/portfolio-category/illustration/",
+   "url": "https://efficientgroup.ae/portfolio-category/illustration/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Illustration - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/illustration/"
+   }
+  },
+  {
+   "id": 53,
+   "name": "Insurance Law",
+   "slug": "law",
+   "path": "/portfolio-category/law/",
+   "url": "https://efficientgroup.ae/portfolio-category/law/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Insurance Law - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/law/"
+   }
+  },
+  {
+   "id": 54,
+   "name": "IT Technology",
+   "slug": "it-technology",
+   "path": "/portfolio-category/it-technology/",
+   "url": "https://efficientgroup.ae/portfolio-category/it-technology/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "IT Technology - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/it-technology/"
+   }
+  },
+  {
+   "id": 57,
+   "name": "Marketing",
+   "slug": "marketing",
+   "path": "/portfolio-category/marketing/",
+   "url": "https://efficientgroup.ae/portfolio-category/marketing/",
+   "description": "",
+   "parent_id": null,
+   "count": 3,
+   "seo": {
+    "title": "Marketing - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/marketing/"
+   }
+  },
+  {
+   "id": 63,
+   "name": "Strategy",
+   "slug": "strategy",
+   "path": "/portfolio-category/strategy/",
+   "url": "https://efficientgroup.ae/portfolio-category/strategy/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Strategy - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/portfolio-category/strategy/"
+   }
+  }
+ ],
+ "testimonial-category": [
+  {
+   "id": 35,
+   "name": "Business",
+   "slug": "business",
+   "path": "/testimonial-category/business/",
+   "url": "https://efficientgroup.ae/testimonial-category/business/",
+   "description": "",
+   "parent_id": null,
+   "count": 5,
+   "seo": {
+    "title": "Business - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/testimonial-category/business/"
+   }
+  }
+ ],
+ "team-category": [
+  {
+   "id": 36,
+   "name": "Business",
+   "slug": "business",
+   "path": "/team-category/business/",
+   "url": "https://efficientgroup.ae/team-category/business/",
+   "description": "",
+   "parent_id": null,
+   "count": 9,
+   "seo": {
+    "title": "Business - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/team-category/business/"
+   }
+  },
+  {
+   "id": 55,
+   "name": "IT Technology",
+   "slug": "it-technology",
+   "path": "/team-category/it-technology/",
+   "url": "https://efficientgroup.ae/team-category/it-technology/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "IT Technology - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/team-category/it-technology/"
+   }
+  },
+  {
+   "id": 56,
+   "name": "Lawyer",
+   "slug": "lawyer",
+   "path": "/team-category/lawyer/",
+   "url": "https://efficientgroup.ae/team-category/lawyer/",
+   "description": "",
+   "parent_id": null,
+   "count": 0,
+   "seo": {
+    "title": "Lawyer - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/team-category/lawyer/"
+   }
+  }
+ ],
+ "event-category": [
+  {
+   "id": 70,
+   "name": "Digital Marketing",
+   "slug": "digital-marketing",
+   "path": "/event-category/digital-marketing/",
+   "url": "https://efficientgroup.ae/event-category/digital-marketing/",
+   "description": "",
+   "parent_id": null,
+   "count": 1,
+   "seo": {
+    "title": "Digital Marketing - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/event-category/digital-marketing/"
+   }
+  },
+  {
+   "id": 71,
+   "name": "Kids",
+   "slug": "kids",
+   "path": "/event-category/kids/",
+   "url": "https://efficientgroup.ae/event-category/kids/",
+   "description": "",
+   "parent_id": null,
+   "count": 4,
+   "seo": {
+    "title": "Kids - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/event-category/kids/"
+   }
+  },
+  {
+   "id": 72,
+   "name": "Leadership",
+   "slug": "leadership",
+   "path": "/event-category/leadership/",
+   "url": "https://efficientgroup.ae/event-category/leadership/",
+   "description": "",
+   "parent_id": null,
+   "count": 3,
+   "seo": {
+    "title": "Leadership - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/event-category/leadership/"
+   }
+  },
+  {
+   "id": 73,
+   "name": "Technology",
+   "slug": "technology",
+   "path": "/event-category/technology/",
+   "url": "https://efficientgroup.ae/event-category/technology/",
+   "description": "",
+   "parent_id": null,
+   "count": 2,
+   "seo": {
+    "title": "Technology - Efficient Group of Companies",
+    "description": "",
+    "canonical": "https://efficientgroup.ae/event-category/technology/"
+   }
+  }
+ ]
+}
