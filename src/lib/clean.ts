@@ -1,9 +1,33 @@
+import pages from '@data/pages.json';
 import { imageBase } from './site';
 
 // Leftover Reobiz theme demo text that was never replaced on the WordPress site.
 const DEMO = /(lorem ipsum|egestas quis|ullamcorper|at vero eos|john doe|reobiztheme|rstheme|envato|leverage agil|dolor sit amet|consectetur|quis ipsum suspendisse)/i;
+// Filler lines and buttons from the old page builder; every page now has its own clear call-to-action instead.
+const FILLER = /^(what are you waiting for\??|call now!?|whats?app now!?|discover more|read more|learn more|get started)$/i;
 
-/** Turns exported WordPress/Elementor HTML into clean article HTML: drops demo blocks and layout leftovers, fixes links and images. */
+export const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+export const wordCount = (html: string) => (textOf(html) ? textOf(html).split(' ').length : 0);
+
+// "USA VISA" → "USA Visa" for headings, menus and sentences.
+const ACRONYMS: Record<string, string> = { Usa: 'USA', Uae: 'UAE', Uk: 'UK', Id: 'ID', Vat: 'VAT', Pro: 'PRO', Noc: 'NOC', Ded: 'DED', Gcc: 'GCC' };
+export const tidyTitle = (t: string) =>
+  /[A-Z]/.test(t) && t === t.toUpperCase()
+    ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Usa|Uae|Uk|Id|Vat|Pro|Noc|Ded|Gcc)\b/g, (m) => ACRONYMS[m]).replace(/\b(Of|In|And|For|The|To|A)\b/g, (m, _w, i: number) => (i === 0 ? m : m.toLowerCase()))
+    : t;
+
+const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const pageByTitle = new Map((pages as { title: string; path: string }[]).map((p) => [key(p.title), p.path]));
+
+/** "Starting from 1000 Aed" on visa pages → "AED 1,000". */
+export function priceOf(html: string): string | null {
+  const m = html.match(/Starting from\s*([\d,]+)\s*Aed/i);
+  return m ? `AED ${Number(m[1].replace(/,/g, '')).toLocaleString('en-US')}` : null;
+}
+
+const KEEP: Record<string, string[]> = { a: ['href', 'target', 'rel'], img: ['src', 'alt', 'width', 'height'], td: ['colspan', 'rowspan'], th: ['colspan', 'rowspan'] };
+
+/** Turns exported WordPress/Elementor HTML into clean, readable article HTML. */
 export function cleanHtml(html: string, title = ''): string {
   let s = html || '';
   s = s.replace(/<section><\/section>/g, '');
@@ -11,31 +35,62 @@ export function cleanHtml(html: string, title = ''): string {
   s = s.replace(/<div data-form-id="[^"]*">[\s\S]*?<\/div>/g, '');
   s = s.replace(/<ul class="contact">[\s\S]*?<\/ul>/g, '');
   s = s.replace(/<div class="(?:price|cta)">[\s\S]*?<\/div>/g, '');
-  s = s.replace(/<img[^>]*>/g, (m) =>
-    /reobiztheme|rstheme/.test(m) ? '' : m.replace(/\s(?:srcset|sizes)="[^"]*"/g, '').replace('<img', '<img loading="lazy" decoding="async"'),
-  );
-  s = s.replace(/<a class="button"[^>]*>[\s\S]*?<\/a>/g, (m) => (/reobiztheme|href=""|href="#"/.test(m) ? '' : m));
-  s = s.replace(/<div class="card">[\s\S]*?<\/div>/g, (m) => (DEMO.test(m) ? '' : m.replace(/<a href="[^"]*reobiztheme[^"]*">([\s\S]*?)<\/a>/g, '$1')));
-  s = s.replace(/<(p|ul|ol|details|blockquote|figure|h[1-6])\b[^>]*>[\s\S]*?<\/\1>/g, (m) => (DEMO.test(m) ? '' : m));
-  // Every image gets alt text (falls back to the page title) so image search and screen readers can describe it.
-  const alt = title.replace(/"/g, '&quot;');
-  s = s.replace(/<img\b[^>]*>/g, (m) => (/\balt="[^"]+"/.test(m) ? m : m.replace(/\salt=""/, '').replace('<img', `<img alt="${alt}"`)));
-  // Demo links inside text lose the link; real external links open in a new tab.
+  s = s.replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, '');
+
+  // Demo images and demo links go; the words inside a demo link stay.
+  s = s.replace(/<img\b[^>]*>/g, (m) => (/reobiztheme|rstheme/.test(m) ? '' : m));
   s = s.replace(/<a\b[^>]*href="[^"]*(?:reobiztheme|rstheme)[^"]*"[^>]*>([\s\S]*?)<\/a>/g, '$1');
-  s = s.replace(/<a\b(?![^>]*\btarget=)([^>]*href="https?:\/\/(?!(?:www\.)?efficientgroup\.ae)[^"]*"[^>]*)>/g, '<a$1 target="_blank" rel="noopener">');
+  // Old buttons: filler text, dead links and short-links to unknown WhatsApp numbers are removed.
+  s = s.replace(/<a class="button"[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (m, href: string, inner: string) => (!href || href === '#' || /wa\.link|wa\.me/.test(href) || FILLER.test(textOf(inner)) ? '' : m));
+
+  // Cards keep their box; every other wrapper <div> from the page builder is dropped.
+  s = s.replace(/<div class="card">([\s\S]*?)<\/div>/g, '<article data-card>$1</article>');
+  s = s.replace(/<\/?div\b[^>]*>/g, '');
+  // Strip page-builder classes, inline styles and data attributes (some of them made text invisible).
+  s = s.replace(/<([a-z][a-z0-9]*)\b([^>]*)>/gi, (m, tag: string, attrs: string) => {
+    const t = tag.toLowerCase();
+    if (t === 'article' && /data-card/.test(attrs)) return '<article class="card">';
+    const keep = KEEP[t] ?? [];
+    const kept = [...attrs.matchAll(/([a-z-]+)="([^"]*)"/gi)].filter(([, n]) => keep.includes(n.toLowerCase())).map(([, n, v]) => ` ${n}="${v}"`).join('');
+    const button = t === 'a' && /class="button"/.test(attrs) ? ' class="button"' : '';
+    return `<${t}${button}${kept}${/\/\s*$/.test(attrs) ? ' /' : ''}>`;
+  });
+
+  // Demo blocks and filler lines.
+  s = s.replace(/<article class="card">[\s\S]*?<\/article>/g, (m) => (DEMO.test(m) ? '' : m));
+  s = s.replace(/<(p|ul|ol|details|blockquote|figure|h[1-6])\b[^>]*>[\s\S]*?<\/\1>/g, (m) => (DEMO.test(m) || FILLER.test(textOf(m)) ? '' : m));
+
+  // Headings: no shouting capitals, no trailing "!", one clean outline under the page H1.
   s = s.replace(/<h1\b/g, '<h2').replace(/<\/h1>/g, '</h2>');
-  // Keep a clean outline under the page H1: if the content starts its headings at h3 or lower, shift them up.
+  s = s.replace(/<(h[2-6])>([\s\S]*?)<\/\1>/g, (_m, h: string, inner: string) => `<${h}>${/<a\b/.test(inner) ? inner : tidyTitle(textOf(inner)).replace(/\s*!+$/, '')}</${h}>`);
   const levels = [...s.matchAll(/<h([2-6])\b/g)].map((m) => Number(m[1]));
   const top = levels.length ? Math.min(...levels) : 2;
   if (top > 2) s = s.replace(/<(\/?)h([3-6])\b/g, (_m, c: string, n: string) => `<${c}h${Number(n) - (top - 2)}`);
+  // Card titles link to the matching service page.
+  s = s.replace(/(<article class="card">[\s\S]*?<h3>)([\s\S]*?)(<\/h3>)/g, (m, a: string, inner: string, b: string) => {
+    const k = key(textOf(inner));
+    const path = pageByTitle.get(k) ?? pageByTitle.get(k + 'services') ?? pageByTitle.get(k.replace(/services$/, ''));
+    return path ? `${a}<a href="${path}">${tidyTitle(textOf(inner))}</a>${b}` : `${a}${tidyTitle(textOf(inner))}${b}`;
+  });
+
+  // Line breaks: a break in the middle of a sentence becomes a space, a break between sentences a new paragraph.
+  s = s.replace(/<p>([\s\S]*?)<\/p>/g, (_m, inner: string) => `<p>${inner.replace(/\s*<br\s*\/?>\s*(?=[a-z(])/g, ' ').replace(/\s*<br\s*\/?>\s*/g, '</p><p>')}</p>`);
+
+  // Images: lazy loading and alt text; links: internal ones relative, external ones in a new tab.
+  const alt = title.replace(/"/g, '&quot;');
+  s = s.replace(/<img\b([^>]*?)\s*\/?>/g, (_m, attrs: string) => `<img loading="lazy" decoding="async"${/\balt="[^"]+"/.test(attrs) ? attrs : `${attrs.replace(/\salt=""/, '')} alt="${alt}"`} />`);
   s = s.replace(/href="https?:\/\/(?:www\.)?efficientgroup\.ae\//g, 'href="/');
   s = s.replace(/src="https?:\/\/(?:www\.)?efficientgroup\.ae\/wp-content/g, `src="${imageBase}/wp-content`);
-  s = s.replace(/<(p|h[2-6])>(?:\s|&nbsp;|<br\s*\/?>)*<\/\1>/g, '');
-  return s.trim();
-}
+  s = s.replace(/<a\b(?![^>]*\btarget=)([^>]*href="https?:\/\/[^"]*"[^>]*)>/g, '<a$1 target="_blank" rel="noopener">');
 
-export const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
-export const wordCount = (html: string) => (textOf(html) ? textOf(html).split(' ').length : 0);
+  // Empty leftovers.
+  for (let i = 0; i < 3; i++) s = s.replace(/<(p|h[2-6]|li|ul|ol|strong|em|span|a)\b[^>]*>(?:\s|&nbsp;)*<\/\1>/g, '');
+  // Headings left with nothing under them (their section was a slider, form or demo block) are removed.
+  for (let i = 0; i < 4; i++) {
+    s = s.replace(/<h([2-6])>(?:(?!<\/h\1>)[\s\S])*<\/h\1>\s*(?=<h([2-6])>|$)/g, (m, a: string, b?: string) => (!b || Number(b) <= Number(a) ? '' : m));
+  }
+  return s.replace(/\n{3,}/g, '\n\n').trim();
+}
 
 /** Question/answer pairs from <details> blocks, for FAQPage structured data. */
 export function faqsOf(html: string): { q: string; a: string }[] {
@@ -43,12 +98,6 @@ export function faqsOf(html: string): { q: string; a: string }[] {
     .map((m) => ({ q: textOf(m[1]), a: textOf(m[2]) }))
     .filter((f) => f.q && f.a);
 }
-
-// "USA VISA" → "USA Visa" for use inside sentences and menus.
-export const tidyTitle = (t: string) =>
-  t === t.toUpperCase()
-    ? t.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bUsa\b/, 'USA').replace(/\bUae\b/, 'UAE').replace(/\bId\b/, 'ID')
-    : t;
 
 /** Adds an id to every <h2> and returns a table of contents (helps sitelinks, "jump to" results and AI citations). */
 export function withHeadingIds(html: string): { html: string; toc: { id: string; text: string }[] } {
@@ -65,3 +114,7 @@ export function withHeadingIds(html: string): { html: string; toc: { id: string;
   });
   return { html: out, toc };
 }
+
+// Pages that showed another page's article on the old site (the Manpower Supply text was pasted onto these).
+const MANPOWER_PAGES = ['/manpower-supplier-in-uae/'];
+export const hasWrongContent = (path: string, html: string) => /Manpower Supply Services in Dubai/.test(html) && !MANPOWER_PAGES.includes(path);

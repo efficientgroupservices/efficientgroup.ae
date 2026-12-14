@@ -4,7 +4,7 @@ import { ContactSection } from '@/components/ContactSection';
 import { WhatsAppIcon } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
-import { cleanHtml, faqsOf, tidyTitle, wordCount } from '@/lib/clean';
+import { cleanHtml, faqsOf, hasWrongContent, priceOf, tidyTitle, withHeadingIds, wordCount } from '@/lib/clean';
 import type { Entry } from '@/lib/content';
 import { allGroups as groups } from '@/lib/nav';
 import { faqSchema, graph, serviceSchema } from '@/lib/schema';
@@ -21,24 +21,42 @@ const steps = [
 
 export function PageView({ e }: { e: Entry }) {
   const name = tidyTitle(e.title);
-  const html = cleanHtml(e.content_html, e.title);
+  const wrong = hasWrongContent(e.path, e.content_html);
+  const { html, toc } = withHeadingIds(wrong ? '' : cleanHtml(e.content_html, e.title));
   const thin = wordCount(html) < 40;
+  const price = priceOf(e.content_html);
   const isVisa = /-(visa|work-permit)\/$/.test(e.path) || /visa/i.test(e.title);
   const isService = !INFO_PAGES.includes(e.path);
   const isContact = e.path === '/contact/';
   const group = groups.find((g) => g.links.some((l) => l.href === e.path));
   const related = (group?.links ?? groups[0].links).filter((l) => l.href !== e.path).slice(0, 10);
   const faqs = faqsOf(html);
-  const intro = e.seo.description.replace(/^["“]+|["”]+$/g, '');
+  const intro = wrong && e.seo.description.startsWith('Manpower Supply Services') ? '' : e.seo.description.replace(/^["“]+|["”]+$/g, '');
   const wa = isService ? whatsappLink(`Hello Efficient Group, I am interested in ${name}.`) : whatsappLink();
 
   return (
     <>
       <PageHeader
-        title={e.title}
+        title={name}
         image={isVisa ? '/images/passport-visa-stamps.jpg' : undefined}
         crumbs={[{ name: 'Home', path: '/' }, ...(isService ? [{ name: 'Services', path: '/services/' }] : []), { name, path: e.path }]}
-      />
+      >
+        {isService && (
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            {price && (
+              <p className="rounded-lg bg-white/10 px-4 py-2 text-sm backdrop-blur">
+                Starting from <strong className="text-lg">{price}</strong>
+              </p>
+            )}
+            <a href={wa} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-[#15803d] px-5 py-2.5 font-bold text-white hover:bg-[#126c33]">
+              <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
+            </a>
+            <Link href="#contact" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-5 py-2.5 font-bold text-white hover:bg-white/10">
+              Send Enquiry
+            </Link>
+          </div>
+        )}
+      </PageHeader>
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
         <article>
@@ -86,7 +104,7 @@ export function PageView({ e }: { e: Entry }) {
               )}
             </div>
           ) : (
-            <div className="prose-content" dangerouslySetInnerHTML={{ __html: html }} />
+            <div className="prose-content prose-lead [&_h2]:scroll-mt-28" dangerouslySetInnerHTML={{ __html: html }} />
           )}
 
           {isService && (
@@ -116,6 +134,20 @@ export function PageView({ e }: { e: Entry }) {
               Call {site.phone2Display}
             </a>
           </div>
+          {toc.length >= 3 && !thin && (
+            <nav aria-label="On this page" className="rounded-2xl border border-line bg-surface p-6">
+              <h2 className="text-lg font-extrabold text-navy-900">On this page</h2>
+              <ul className="mt-3 space-y-2 text-[0.93rem]">
+                {toc.map((t) => (
+                  <li key={t.id}>
+                    <a href={`#${t.id}`} className="text-ink/85 hover:text-brand-600">
+                      {t.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           <nav aria-label="Related services" className="rounded-2xl border border-line p-6">
             <h2 className="text-lg font-extrabold text-navy-900">{group?.title ?? 'Our Services'}</h2>
             <ul className="mt-3 divide-y divide-line">

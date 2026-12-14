@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getEntry, getPages, getPosts, imageSrc } from '@/lib/content';
-import { tidyTitle } from '@/lib/clean';
+import { hasWrongContent, tidyTitle } from '@/lib/clean';
 import { seoMetadata } from '@/lib/meta';
 import { site } from '@/lib/site';
 import { PageView } from '@/views/PageView';
@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!e) return {};
   if (e.type !== 'post') {
     const name = tidyTitle(e.title);
-    return seoMetadata(e.seo, e.path, {}, `${name} in Dubai, UAE. Contact ${site.name} for requirements, documents, cost and processing time for ${name}. Call or WhatsApp ${site.phoneDisplay}.`);
+    // Pages that showed the Manpower article also carried its text as their description: give them their own.
+    const seo = hasWrongContent(e.path, e.content_html) && e.seo.description.startsWith('Manpower Supply Services') ? { ...e.seo, description: '' } : e.seo;
+    return seoMetadata(seo, e.path, {}, `${name} in Dubai, UAE. Contact ${site.name} for requirements, documents, cost and processing time for ${name}. Call or WhatsApp ${site.phoneDisplay}.`);
   }
   const img = imageSrc(e.featured_image);
   return seoMetadata(e.seo, e.path, { openGraph: { type: 'article', publishedTime: e.date, modifiedTime: e.modified, ...(img ? { images: [img] } : {}) } });
