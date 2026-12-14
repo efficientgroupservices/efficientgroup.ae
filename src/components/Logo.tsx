@@ -14,7 +14,7 @@ export function LogoMark({ className = 'h-11 w-11' }: { className?: string }) {
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Efficient Group of Companies — home">
+    <Link href="/" className="flex items-center gap-2.5">
       <LogoMark />
       <span className="leading-none">
         <span className={`block text-[1.35rem] font-extrabold tracking-tight ${light ? 'text-white' : 'text-navy-900'}`}>Efficient Group</span>

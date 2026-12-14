@@ -54,5 +54,8 @@ Stock photos in `public/images/` are free Unsplash photos (sources in `public/im
 - [x] `sitemap.xml`, `robots.txt` (search and AI crawlers allowed), `llms.txt`, Service/BlogPosting/FAQPage/Breadcrumb JSON-LD
 - [x] 301 redirects for theme demo URLs (teams, portfolios, testimonials, events, shop pages)
 - [x] `python3 scripts/check-urls.py http://localhost:3000` checks all 309 old URLs (currently 252 identical, 57 redirected, 0 problems)
+- [x] RSS at `/feed/`, `llms-full.txt`, security headers, default social image, table of contents on posts, redirects for author/date archives
+- [x] Lighthouse SEO score 100 on home, service, post and blog pages
+- [ ] After launch: run `python3 scripts/indexnow.py`, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools
 - [ ] Copy WordPress uploads into `public/wp-content/uploads/` and set `NEXT_PUBLIC_WP_IMAGE_BASE=` (until then images load from the live WordPress site)
 - [ ] Real logo, team photos and social links

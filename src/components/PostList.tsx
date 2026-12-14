@@ -15,7 +15,7 @@ export function PostList({ title, intro, crumbs, posts, page, pages, basePath }:
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <li key={p.id}>
-              <PostCard post={p} />
+              <PostCard post={p} as="h2" />
             </li>
           ))}
         </ul>

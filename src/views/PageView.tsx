@@ -22,7 +22,7 @@ const steps = [
 
 export function PageView({ e }: { e: Entry }) {
   const name = tidyTitle(e.title);
-  const html = cleanHtml(e.content_html);
+  const html = cleanHtml(e.content_html, e.title);
   const thin = wordCount(html) < 40;
   const isVisa = /-(visa|work-permit)\/$/.test(e.path) || /visa/i.test(e.title);
   const isService = !INFO_PAGES.includes(e.path);
@@ -92,7 +92,7 @@ export function PageView({ e }: { e: Entry }) {
           {isService && (
             <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl bg-brand-50 p-6">
               <p className="flex-1 text-lg font-bold text-navy-900">Need help with {name}? Talk to a consultant today.</p>
-              <a href={wa} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-[#1fa855] px-5 py-3 font-bold text-white hover:bg-[#188f47]">
+              <a href={wa} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-[#15803d] px-5 py-3 font-bold text-white hover:bg-[#126c33]">
                 <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
               </a>
               <Link href="#contact" className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 font-bold text-white hover:bg-brand-500">
@@ -106,7 +106,7 @@ export function PageView({ e }: { e: Entry }) {
           <div className="rounded-2xl bg-navy-900 p-6 text-white">
             <h2 className="text-xl font-extrabold">Free Consultation</h2>
             <p className="mt-2 text-[0.95rem] text-white/85">{isService ? `Speak to our team about ${name}.` : 'Speak to our team.'} We reply quickly on WhatsApp.</p>
-            <a href={wa} target="_blank" rel="noopener" className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-[#1fa855] px-4 py-3 font-bold hover:bg-[#188f47]">
+            <a href={wa} target="_blank" rel="noopener" className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-[#15803d] px-4 py-3 font-bold hover:bg-[#126c33]">
               <WhatsAppIcon className="h-5 w-5" /> WhatsApp Us
             </a>
             <a href={`tel:${site.phone}`} className="mt-2 flex items-center justify-center rounded-lg border border-white/40 px-4 py-3 font-bold hover:bg-white/10">

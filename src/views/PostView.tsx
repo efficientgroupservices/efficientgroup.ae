@@ -6,12 +6,12 @@ import { ContactSection } from '@/components/ContactSection';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { PostCard, formatDate } from '@/components/PostCard';
-import { cleanHtml, faqsOf } from '@/lib/clean';
+import { cleanHtml, faqsOf, withHeadingIds } from '@/lib/clean';
 import { getPosts, imageSrc, type Entry } from '@/lib/content';
 import { articleSchema, faqSchema, graph } from '@/lib/schema';
 
 export function PostView({ e }: { e: Entry }) {
-  const html = cleanHtml(e.content_html);
+  const { html, toc } = withHeadingIds(cleanHtml(e.content_html, e.title));
   const src = imageSrc(e.featured_image);
   const cat = e.categories.find((c) => c.slug !== 'uncategorized');
   const related = getPosts()
@@ -39,7 +39,21 @@ export function PostView({ e }: { e: Entry }) {
             <Image src={src} alt={e.featured_image?.alt || e.title} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
           </div>
         )}
-        <div className="prose-content" dangerouslySetInnerHTML={{ __html: html }} />
+        {toc.length >= 3 && (
+          <nav aria-label="In this article" className="mb-8 rounded-2xl border border-line bg-surface p-6">
+            <h2 className="text-lg font-extrabold text-navy-900">In this article</h2>
+            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[0.97rem]">
+              {toc.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className="text-brand-600 hover:underline">
+                    {t.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div className="prose-content [&_h2]:scroll-mt-28" dangerouslySetInnerHTML={{ __html: html }} />
         {e.tags.length > 0 && (
           <ul className="mt-10 flex flex-wrap gap-2 border-t border-line pt-6" aria-label="Tags">
             {e.tags.map((t) => (
