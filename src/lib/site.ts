@@ -42,3 +42,7 @@ export const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 
 export const whatsappLink = (text = 'Hello Efficient Group, I would like a free consultation.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
+// Where WordPress uploads are served from. Until the files are copied into /public/wp-content/uploads,
+// they load from the live WordPress site. Set NEXT_PUBLIC_WP_IMAGE_BASE to an empty string once copied.
+export const imageBase = process.env.NEXT_PUBLIC_WP_IMAGE_BASE ?? 'https://efficientgroup.ae';

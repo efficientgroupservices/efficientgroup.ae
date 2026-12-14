@@ -106,7 +106,7 @@ export default function HomePage() {
             <h1 className="font-extrabold leading-[1.08] tracking-tight">
               <span className="block text-2xl sm:text-3xl md:text-[2.1rem]">Your Trusted Partner for</span>
               <span className="mt-1 block text-[2.2rem] sm:text-5xl md:text-[3.4rem]">
-                Business Setup &amp; Corporate Services in the <span className="text-[#8be04e]">UAE</span>
+                Business Setup &amp; Corporate Services in the <span className="text-[#4da3ff]">UAE</span>
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-white/90 md:text-lg">
@@ -150,7 +150,7 @@ export default function HomePage() {
                 href={href}
                 className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 shadow-[0_6px_20px_-12px_rgba(10,37,82,0.25)] transition hover:-translate-y-0.5 hover:border-leaf-500/50 hover:shadow-[0_14px_30px_-12px_rgba(10,37,82,0.35)] sm:p-5"
               >
-                <Icon className="h-9 w-9 text-navy-900" strokeWidth={1.4} aria-hidden="true" />
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-50"><Icon className="h-7 w-7 text-brand-600" strokeWidth={1.5} aria-hidden="true" /></span>
                 <span className="mt-3 block font-bold leading-snug text-navy-900">{title}</span>
                 <span className="mt-1.5 block text-[0.82rem] leading-snug text-muted">{text}</span>
                 <span className="mt-auto grid h-6 w-6 place-items-center self-end rounded-full bg-leaf-500/15 text-leaf-600 transition group-hover:bg-leaf-500 group-hover:text-white">
@@ -163,7 +163,7 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE */}
-      <section aria-labelledby="why-title" className="bg-surface">
+      <section aria-labelledby="why-title" className="bg-brand-50">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 lg:grid-cols-[minmax(0,15rem)_1fr]">
           <h2 id="why-title" className="text-2xl font-extrabold leading-tight text-navy-900 md:text-[1.75rem]">
             Why Choose Efficient Group?
@@ -172,7 +172,7 @@ export default function HomePage() {
           <ul className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:divide-x md:divide-line">
             {why.map(({ icon: Icon, title, text }) => (
               <li key={title} className="px-4 text-center">
-                <Icon className="mx-auto h-10 w-10 text-navy-900" strokeWidth={1.3} aria-hidden="true" />
+                <Icon className="mx-auto h-10 w-10 text-brand-600" strokeWidth={1.3} aria-hidden="true" />
                 <h3 className="mt-2 font-bold text-navy-900">{title}</h3>
                 <p className="mx-auto mt-1 max-w-[11rem] text-[0.86rem] leading-snug text-muted">{text}</p>
               </li>
@@ -203,7 +203,7 @@ export default function HomePage() {
         <ul className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-6 lg:border-l lg:border-line lg:pl-8">
           {stats.map(({ icon: Icon, big, label }) => (
             <li key={label} className="flex flex-col items-center gap-2 text-center lg:flex-row lg:gap-4 lg:text-left">
-              <Icon className="h-9 w-9 shrink-0 text-navy-900" strokeWidth={1.3} aria-hidden="true" />
+              <Icon className="h-9 w-9 shrink-0 text-brand-600" strokeWidth={1.3} aria-hidden="true" />
               <span>
                 {big && <span className="block text-2xl font-extrabold leading-none text-navy-900">{big}</span>}
                 <span className="block text-[0.9rem] font-semibold leading-snug text-navy-900/80">{label}</span>

@@ -12,8 +12,9 @@
   --color-brand-50: #eef4fe;
   --color-accent-500: #f7931e;
   --color-accent-600: #e9820c;
-  --color-leaf-500: #43b02a;
-  --color-leaf-600: #37961f;
+  /* accent = brand blue (theme from the approved mockup) */
+  --color-leaf-500: #1565d8;
+  --color-leaf-600: #0f54bd;
   --color-ink: #0f1b33;
   --color-muted: #55627a;
   --color-line: #e5eaf2;
@@ -82,4 +83,17 @@ body {
 .img-fallback img {
   font-size: 0;
   color: transparent;
+}
+
+.prose-content .card {
+  @apply rounded-xl border border-line bg-white p-5;
+}
+.prose-content .card h3 {
+  @apply mt-0;
+}
+.prose-content a.button {
+  @apply inline-flex rounded-lg bg-brand-600 px-5 py-2.5 font-bold text-white no-underline hover:bg-brand-500;
+}
+.prose-content > :first-child {
+  @apply mt-0;
 }

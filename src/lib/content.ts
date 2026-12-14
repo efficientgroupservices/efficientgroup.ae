@@ -6,6 +6,7 @@ import teams from '@data/teams.json';
 import testimonials from '@data/testimonials.json';
 import webStories from '@data/web-stories.json';
 import taxonomies from '@data/taxonomies.json';
+import { imageBase } from './site';
 
 export type Image = { id: number; url: string; path: string | null; alt: string; width: number | null; height: number | null };
 export type TermRef = { name: string; slug: string; path: string };
@@ -46,4 +47,19 @@ export const getLatestPosts = (n: number, withImage = true) =>
 export const getTerms = (taxonomy: keyof typeof taxonomies) => taxonomies[taxonomy] as unknown as Term[];
 
 // Images live under the same /wp-content/uploads/ path as on WordPress, so old image URLs keep working.
-export const imageSrc = (img: Image | null) => (img ? img.path || img.url : null);
+export const imageSrc = (img: Image | null) => (img ? (img.path ? imageBase + img.path : img.url) : null);
+
+// Pages that are theme demo leftovers or empty WooCommerce pages: 301-redirected in next.config.ts instead of rebuilt.
+export const RETIRED_PAGES = ['/shop/', '/cart/', '/checkout/', '/my-account/', '/page-2/', '/page-3/', '/onepage/', '/pricing-table/', '/team/'];
+
+export const getPages = () =>
+  (pages as unknown as Entry[]).filter((p) => p.path !== '/' && p.path !== '/blog/' && !RETIRED_PAGES.includes(p.path));
+
+export const POSTS_PER_PAGE = 12;
+export const blogPageCount = () => Math.ceil(getPosts().length / POSTS_PER_PAGE);
+
+export type TermKind = 'category' | 'post_tag';
+export const postsForTerm = (kind: TermKind, slug: string) =>
+  getPosts().filter((p) => (kind === 'category' ? p.categories : p.tags).some((t) => t.slug === slug));
+export const termsWithPosts = (kind: TermKind) => getTerms(kind).filter((t) => postsForTerm(kind, t.slug).length > 0);
+export const getTerm = (kind: TermKind, slug: string) => getTerms(kind).find((t) => t.slug === slug);

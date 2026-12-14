@@ -49,7 +49,10 @@ Stock photos in `public/images/` are free Unsplash photos (sources in `public/im
 - [x] `/services/` hub page linking to every service and visa page
 - [x] Same title, description and canonical as the live site; Organization and WebSite JSON-LD
 - [x] The 53 old-slug 301 redirects; `trailingSlash: true`
-- [ ] Page templates: service page, visa page, blog post, blog list, category/tag, contact, about, FAQ
-- [ ] `sitemap.xml`, `robots.txt` (allowing GPTBot, ClaudeBot, PerplexityBot, Google-Extended), `llms.txt`
-- [ ] Script that checks all 309 old URLs against the new build before launch
+- [x] All inner pages: 123 service/visa/info pages and 97 blog posts on one catch-all route, blog index with pagination, category and tag archives
+- [x] Demo-content clean-up at render time (`src/lib/clean.ts`); empty WordPress pages get a consultation template
+- [x] `sitemap.xml`, `robots.txt` (search and AI crawlers allowed), `llms.txt`, Service/BlogPosting/FAQPage/Breadcrumb JSON-LD
+- [x] 301 redirects for theme demo URLs (teams, portfolios, testimonials, events, shop pages)
+- [x] `python3 scripts/check-urls.py http://localhost:3000` checks all 309 old URLs (currently 252 identical, 57 redirected, 0 problems)
+- [ ] Copy WordPress uploads into `public/wp-content/uploads/` and set `NEXT_PUBLIC_WP_IMAGE_BASE=` (until then images load from the live WordPress site)
 - [ ] Real logo, team photos and social links

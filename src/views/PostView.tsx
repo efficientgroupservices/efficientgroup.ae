@@ -1,0 +1,77 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Calendar } from 'lucide-react';
+import { AdSlot } from '@/components/AdSlot';
+import { ContactSection } from '@/components/ContactSection';
+import { JsonLd } from '@/components/JsonLd';
+import { PageHeader } from '@/components/PageHeader';
+import { PostCard, formatDate } from '@/components/PostCard';
+import { cleanHtml, faqsOf } from '@/lib/clean';
+import { getPosts, imageSrc, type Entry } from '@/lib/content';
+import { articleSchema, faqSchema, graph } from '@/lib/schema';
+
+export function PostView({ e }: { e: Entry }) {
+  const html = cleanHtml(e.content_html);
+  const src = imageSrc(e.featured_image);
+  const cat = e.categories.find((c) => c.slug !== 'uncategorized');
+  const related = getPosts()
+    .filter((p) => p.id !== e.id && (cat ? p.categories.some((c) => c.slug === cat.slug) : true))
+    .slice(0, 3);
+  const faqs = faqsOf(html);
+
+  return (
+    <>
+      <PageHeader title={e.title} crumbs={[{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, ...(cat ? [{ name: cat.name, path: cat.path }] : []), { name: e.title, path: e.path }]}>
+        <p className="mt-4 flex items-center gap-2 text-sm text-white/80">
+          <Calendar className="h-4 w-4" aria-hidden="true" />
+          <time dateTime={e.date}>{formatDate(e.date)}</time>
+          {e.modified.slice(0, 10) !== e.date.slice(0, 10) && (
+            <span>
+              · Updated <time dateTime={e.modified}>{formatDate(e.modified)}</time>
+            </span>
+          )}
+        </p>
+      </PageHeader>
+
+      <article className="mx-auto max-w-3xl px-4 py-12">
+        {src && (
+          <div className="img-fallback relative mb-8 aspect-[16/9] overflow-hidden rounded-2xl">
+            <Image src={src} alt={e.featured_image?.alt || e.title} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          </div>
+        )}
+        <div className="prose-content" dangerouslySetInnerHTML={{ __html: html }} />
+        {e.tags.length > 0 && (
+          <ul className="mt-10 flex flex-wrap gap-2 border-t border-line pt-6" aria-label="Tags">
+            {e.tags.map((t) => (
+              <li key={t.slug}>
+                <Link href={t.path} className="rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-600 hover:bg-brand-600 hover:text-white">
+                  {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </article>
+
+      <AdSlot className="mb-10" />
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-title" className="mx-auto max-w-7xl px-4 pb-12">
+          <h2 id="related-title" className="mb-5 text-2xl font-extrabold text-navy-900">
+            Related Articles
+          </h2>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => (
+              <li key={p.id}>
+                <PostCard post={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <ContactSection />
+      <JsonLd data={graph(articleSchema(e), ...(faqs.length ? [faqSchema(faqs)] : []))} />
+    </>
+  );
+}

@@ -69,7 +69,7 @@ export function articleSchema(e: Entry) {
     mainEntityOfPage: e.url,
     author: { '@type': 'Organization', '@id': orgId, name: site.name },
     publisher: { '@id': orgId },
-    ...(e.featured_image ? { image: `${site.url}${e.featured_image.path}` } : {}),
+    ...(e.featured_image?.path ? { image: `${site.url}${e.featured_image.path}` } : {}),
     ...(e.categories.length ? { articleSection: e.categories.map((c) => c.name) } : {}),
     ...(e.tags.length ? { keywords: e.tags.map((t) => t.name).join(', ') } : {}),
     inLanguage: 'en',
@@ -90,4 +90,8 @@ export function serviceSchema(e: Entry) {
 
 export function graph(...nodes: object[]) {
   return { '@context': 'https://schema.org', '@graph': nodes };
+}
+
+export function faqSchema(faqs: { q: string; a: string }[]) {
+  return { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 }

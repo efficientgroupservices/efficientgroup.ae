@@ -13,7 +13,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Old post URLs WordPress already redirects (from _wp_old_slug).
-    return oldSlugRedirects.map((r) => ({ source: r.source, destination: r.destination, permanent: true }));
+    const old = oldSlugRedirects.map((r) => ({ source: r.source, destination: r.destination, permanent: true }));
+    // Theme demo content and empty shop pages from the old site: send visitors (and Google) to the closest real page.
+    const retired: [string, string][] = [
+      ['/shop', '/'], ['/cart', '/'], ['/checkout', '/'], ['/my-account', '/'],
+      ['/page-2', '/services/'], ['/page-3', '/services/'], ['/onepage', '/services/'], ['/pricing-table', '/services/'],
+      ['/team', '/about/'], ['/teams/:slug', '/about/'], ['/team-category/:slug', '/about/'],
+      ['/portfolios/:slug', '/services/'], ['/portfolio-category/:slug', '/services/'],
+      ['/testimonials/:slug', '/'], ['/testimonial-category/:slug', '/'],
+      ['/events', '/blog/'], ['/events/:slug', '/blog/'], ['/event-category/:slug', '/blog/'],
+      ['/web-stories', '/blog/'], ['/web-stories/2', '/2-year-residency-visa/'],
+      ['/web-stories/business-consulting-services-in-uae', '/consultation-services/'],
+    ];
+    return [...old, ...retired.map(([source, destination]) => ({ source, destination, permanent: true }))];
   },
 };
 

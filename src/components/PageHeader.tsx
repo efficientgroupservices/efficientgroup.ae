@@ -6,7 +6,7 @@ import { breadcrumbSchema, graph } from '@/lib/schema';
 export type Crumb = { name: string; path: string };
 
 // Inner-page banner: skyline photo, breadcrumb trail (visible + BreadcrumbList JSON-LD) and the page H1.
-export function PageHeader({ title, crumbs, intro, image = '/images/dubai-skyline-silhouette-sunset.jpg' }: { title: string; crumbs: Crumb[]; intro?: string; image?: string }) {
+export function PageHeader({ title, crumbs, intro, image = '/images/dubai-skyline-silhouette-sunset.jpg', children }: { title: string; crumbs: Crumb[]; intro?: string; image?: string; children?: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
       <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[50%_65%] opacity-60" />
@@ -32,6 +32,7 @@ export function PageHeader({ title, crumbs, intro, image = '/images/dubai-skylin
         </nav>
         <h1 className="mt-3 max-w-4xl text-3xl font-extrabold leading-tight md:text-[2.6rem]">{title}</h1>
         {intro && <p className="mt-3 max-w-2xl text-white/85 md:text-lg">{intro}</p>}
+        {children}
       </div>
       <JsonLd data={graph(breadcrumbSchema(crumbs))} />
     </section>
