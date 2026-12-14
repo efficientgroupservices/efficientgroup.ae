@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, Briefcase, BriefcaseBusiness, Building2, ChevronDown, Earth, FileText, HardHat, IdCard, Landmark, Laptop, type LucideIcon, Mail, Menu, MoonStar, Newspaper, Phone, Plane, Rocket, Scale, ScrollText, Users, X } from 'lucide-react';
+import { ArrowRight, Briefcase, BriefcaseBusiness, Building2, Castle, ChevronDown, Earth, FileText, HardHat, IdCard, Landmark, Laptop, type LucideIcon, Mail, Menu, MoonStar, MountainSnow, Newspaper, Phone, Plane, Rocket, Scale, ScrollText, Sunrise, TreePalm, Users, X } from 'lucide-react';
 
-const menuIcons: Record<string, LucideIcon> = { Rocket, ScrollText, Briefcase, Landmark, FileText, Scale, HardHat, Laptop, IdCard, Users, Plane, Earth, MoonStar, BriefcaseBusiness, Newspaper, Building2 };
+const menuIcons: Record<string, LucideIcon> = { Rocket, ScrollText, Briefcase, Landmark, FileText, Scale, HardHat, Laptop, IdCard, Users, Plane, Earth, MoonStar, BriefcaseBusiness, Newspaper, Building2, Castle, Sunrise, TreePalm, MountainSnow };
 import { Logo } from './Logo';
 import { ActiveLink } from './ActiveLink';
 import { nav } from '@/lib/nav';
