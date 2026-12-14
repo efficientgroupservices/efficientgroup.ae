@@ -93,12 +93,12 @@ export default function HomePage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-navy-950">
         <Image
-          src="/images/dubai-skyline-burj-khalifa-sunset.jpg"
-          alt="Dubai skyline with the Burj Khalifa at sunset"
+          src="/images/dubai-skyline-night.jpg"
+          alt="Dubai skyline with the Burj Khalifa at night, reflected in the water"
           fill
           priority
           sizes="100vw"
-          className="-z-10 object-cover object-[60%_42%]"
+          className="-z-10 object-cover object-[50%_36%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/80 via-45% to-navy-950/0 max-md:bg-navy-950/75" aria-hidden="true" />
         <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 md:pb-28 md:pt-16">
