@@ -163,7 +163,7 @@ export function PageView({ e }: { e: Entry }) {
               ) : (
                 <p className="mt-3 text-[0.95rem] text-muted">Tell us what you need and a consultant will reply as soon as possible.</p>
               )}
-              <a href={wa} target="_blank" rel="noopener" className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#15803d] px-4 py-3.5 text-lg font-bold text-white hover:bg-[#126c33]">
+              <a href={wa} target="_blank" rel="noopener" className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3.5 text-lg font-bold text-white hover:bg-leaf-600">
                 <WhatsAppIcon className="h-5 w-5" /> Ask on WhatsApp
               </a>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">

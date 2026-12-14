@@ -134,7 +134,7 @@ export function Header() {
                             <span className="font-bold">Not sure which service you need?</span> Tell us your situation and we will guide you.
                           </p>
                           <div className="flex shrink-0 items-center gap-4">
-                            <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-[#15803d] px-4 py-2 text-[0.88rem] font-bold text-white hover:bg-[#126c33]">
+                            <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-[0.88rem] font-bold text-white hover:bg-leaf-600">
                               <WhatsAppIcon /> Chat on WhatsApp
                             </a>
                             <Link href="/services/" className="flex items-center gap-1 text-[0.88rem] font-bold text-brand-600 hover:underline">
