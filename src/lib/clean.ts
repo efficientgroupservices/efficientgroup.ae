@@ -30,7 +30,10 @@ const pageByTitle = new Map((pages as { title: string; path: string }[]).map((p)
 /** "Starting from 1000 Aed" on visa pages → "AED 1,000". */
 export function priceOf(html: string): string | null {
   const m = html.match(/Starting from\s*([\d,]+)\s*Aed/i);
-  return m ? `AED ${Number(m[1].replace(/,/g, '')).toLocaleString('en-US')}` : null;
+  if (!m) return null;
+  // Where the page text quotes a lower price than its "starting from" line, the lower one is the true starting price.
+  const inText = [...html.matchAll(/Price[^<]{0,20}?([\d,]{3,})\s*aed/gi)].map((x) => Number(x[1].replace(/,/g, '')));
+  return `AED ${Math.min(Number(m[1].replace(/,/g, '')), ...inText).toLocaleString('en-US')}`;
 }
 
 const KEEP: Record<string, string[]> = { a: ['href', 'target', 'rel'], img: ['src', 'alt', 'width', 'height'], td: ['colspan', 'rowspan'], th: ['colspan', 'rowspan'] };

@@ -37,11 +37,18 @@ export type Entry = {
 };
 export type Term = { id: number; name: string; slug: string; path: string; url: string; description: string; count: number; seo: Seo };
 
-const all = [pages, posts, events, portfolios, teams, testimonials, webStories].flat() as unknown as Entry[];
+// The old visa pages named another company ("Green Apple Travel & Tourism"); the owner confirmed the name is Efficient Group of Companies.
+const rebrand = (t: string) => (t ? t.replace(/Green\s+Apple\s+Travel(?:\s+(?:and|&|&amp;)\s+Tourism)?/gi, 'Efficient Group of Companies') : t);
+const fix = (list: unknown) =>
+  (list as Entry[]).map((e) => ({ ...e, content_html: rebrand(e.content_html), excerpt: rebrand(e.excerpt), seo: { ...e.seo, description: rebrand(e.seo.description) } }));
+const pageList = fix(pages);
+const postList = fix(posts);
+
+const all = [pageList, postList, events, portfolios, teams, testimonials, webStories].flat() as unknown as Entry[];
 const byPath = new Map(all.map((e) => [e.path, e]));
 
 export const getEntry = (path: string) => byPath.get(path);
-export const getPosts = () => (posts as unknown as Entry[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+export const getPosts = () => postList.slice().sort((a, b) => b.date.localeCompare(a.date));
 export const getLatestPosts = (n: number, withImage = true) =>
   getPosts().filter((p) => !withImage || p.featured_image).slice(0, n);
 export const getTerms = (taxonomy: keyof typeof taxonomies) => taxonomies[taxonomy] as unknown as Term[];
@@ -53,7 +60,7 @@ export const imageSrc = (img: Image | null) => (img ? (img.path ? imageBase + im
 export const RETIRED_PAGES = ['/shop/', '/cart/', '/checkout/', '/my-account/', '/page-2/', '/page-3/', '/onepage/', '/pricing-table/', '/team/', '/estate-planning/', '/cloud-computing/', '/change-management/'];
 
 export const getPages = () =>
-  (pages as unknown as Entry[]).filter((p) => p.path !== '/' && p.path !== '/blog/' && !RETIRED_PAGES.includes(p.path));
+  pageList.filter((p) => p.path !== '/' && p.path !== '/blog/' && !RETIRED_PAGES.includes(p.path));
 
 export const POSTS_PER_PAGE = 12;
 export const blogPageCount = () => Math.ceil(getPosts().length / POSTS_PER_PAGE);
