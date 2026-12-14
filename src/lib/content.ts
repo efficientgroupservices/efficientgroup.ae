@@ -38,7 +38,15 @@ export type Entry = {
 export type Term = { id: number; name: string; slug: string; path: string; url: string; description: string; count: number; seo: Seo };
 
 // The old visa pages named another company ("Green Apple Travel & Tourism"); the owner confirmed the name is Efficient Group of Companies.
-const rebrand = (t: string) => (t ? t.replace(/Green\s+Apple\s+Travel(?:\s+(?:and|&|&amp;)\s+Tourism)?/gi, 'Efficient Group of Companies') : t);
+// The company was founded in 2010: the old "over 10 years" / "over a decade" lines now say 15 years (owner's instruction).
+const rebrand = (t: string) =>
+  t
+    ? t
+        .replace(/Green\s+Apple\s+Travel(?:\s+(?:and|&|&amp;)\s+Tourism)?/gi, 'Efficient Group of Companies')
+        .replace(/\bover 10 years\b/gi, 'over 15 years')
+        .replace(/\bover a decade of experience\b/gi, 'over 15 years of experience')
+        .replace(/\bfor over a decade\b/gi, 'for over 15 years')
+    : t;
 const fix = (list: unknown) =>
   (list as Entry[]).map((e) => ({ ...e, content_html: rebrand(e.content_html), excerpt: rebrand(e.excerpt), seo: { ...e.seo, description: rebrand(e.seo.description) } }));
 const pageList = fix(pages);

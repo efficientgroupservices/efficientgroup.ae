@@ -13,6 +13,7 @@ export function organizationSchema() {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': orgId,
     name: site.name,
+    foundingDate: '2010',
     alternateName: site.shortName,
     url: `${site.url}/`,
     logo: `${site.url}/images/logo.png`,

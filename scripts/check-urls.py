@@ -32,6 +32,7 @@ for row in csv.DictReader(open(os.path.join(root, 'efficientgroup-all-urls.csv')
         wrong = want['description'].startswith('Manpower Supply Services in Dubai') and path != '/manpower-supplier-in-uae/'  # old page showed another page's text
         rewritten = path in ('/faq/', '/websites-development-services/')  # old description was the theme's sample text; rewritten on purpose
         old = re.sub(r'Green\s+Apple\s+Travel(?:\s+(?:and|&)\s+Tourism)?', 'Efficient Group of Companies', want['description'], flags=re.I)  # company name corrected on purpose
+        old = re.sub(r'\bfor over a decade\b', 'for over 15 years', re.sub(r'\bover a decade of experience\b', 'over 15 years of experience', re.sub(r'\bover 10 years\b', 'over 15 years', old, flags=re.I), flags=re.I), flags=re.I)  # company age updated on purpose
         if want['description'] and not wrong and not rewritten and desc != old: errs.append('description differs')  # empty old descriptions get a new specific one
     if canon != 'https://efficientgroup.ae' + path: errs.append(f'canonical: {canon!r}')
     if errs: problems.append((path, '; '.join(errs)))

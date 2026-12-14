@@ -69,7 +69,7 @@ const why = [
 ];
 
 const stats = [
-  { icon: CalendarDays, big: '5+', label: 'Years of Experience' },
+  { icon: CalendarDays, big: '15+', label: 'Years of Experience' },
   { icon: UsersRound, big: '', label: 'Professional Consultants' },
   { icon: Layers, big: '', label: 'Wide Range of Services' },
 ];
