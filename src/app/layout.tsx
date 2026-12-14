@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import './globals.css';
 import { TopBar, Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
-import { ads, site } from '@/lib/site';
+import { site } from '@/lib/site';
 import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -33,14 +32,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
-        {ads.client && (
-          <Script
-            id="adsense"
-            strategy="lazyOnload"
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.client}`}
-          />
-        )}
       </body>
     </html>
   );

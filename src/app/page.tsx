@@ -23,7 +23,6 @@ import {
   UsersRound,
   Wrench,
 } from 'lucide-react';
-import { AdSlot } from '@/components/AdSlot';
 import { ContactSection } from '@/components/ContactSection';
 import { PostCard } from '@/components/PostCard';
 import { getEntry, getLatestPosts } from '@/lib/content';
@@ -246,7 +245,6 @@ export default function HomePage() {
         </section>
       )}
 
-      <AdSlot className="mb-10" />
 
       {/* BLOG */}
       <section aria-labelledby="latest-title" className="mx-auto max-w-7xl px-4 pb-12">
@@ -268,7 +266,6 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <AdSlot className="mb-10" />
 
       <ContactSection />
     </>

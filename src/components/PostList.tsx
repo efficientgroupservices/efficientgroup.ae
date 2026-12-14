@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { AdSlot } from './AdSlot';
 import { ContactSection } from './ContactSection';
 import { PageHeader, type Crumb } from './PageHeader';
 import { PostCard } from './PostCard';
@@ -50,7 +49,6 @@ export function PostList({ title, intro, crumbs, posts, page, pages, basePath }:
           </nav>
         )}
       </section>
-      <AdSlot className="mb-10" />
       <ContactSection />
     </>
   );

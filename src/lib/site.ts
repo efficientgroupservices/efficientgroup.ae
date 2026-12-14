@@ -36,11 +36,6 @@ export const site = {
   reviews: [] as { name: string; role: string; text: string; rating: number }[],
 };
 
-export const ads = {
-  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '',
-  showPlaceholders: process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDERS === '1',
-};
-
 // Optional form service URL (Formspree, Web3Forms…). Empty = enquiries open in WhatsApp, pre-filled.
 export const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 

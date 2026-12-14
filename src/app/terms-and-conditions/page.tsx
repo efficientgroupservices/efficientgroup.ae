@@ -53,9 +53,9 @@ export default function Terms() {
           <li>The content, design and logo of this website belong to {site.name} and may not be copied without permission.</li>
         </ul>
 
-        <h2>Third-party links and advertising</h2>
+        <h2>Third-party links</h2>
         <p>
-          The website may show advertisements and link to other websites, including government portals. We are not responsible for the content, offers or
+          The website may link to other websites, including government portals. We are not responsible for the content, offers or
           privacy practices of those websites.
         </p>
 

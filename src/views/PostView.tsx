@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar } from 'lucide-react';
-import { AdSlot } from '@/components/AdSlot';
 import { ContactSection } from '@/components/ContactSection';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
@@ -67,7 +66,6 @@ export function PostView({ e }: { e: Entry }) {
         )}
       </article>
 
-      <AdSlot className="mb-10" />
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="mx-auto max-w-7xl px-4 pb-12">

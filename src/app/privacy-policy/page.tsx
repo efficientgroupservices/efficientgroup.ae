@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: `How ${site.name} collects, uses and protects your personal information, including cookies and Google AdSense advertising.`,
+  description: `How ${site.name} collects, uses and protects your personal information, including cookies.`,
   alternates: { canonical: '/privacy-policy/' },
 };
 
@@ -50,26 +50,8 @@ export default function PrivacyPolicy() {
         </ul>
         <p>We do not sell your personal information.</p>
 
-        <h2>Cookies and advertising</h2>
-        <p>
-          Our website uses cookies. Some are needed for the site to work; others help us understand how the site is used and allow advertising to be shown.
-        </p>
-        <p>
-          We may use Google AdSense to show advertisements. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to
-          this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visits to
-          this and/or other sites on the Internet.
-        </p>
-        <p>
-          You can opt out of personalised advertising by visiting{' '}
-          <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">
-            Google Ads Settings
-          </a>
-          , or opt out of some third-party vendors&apos; use of cookies for personalised advertising at{' '}
-          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">
-            www.aboutads.info
-          </a>
-          . You can also block or delete cookies in your browser settings.
-        </p>
+        <h2>Cookies</h2>
+        <p>Our website uses cookies. Some are needed for the site to work; others help us understand how the site is used.</p>
 
         <h2>Sharing your information</h2>
         <p>We share your information only when needed to provide our services or when the law requires it, for example with:</p>
