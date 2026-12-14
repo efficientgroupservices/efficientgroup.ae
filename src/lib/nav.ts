@@ -152,14 +152,13 @@ const news: NavLink[] = [
   { label: 'Absconding and Fine', href: '/category/absconding-and-fine/' },
   { label: 'Jobs', href: '/category/jobs/' },
 ];
+// Five items only: what the company sells, then who it is and how to reach it. News lives in the footer.
 export const nav: NavItem[] = [
   { label: 'Services', groups: [...cat('business-setup').groups, ...cat('pro-services').groups, ...cat('manpower-digital').groups].map((g) => top(g, 3)) },
   { label: 'UAE Visas', groups: cat('uae-visas').groups },
-  { label: 'International Visa', groups: intl.groups.slice(0, 6).map((g) => top(g, 4)) },
-  { label: 'Work Permits', groups: [intl.groups[6]] },
-  { label: 'Jobs', href: '/category/jobs/' },
-  { label: 'Latest News', groups: [{ title: 'Latest News', icon: 'Newspaper', desc: 'UAE news, guides and updates.', links: news }] },
-  { label: 'Contact', groups: [{ title: 'Company', icon: 'Building2', desc: 'Talk to us or learn about us.', links: [{ label: 'Contact Us', href: '/contact/' }, { label: 'About Us', href: '/about/' }, { label: 'All Services', href: '/services/' }, { label: 'FAQs', href: '/faq/' }] }] },
+  { label: 'International Visas', groups: intl.groups.map((g) => top(g, 4)) },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export const footerServices: NavLink[] = [
@@ -173,14 +172,7 @@ export const footerServices: NavLink[] = [
 export const footerQuick: NavLink[] = [
   { label: 'About Us', href: '/about/' },
   { label: 'All Services', href: '/services/' },
-  { label: 'Blog', href: '/blog/' },
   { label: 'Contact Us', href: '/contact/' },
-  { label: 'Jobs in UAE', href: '/category/jobs/' },
-];
-export const footerResources: NavLink[] = [
-  { label: 'Visa Guide', href: '/2024/09/06/checking-your-uae-visa-status-a-quick-guide/' },
-  { label: 'Business Setup Guide', href: '/2024/10/30/business-setup-in-the-uae-a-comprehensive-guide-to-starting-and-expanding-your-enterprise/' },
-  { label: 'Golden Visa Guide', href: '/2024/10/12/the-uae-golden-visa-a-comprehensive-guide-to-long-term-residency-in-the-uae/' },
-  { label: 'UAE Laws & Regulations', href: '/category/dubai-laws/' },
   { label: 'FAQs', href: '/faq/' },
 ];
+export const footerNews: NavLink[] = news;

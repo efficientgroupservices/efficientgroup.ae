@@ -70,13 +70,13 @@ export function Header() {
         <Logo />
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-2">
             {nav.map((item) =>
               item.groups ? (
                 <li key={item.label} className={`group ${item.groups.length <= 2 ? 'relative' : ''}`}>
                   <button
                     type="button"
-                    className="flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9rem] font-semibold text-navy-900 hover:text-brand-600 focus:text-brand-600"
+                    className="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[0.95rem] font-semibold text-navy-900 hover:text-brand-600 focus:text-brand-600"
                     aria-haspopup="true"
                   >
                     {item.label}

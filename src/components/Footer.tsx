@@ -3,7 +3,7 @@ import { ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialIcons } from './SocialIcons';
 import { WhatsAppIcon } from './Header';
-import { footerQuick, footerResources, footerServices, type NavLink } from '@/lib/nav';
+import { footerNews, footerQuick, footerServices, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
 
 function Col({ title, links }: { title: string; links: NavLink[] }) {
@@ -36,7 +36,7 @@ export function Footer() {
           <SocialIcons className="mt-6" />
         </div>
         <Col title="Our Services" links={footerServices} />
-        <Col title="UAE Resources" links={footerResources} />
+        <Col title="Latest News" links={footerNews} />
         <Col title="Company" links={footerQuick} />
         <div>
           <h2 className="mb-4 text-base font-bold text-white">Get in Touch</h2>
