@@ -4,7 +4,7 @@ import { imageBase } from './site';
 // Leftover Reobiz theme demo text that was never replaced on the WordPress site.
 const DEMO = /(lorem ipsum|egestas quis|ullamcorper|at vero eos|john doe|reobiztheme|rstheme|envato|leverage agil|dolor sit amet|consectetur|quis ipsum suspendisse|complete solution focused of any business|we are customer focused|success rate almost 100%|start your business with brainstorming|our team members|read latest updates|customers reviews)/i;
 // Filler lines and buttons from the old page builder; every page now has its own clear call-to-action instead.
-const FILLER = /^(what are you waiting for\??|call now!?|whats?app now!?|discover more|read more|learn more|get started)$/i;
+const FILLER = /^(advertisement|what are you waiting for\??|call now!?|whats?app now!?|discover more|read more|learn more|get started)$/i;
 
 export const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 export const wordCount = (html: string) => (textOf(html) ? textOf(html).split(' ').length : 0);
