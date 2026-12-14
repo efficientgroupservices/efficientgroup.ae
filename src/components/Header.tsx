@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, Briefcase, BriefcaseBusiness, Building2, ChevronDown, Earth, FileText, HardHat, IdCard, Landmark, Laptop, type LucideIcon, Mail, Menu, MoonStar, Newspaper, Phone, Plane, Rocket, Scale, ScrollText, Users, X } from 'lucide-react';
+
+const menuIcons: Record<string, LucideIcon> = { Rocket, ScrollText, Briefcase, Landmark, FileText, Scale, HardHat, Laptop, IdCard, Users, Plane, Earth, MoonStar, BriefcaseBusiness, Newspaper, Building2 };
 import { Logo } from './Logo';
 import { ActiveLink } from './ActiveLink';
 import { nav } from '@/lib/nav';
@@ -86,24 +88,61 @@ export function Header() {
                     }`}
                   >
                     <div
-                      className={`mx-auto grid gap-x-8 gap-y-6 rounded-2xl border border-line bg-white p-7 shadow-[0_20px_60px_-15px_rgba(10,37,82,0.25)] ${
-                        item.groups.length >= 4 ? 'grid-cols-4' : item.groups.length === 3 ? 'max-w-4xl grid-cols-3' : item.groups.length === 2 ? 'w-[34rem] grid-cols-2' : 'w-72 grid-cols-1'
+                      className={`mx-auto max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-line bg-white shadow-[0_20px_60px_-15px_rgba(10,37,82,0.25)] ${
+                        item.groups.length >= 4 ? '' : item.groups.length === 3 ? 'max-w-4xl' : item.groups.length === 2 ? 'w-[36rem]' : 'w-80'
                       }`}
                     >
-                      {item.groups.map((g) => (
-                        <div key={g.title}>
-                          <p className="mb-2 border-b border-line pb-2 text-[0.78rem] font-bold uppercase tracking-wider text-navy-900">{g.title}</p>
-                          <ul className="space-y-0.5">
-                            {g.links.map((l) => (
-                              <li key={l.href}>
-                                <Link href={l.href} className="block rounded px-1.5 py-1 text-[0.9rem] text-ink/85 hover:bg-brand-50 hover:text-brand-600">
-                                  {l.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
+                      <div className={`grid gap-x-8 gap-y-6 p-6 ${item.groups.length >= 4 ? 'grid-cols-4' : item.groups.length === 3 ? 'grid-cols-3' : item.groups.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                        {item.groups.map((g) => {
+                          const Icon = g.icon ? menuIcons[g.icon] : null;
+                          return (
+                            <div key={g.title}>
+                              <div className="flex items-start gap-3">
+                                {Icon && (
+                                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                                  </span>
+                                )}
+                                <div>
+                                  <p className="font-bold leading-tight text-navy-900">{g.title}</p>
+                                  {g.desc && <p className="mt-0.5 text-[0.8rem] leading-snug text-muted">{g.desc}</p>}
+                                </div>
+                              </div>
+                              <ul className="mt-3 space-y-0.5 border-t border-line pt-3">
+                                {g.links.map((l) => (
+                                  <li key={l.href}>
+                                    <Link href={l.href} className="block rounded-md px-2 py-1.5 text-[0.9rem] text-ink/85 hover:bg-brand-50 hover:text-brand-600">
+                                      {l.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                                {g.more && (
+                                  <li>
+                                    <Link href={g.more.href} className="flex items-center gap-1 px-2 py-1.5 text-[0.85rem] font-bold text-brand-600 hover:underline">
+                                      {g.more.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </Link>
+                                  </li>
+                                )}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      {item.groups.length >= 3 && (
+                        <div className="flex items-center justify-between gap-4 border-t border-line bg-surface px-7 py-3.5">
+                          <p className="text-[0.9rem] text-navy-900">
+                            <span className="font-bold">Not sure which service you need?</span> Tell us your situation and we will guide you.
+                          </p>
+                          <div className="flex shrink-0 items-center gap-4">
+                            <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-[#15803d] px-4 py-2 text-[0.88rem] font-bold text-white hover:bg-[#126c33]">
+                              <WhatsAppIcon /> Chat on WhatsApp
+                            </a>
+                            <Link href="/services/" className="flex items-center gap-1 text-[0.88rem] font-bold text-brand-600 hover:underline">
+                              View all services <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
                         </div>
-                      ))}
+                      )}
                     </div>
                   </div>
                 </li>
@@ -148,6 +187,11 @@ export function Header() {
                                 {l.label}
                               </Link>
                             ))}
+                            {g.more && (
+                              <Link href={g.more.href} className="block py-1.5 text-[0.9rem] font-bold text-brand-600">
+                                {g.more.label} →
+                              </Link>
+                            )}
                           </div>
                         ))}
                       </details>

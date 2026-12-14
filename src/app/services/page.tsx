@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ContactSection } from '@/components/ContactSection';
 import { PageHeader } from '@/components/PageHeader';
-import { catalog } from '@/lib/nav';
+import { anchor, catalog } from '@/lib/nav';
 import { site } from '@/lib/site';
 
 // Hub page: every service and visa page, grouped the same way as the menu, so visitors, search engines
@@ -39,8 +39,9 @@ export default function ServicesPage() {
             <p className="mt-1 text-muted">{c.intro}</p>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {c.groups.map((g) => (
-                <div key={g.title} className="rounded-2xl border border-line p-6">
+                <div key={g.title} id={anchor(g.title)} className="scroll-mt-36 rounded-2xl border border-line p-6">
                   <h3 className="text-lg font-bold text-navy-900">{g.title}</h3>
+                  {g.desc && <p className="mt-0.5 text-sm text-muted">{g.desc}</p>}
                   <ul className="mt-3 grid gap-1.5">
                     {g.links.map((l) => (
                       <li key={l.href}>
