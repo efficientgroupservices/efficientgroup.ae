@@ -1,65 +1,162 @@
-import menus from '@data/menus.json';
+import pages from '@data/pages.json';
 
-type MenuItem = { label: string; href: string | null; children: MenuItem[] };
 export type NavLink = { label: string; href: string };
 export type NavGroup = { title: string; href?: string; links: NavLink[] };
 export type NavItem = { label: string; href?: string; groups?: NavGroup[] };
+export type Category = { id: string; title: string; intro: string; groups: NavGroup[] };
 
-const main = menus['Main Menu'].items as MenuItem[];
-const search = (items: MenuItem[], label: string): MenuItem | null => {
-  for (const i of items) {
-    if (i.label === label) return i;
-    const f = search(i.children, label);
-    if (f) return f;
-  }
-  return null;
+// Menu labels. URLs never change (they are the old WordPress slugs, typos included); only the visible label is corrected.
+const LABELS: Record<string, string> = {
+  'business-setup': 'Business Setup in UAE',
+  'instant-license-services': 'Instant License',
+  'e-trader-license': 'E-Trader License',
+  'local-sponsership-arrange': 'Local Sponsorship',
+  'consultation-services': 'Business Consultation',
+  'trade-license-renewal': 'Trade License Renewal',
+  'amendment-of-trade-license': 'Trade License Amendment',
+  'freeze-your-license': 'Freeze Your License',
+  'trade-license-reduction-of-payment-voucher-new': 'Payment Voucher Reduction',
+  'trade-license-liquidation-cancellation': 'License Cancellation & Liquidation',
+  'biz-solutions': 'Biz Solutions',
+  'vat-services': 'VAT Services',
+  'ejari': 'Ejari',
+  'office-for-rent': 'Office for Rent',
+  'insurance-sevices': 'Insurance Services',
+  'amer-services': 'Amer Services',
+  'tasheel-services': 'Tasheel Services',
+  'tadbeer-services': 'Tadbeer Services',
+  'labour-services': 'Labour Services',
+  'uae-immigration-services': 'UAE Immigration Services',
+  'dubai-economic-dept-services': 'Dubai Economic Department (DED)',
+  'documents-clearing-services': 'Documents Clearing',
+  'company-pro-services': 'Company PRO Services',
+  'medical-and-id-typing': 'Medical & Emirates ID Typing',
+  'occupational-health-card': 'Occupational Health Card',
+  'fine-reduce-services': 'Fine Reduction',
+  'absconding-removal-services': 'Absconding Removal',
+  'uae-visa-services': 'All UAE Visa Services',
+  'uae-visa': 'UAE Visa',
+  'golden-visa': 'Golden Visa',
+  'green-visa': 'Green Visa',
+  '2-year-residency-visa': '2-Year Residency Visa',
+  'employment-visa': 'Employment Visa',
+  'partner-invester-visa': 'Partner / Investor Visa',
+  'property-owner-visa': 'Property Owner Visa',
+  'freelance-visa': 'Freelance Visa',
+  'family-dependents-visa': 'Family / Dependents Visa',
+  'housemaid-visa': 'Housemaid Visa',
+  'tourist-visa': 'Tourist Visa',
+  'multiple-visa': 'Multiple-Entry Visa',
+  'jobseeker-visa': 'Jobseeker Visa',
+  'saudi-multiple-entry-visa': 'Saudi Multiple-Entry Visa',
+  'saudi-1-year-multiple-visa': 'Saudi 1-Year Multiple Visa',
+  'saudi-arabia-visa': 'Saudi Arabia Visa',
+  'umrah-visa': 'Umrah Visa',
+  'international-visa-services': 'All International Visas',
+  'usa-visa': 'USA Visa',
+  'united-kingdom-visa': 'UK Visa',
+  'manpower-supplier-in-uae': 'Manpower Supply',
+  'recruitment-services': 'Recruitment Services',
+  'technical-and-maintenance-services': 'Technical & Maintenance',
+  'web-design': 'Website Design',
+  'websites-development-services': 'Website Development',
+  'digital-marketing': 'Digital Marketing',
+  'app-development': 'Mobile App Development',
+  'crotia-work-permit': 'Croatia Work Permit',
+  'lithunia-work-permit': 'Lithuania Work Permit',
 };
-const find = (items: MenuItem[], label: string): MenuItem => {
-  const f = search(items, label);
-  if (!f) throw new Error(`Menu item not found: ${label}`);
-  return f;
+
+const slugs = new Set((pages as { slug: string }[]).map((p) => p.slug));
+const pretty = (slug: string) => slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const link = (slug: string): NavLink => {
+  if (!slugs.has(slug)) throw new Error(`nav.ts: no page with slug "${slug}"`);
+  return { label: LABELS[slug] ?? pretty(slug), href: `/${slug}/` };
 };
+const group = (title: string, list: string[], href?: string): NavGroup => ({ title, href, links: list.map(link) });
+const visas = (list: string[]) => list.map((c) => `${c}-visa`);
 
-// WordPress menu labels were typed in capitals ("USA VISA"); show them in title case.
-const tidy = (s: string) =>
-  s === s.toUpperCase() ? s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bUsa\b/, 'USA').replace(/\bUae\b/, 'UAE') : s;
-const links = (items: MenuItem[]): NavLink[] =>
-  items.filter((i) => i.href && i.href !== '#').map((i) => ({ label: tidy(i.label), href: i.href as string }));
-const withSelf = (i: MenuItem): NavLink[] => [...(i.href && i.href !== '#' ? [{ label: tidy(i.label), href: i.href }] : []), ...links(i.children)];
+// ---------- The full catalogue: every service page, in one clear place each ----------
+export const catalog: Category[] = [
+  {
+    id: 'business-setup',
+    title: 'Business Setup',
+    intro: 'Start a company in the UAE and keep its licence in order.',
+    groups: [
+      group('Start a Business', ['business-setup', 'instant-license-services', 'e-trader-license', 'local-sponsership-arrange', 'consultation-services']),
+      group('Manage Your Trade License', ['trade-license-renewal', 'amendment-of-trade-license', 'freeze-your-license', 'trade-license-reduction-of-payment-voucher-new', 'trade-license-liquidation-cancellation']),
+      group('Business Support', ['biz-solutions', 'vat-services', 'ejari', 'office-for-rent', 'insurance-sevices']),
+    ],
+  },
+  {
+    id: 'pro-services',
+    title: 'PRO & Government Services',
+    intro: 'Government paperwork handled for you, from typing to approvals.',
+    groups: [
+      group('Government Service Centres', ['amer-services', 'tasheel-services', 'tadbeer-services', 'labour-services', 'uae-immigration-services', 'dubai-economic-dept-services']),
+      group('Documents & Typing', ['documents-clearing-services', 'company-pro-services', 'medical-and-id-typing', 'occupational-health-card']),
+      group('Fines & Absconding', ['fine-reduce-services', 'absconding-removal-services']),
+    ],
+  },
+  {
+    id: 'uae-visas',
+    title: 'UAE Visas',
+    intro: 'Residence and visit visas for the United Arab Emirates.',
+    groups: [
+      group('Residence Visas', ['uae-visa-services', 'golden-visa', 'green-visa', '2-year-residency-visa', 'employment-visa', 'partner-invester-visa', 'property-owner-visa', 'freelance-visa']),
+      group('Family & Household', ['family-dependents-visa', 'housemaid-visa']),
+      group('Visit Visas', ['uae-visa', 'tourist-visa', 'multiple-visa', 'jobseeker-visa']),
+    ],
+  },
+  {
+    id: 'international-visas',
+    title: 'International Visas',
+    intro: 'Visa assistance for UAE residents travelling abroad, by region.',
+    groups: [
+      group('Saudi Arabia & Umrah', ['saudi-multiple-entry-visa', 'saudi-1-year-multiple-visa', 'saudi-arabia-visa', 'umrah-visa']),
+      group('Europe', [...visas(['schengen', 'united-kingdom', 'ireland', 'cyprus', 'croatia', 'bulgaria', 'romania', 'albania', 'turkey'])]),
+      group('Americas', visas(['usa', 'canada', 'mexico', 'brazil', 'venezuela'])),
+      group('Asia & Pacific', visas(['china', 'hong-kong', 'japan', 'south-korea', 'taiwan', 'singapore', 'malaysia', 'indonesia', 'thailand', 'cambodia', 'india', 'pakistan', 'sri-lanka', 'australia', 'new-zealand'])),
+      group('Middle East & Africa', visas(['bahrain', 'oman', 'jordan', 'lebanon', 'egypt', 'morocco', 'tunisia', 'algeria', 'kenya', 'tanzania', 'ghana', 'south-africa'])),
+      group('Russia & Central Asia', visas(['russia', 'ukraine', 'armenia', 'kazakhstan', 'kyrgyzstan'])),
+      group('Europe Work Permits', ['poland', 'romania', 'hungary', 'malta', 'crotia', 'bulgaria', 'serbia', 'lithunia'].map((c) => `${c}-work-permit`)),
+    ],
+  },
+  {
+    id: 'manpower-digital',
+    title: 'Manpower & Digital',
+    intro: 'Staffing for your projects and digital services for your brand.',
+    groups: [
+      group('Manpower & Recruitment', ['manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services']),
+      group('Website & Digital', ['web-design', 'websites-development-services', 'digital-marketing', 'app-development']),
+    ],
+  },
+];
 
-const manpower = find(main, 'Manpower Services');
-const uaeVisa = find(main, 'UAE Visa Services');
-const businessSetup = find(main, 'Business Setup');
-const biz = find(main, 'Biz Solutions');
-const web = find(main, 'Websites Development Services');
-const travel = find(main, 'Travel & Tourism');
-const pro = find(main, 'Pro Services');
-const intl = find(main, 'International Visa');
-const proExtras = links(pro.children.filter((c) => !c.children.length));
+export const allGroups: NavGroup[] = catalog.flatMap((c) => c.groups);
+const cat = (id: string) => catalog.find((c) => c.id === id)!;
 
+// ---------- Top menu: same top-level order as the old WordPress menu, with clear groups inside each dropdown ----------
+const intl = cat('international-visas');
+// Blog categories under the labels the old "Latest News" menu used (only categories that have articles).
+const news: NavLink[] = [
+  { label: 'All Articles', href: '/blog/' },
+  { label: 'UAE Government News', href: '/category/uae-government-news/' },
+  { label: 'UAE Information', href: '/category/dubai-information/' },
+  { label: 'UAE Laws', href: '/category/dubai-laws/' },
+  { label: 'UAE Immigration News', href: '/category/2-year-residency-visa/' },
+  { label: 'International Visa', href: '/category/international-visa/' },
+  { label: 'Business Services', href: '/category/business-services/' },
+  { label: 'Absconding and Fine', href: '/category/absconding-and-fine/' },
+  { label: 'Jobs', href: '/category/jobs/' },
+];
 export const nav: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about/' },
-  {
-    label: 'Services',
-    groups: [
-      { title: 'PRO & Government Services', href: biz.href ?? undefined, links: [...links(biz.children), ...proExtras] },
-      { title: 'Manpower & Recruitment', links: links(manpower.children) },
-      { title: 'Website & Digital', links: links(web.children) },
-      { title: 'Travel & Tourism', links: links(travel.children) },
-    ],
-  },
-  {
-    label: 'UAE Visa',
-    groups: [
-      { title: 'UAE Visas', href: uaeVisa.href ?? undefined, links: withSelf(uaeVisa) },
-      ...intl.children.map((region) => ({ title: `${region.label} Visas`, links: links(region.children) })),
-    ],
-  },
-  { label: 'Business Setup', groups: [{ title: 'Business Setup', links: withSelf(businessSetup) }] },
-  { label: 'Manpower', href: '/manpower-supplier-in-uae/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Services', groups: [...cat('business-setup').groups, ...cat('pro-services').groups, ...cat('manpower-digital').groups] },
+  { label: 'UAE Visas', groups: cat('uae-visas').groups },
+  { label: 'International Visa', groups: intl.groups.slice(0, 6) },
+  { label: 'Work Permits', groups: [intl.groups[6]] },
+  { label: 'Jobs', href: '/category/jobs/' },
+  { label: 'Latest News', groups: [{ title: 'Latest News', links: news }] },
+  { label: 'Contact', groups: [{ title: 'Company', links: [{ label: 'Contact Us', href: '/contact/' }, { label: 'About Us', href: '/about/' }, { label: 'All Services', href: '/services/' }, { label: 'FAQs', href: '/faq/' }] }] },
 ];
 
 export const footerServices: NavLink[] = [

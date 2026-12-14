@@ -1,6 +1,6 @@
 import { tidyTitle } from '@/lib/clean';
 import { getPages, getPosts } from '@/lib/content';
-import { nav } from '@/lib/nav';
+import { allGroups } from '@/lib/nav';
 import { site } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 // llms.txt: a plain-text guide to the site for AI assistants (ChatGPT, Claude, Perplexity…).
 export function GET() {
   const u = (p: string) => `${site.url}${p}`;
-  const groups = nav.flatMap((n) => n.groups ?? []);
+  const groups = allGroups;
   const listed = new Set(groups.flatMap((g) => g.links.map((l) => l.href)));
   const other = getPages().filter((p) => !listed.has(p.path));
   const body = [
@@ -18,6 +18,7 @@ export function GET() {
     '',
     `- Location: ${site.address.street}, ${site.address.display}`,
     `- Phone / WhatsApp: ${site.phone}`,
+    `- Phone: ${site.phone2}`,
     `- Email: ${site.email}`,
     `- Website: ${site.url}/`,
     '',

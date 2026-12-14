@@ -37,6 +37,12 @@ export function TopBar() {
               <span className="md:hidden">Call</span>
             </a>
           </li>
+          <li className="hidden lg:block">
+            <a href={`tel:${site.phone2}`} className="flex items-center gap-1.5 hover:text-white">
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              {site.phone2Display}
+            </a>
+          </li>
           <li>
             <a href={whatsappLink()} target="_blank" rel="noopener" className="flex items-center gap-1.5 hover:text-white">
               <WhatsAppIcon className="h-3.5 w-3.5" />
@@ -58,39 +64,39 @@ export function TopBar() {
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Logo />
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) =>
               item.groups ? (
-                <li key={item.label} className="group relative">
+                <li key={item.label} className={`group ${item.groups.length <= 2 ? 'relative' : ''}`}>
                   <button
                     type="button"
-                    className="flex items-center gap-1 rounded-md px-3 py-2 text-[0.9rem] font-semibold text-navy-900 hover:text-brand-600 focus:text-brand-600"
+                    className="flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9rem] font-semibold text-navy-900 hover:text-brand-600 focus:text-brand-600"
                     aria-haspopup="true"
                   >
                     {item.label}
                     <ChevronDown className="h-3.5 w-3.5 transition group-hover:rotate-180" aria-hidden="true" />
                   </button>
                   <div
-                    className={`invisible absolute top-full z-50 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
-                      item.groups.length > 2 ? 'left-1/2 -translate-x-1/2' : 'left-0'
+                    className={`invisible absolute z-50 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
+                      item.groups.length <= 2 ? 'left-0 top-full' : 'inset-x-4 top-[calc(100%-0.75rem)]'
                     }`}
                   >
                     <div
-                      className={`grid gap-x-8 gap-y-5 rounded-2xl border border-line bg-white p-6 shadow-[0_20px_60px_-15px_rgba(10,37,82,0.25)] ${
-                        item.groups.length > 3 ? 'w-[min(92vw,62rem)] grid-cols-4' : item.groups.length > 1 ? 'w-[40rem] grid-cols-2' : 'w-72 grid-cols-1'
+                      className={`mx-auto grid gap-x-8 gap-y-6 rounded-2xl border border-line bg-white p-7 shadow-[0_20px_60px_-15px_rgba(10,37,82,0.25)] ${
+                        item.groups.length >= 4 ? 'grid-cols-4' : item.groups.length === 3 ? 'max-w-4xl grid-cols-3' : item.groups.length === 2 ? 'w-[34rem] grid-cols-2' : 'w-72 grid-cols-1'
                       }`}
                     >
                       {item.groups.map((g) => (
                         <div key={g.title}>
-                          <p className="mb-2 text-[0.72rem] font-bold uppercase tracking-wider text-brand-600">{g.title}</p>
-                          <ul className="space-y-1">
+                          <p className="mb-2 border-b border-line pb-2 text-[0.78rem] font-bold uppercase tracking-wider text-navy-900">{g.title}</p>
+                          <ul className="space-y-0.5">
                             {g.links.map((l) => (
                               <li key={l.href}>
-                                <Link href={l.href} className="block rounded px-1 py-0.5 text-[0.88rem] text-ink/85 hover:bg-brand-50 hover:text-brand-600">
+                                <Link href={l.href} className="block rounded px-1.5 py-1 text-[0.9rem] text-ink/85 hover:bg-brand-50 hover:text-brand-600">
                                   {l.label}
                                 </Link>
                               </li>
@@ -113,13 +119,13 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact/"
-            className="hidden items-center gap-2 rounded-lg bg-leaf-500 px-5 py-3 text-[0.9rem] font-bold text-white shadow-sm transition hover:bg-leaf-600 sm:inline-flex"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-leaf-500 px-4 py-3 text-[0.88rem] font-bold text-white shadow-sm transition hover:bg-leaf-600 sm:inline-flex"
           >
             Get Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
 
           {/* Mobile menu: plain <details>, so it works without JavaScript. */}
-          <details className="group/m lg:hidden">
+          <details className="group/m xl:hidden">
             <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-lg border border-line text-navy-900 [&::-webkit-details-marker]:hidden">
               <Menu className="h-5 w-5 group-open/m:hidden" aria-hidden="true" />
               <X className="hidden h-5 w-5 group-open/m:block" aria-hidden="true" />

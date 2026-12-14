@@ -18,7 +18,7 @@ export function organizationSchema() {
     logo: `${site.url}/icon.svg`,
     description: site.description,
     email: site.email,
-    telephone: site.phone,
+    telephone: [site.phone, site.phone2],
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,
@@ -29,6 +29,7 @@ export function organizationSchema() {
     areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
     contactPoint: [
       { '@type': 'ContactPoint', telephone: site.phone, contactType: 'customer service', areaServed: 'AE', availableLanguage: ['English', 'Arabic', 'Urdu', 'Hindi'] },
+      { '@type': 'ContactPoint', telephone: site.phone2, contactType: 'customer service', areaServed: 'AE', availableLanguage: ['English', 'Arabic', 'Urdu', 'Hindi'] },
     ],
     knowsAbout: [
       'UAE business setup',

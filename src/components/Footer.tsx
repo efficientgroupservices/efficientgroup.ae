@@ -44,6 +44,9 @@ export function Footer() {
             <a href={`tel:${site.phone}`} className="flex items-center gap-2.5 hover:text-white">
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> {site.phoneDisplay}
             </a>
+            <a href={`tel:${site.phone2}`} className="flex items-center gap-2.5 hover:text-white">
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> {site.phone2Display}
+            </a>
             <a href={whatsappLink()} target="_blank" rel="noopener" className="flex items-center gap-2.5 hover:text-white">
               <WhatsAppIcon className="h-4 w-4 shrink-0" /> WhatsApp {site.phoneDisplay}
             </a>

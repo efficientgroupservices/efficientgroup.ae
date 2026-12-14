@@ -9,6 +9,8 @@ export const site = {
     'Efficient Group of Companies is a UAE-based professional services provider offering business setup, company formation, UAE and international visa services, PRO and document clearing, manpower supply, recruitment, VAT, travel and digital services.',
   phone: '+971529086662',
   phoneDisplay: '+971 52 908 6662',
+  phone2: '+971551588869',
+  phone2Display: '+971 55 158 8869',
   whatsapp: '971529086662',
   email: 'info@efficientgroup.ae',
   address: {
@@ -19,13 +21,15 @@ export const site = {
     display: 'Dubai, United Arab Emirates',
   },
   // Add the real profile URLs; empty ones are not shown.
+  // Add the real profile URLs; empty ones are not shown.
   social: {
     facebook: '',
-    linkedin: '',
+    instagram: '',
     youtube: '',
     x: '',
-    instagram: '',
-  } as Record<'facebook' | 'linkedin' | 'youtube' | 'x' | 'instagram', string>,
+    tiktok: '',
+    linkedin: '',
+  } as Record<'facebook' | 'linkedin' | 'youtube' | 'x' | 'instagram' | 'tiktok', string>,
   // Real team members (photo in /public/images/team/). Empty = role cards without names.
   team: [] as { name: string; role: string; photo: string }[],
   // Real client reviews only. Empty = the reviews block is hidden.

@@ -6,12 +6,11 @@ import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { cleanHtml, faqsOf, tidyTitle, wordCount } from '@/lib/clean';
 import type { Entry } from '@/lib/content';
-import { nav } from '@/lib/nav';
+import { allGroups as groups } from '@/lib/nav';
 import { faqSchema, graph, serviceSchema } from '@/lib/schema';
 import { site, whatsappLink } from '@/lib/site';
 
 const INFO_PAGES = ['/about/', '/contact/', '/faq/', '/partners/'];
-const groups = nav.flatMap((n) => n.groups ?? []);
 
 const steps = [
   'Free consultation to understand what you need',
@@ -51,6 +50,7 @@ export function PageView({ e }: { e: Entry }) {
                   <ul className="!mt-6 grid !list-none gap-4 !pl-0 sm:grid-cols-2">
                     {[
                       { label: 'Phone', value: site.phoneDisplay, href: `tel:${site.phone}` },
+                      { label: 'Phone 2', value: site.phone2Display, href: `tel:${site.phone2}` },
                       { label: 'WhatsApp', value: site.phoneDisplay, href: wa },
                       { label: 'Email', value: site.email, href: `mailto:${site.email}` },
                       { label: 'Office', value: `${site.address.street}, ${site.address.display}` },
@@ -79,7 +79,7 @@ export function PageView({ e }: { e: Entry }) {
                     ))}
                   </ul>
                   <p>
-                    Requirements and government fees depend on your case. Message us on WhatsApp or call {site.phoneDisplay} and a consultant will
+                    Requirements and government fees depend on your case. Message us on WhatsApp or call {site.phoneDisplay} or {site.phone2Display} and a consultant will
                     confirm the exact documents, cost and processing time for {name}.
                   </p>
                 </>
@@ -111,6 +111,9 @@ export function PageView({ e }: { e: Entry }) {
             </a>
             <a href={`tel:${site.phone}`} className="mt-2 flex items-center justify-center rounded-lg border border-white/40 px-4 py-3 font-bold hover:bg-white/10">
               Call {site.phoneDisplay}
+            </a>
+            <a href={`tel:${site.phone2}`} className="mt-2 flex items-center justify-center rounded-lg border border-white/40 px-4 py-3 font-bold hover:bg-white/10">
+              Call {site.phone2Display}
             </a>
           </div>
           <nav aria-label="Related services" className="rounded-2xl border border-line p-6">
