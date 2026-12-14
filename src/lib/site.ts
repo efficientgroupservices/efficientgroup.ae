@@ -37,7 +37,8 @@ export const ads = {
   showPlaceholders: process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDERS === '1',
 };
 
-export const newsletterAction = process.env.NEXT_PUBLIC_NEWSLETTER_ACTION || '';
+// Optional form service URL (Formspree, Web3Forms…). Empty = enquiries open in WhatsApp, pre-filled.
+export const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 
 export const whatsappLink = (text = 'Hello Efficient Group, I would like a free consultation.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

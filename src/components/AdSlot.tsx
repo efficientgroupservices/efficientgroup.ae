@@ -33,12 +33,15 @@ export function AdSlot({ slot, className = '', height = 100 }: { slot?: string; 
     return (
       <div className={`mx-auto max-w-5xl px-4 ${className}`}>
         <div
-          className="grid place-items-center rounded-lg border border-dashed border-[#c5cedd] bg-[#e9edf4] text-center text-navy-900"
+          className="grid place-items-center rounded-lg bg-[#e9edf4] text-center text-navy-900"
           style={{ minHeight: Math.min(height, 70) }}
         >
-          <div>
-            <p className="text-sm font-bold">Advertisement</p>
-            <p className="text-[0.7rem] text-muted">Ad Space (Google AdSense)</p>
+          <div className="flex items-center gap-3">
+            <span className="rounded bg-[#8a94a6] px-1.5 py-0.5 text-[0.65rem] font-bold text-white">Ad</span>
+            <span className="text-left">
+              <span className="block text-sm font-bold">Advertisement</span>
+              <span className="block text-[0.7rem] text-muted">Ad space (Google AdSense)</span>
+            </span>
           </div>
         </div>
       </div>

@@ -113,7 +113,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact/"
-            className="hidden items-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-[0.9rem] font-bold text-white shadow-sm transition hover:bg-accent-600 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg bg-navy-900 px-5 py-3 text-[0.9rem] font-bold text-white shadow-sm transition hover:bg-navy-800 sm:inline-flex"
           >
             Get Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -155,7 +155,7 @@ export function Header() {
                   ),
                 )}
               </ul>
-              <Link href="/contact/" className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 font-bold text-white">
+              <Link href="/contact/" className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-5 py-3 font-bold text-white">
                 Get Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </nav>

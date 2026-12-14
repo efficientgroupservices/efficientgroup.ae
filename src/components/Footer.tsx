@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialIcons } from './SocialIcons';
+import { SkylineArt } from './SkylineArt';
 import { WhatsAppIcon } from './Header';
 import { footerQuick, footerResources, footerServices, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
@@ -26,12 +27,13 @@ function Col({ title, links }: { title: string; links: NavLink[] }) {
 
 export function Footer() {
   return (
-    <footer className="bg-navy-950 text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+    <footer className="relative overflow-hidden bg-navy-950 text-white">
+      <SkylineArt className="pointer-events-none absolute bottom-[3.2rem] right-6 hidden w-[22rem] text-white/[0.06] xl:block" />
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
         <div>
           <Logo light />
           <p className="mt-5 max-w-xs text-[0.9rem] leading-relaxed text-white/80">
-            Your trusted partner for business setup, visa services and corporate solutions in the UAE.
+            A UAE-based professional services company offering business setup, visa services, PRO, manpower and a wide range of corporate solutions.
           </p>
           <SocialIcons className="mt-6" />
         </div>
@@ -59,10 +61,20 @@ export function Footer() {
           </address>
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-[0.8rem] text-white/70 sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name}. All Rights Reserved.</p>
           <ul className="flex gap-4">
+            <li>
+              <Link href="/privacy-policy/" className="hover:text-white">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms-and-conditions/" className="hover:text-white">
+                Terms &amp; Conditions
+              </Link>
+            </li>
             <li>
               <a href="/sitemap.xml" className="hover:text-white">
                 Sitemap

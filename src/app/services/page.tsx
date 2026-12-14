@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { nav } from '@/lib/nav';
-import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbSchema, graph } from '@/lib/schema';
+import { PageHeader } from '@/components/PageHeader';
 import { site } from '@/lib/site';
 
 // New hub page (not on the old site): links every service and visa page so search engines and AI crawlers
@@ -19,18 +18,7 @@ export default function ServicesPage() {
   const groups = nav.flatMap((n) => n.groups ?? []);
   return (
     <>
-      <section className="bg-gradient-to-r from-navy-950 to-navy-800 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/70">
-            <Link href="/" className="hover:text-white">
-              Home
-            </Link>{' '}
-            / <span className="text-white">Services</span>
-          </nav>
-          <h1 className="mt-3 text-4xl font-extrabold">All Services</h1>
-          <p className="mt-3 max-w-2xl text-white/85">{site.description}</p>
-        </div>
-      </section>
+      <PageHeader title="All Services" intro={site.description} crumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }]} />
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g) => (
           <section key={g.title} className="rounded-2xl border border-line p-6">
@@ -47,7 +35,6 @@ export default function ServicesPage() {
           </section>
         ))}
       </div>
-      <JsonLd data={graph(breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }]))} />
     </>
   );
 }
