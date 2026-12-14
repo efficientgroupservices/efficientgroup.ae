@@ -106,7 +106,6 @@ export function PageView({ e }: { e: Entry }) {
   }
   const { lead, blocks } = toBlocks(html, name);
   const price = priceOf(e.content_html);
-  const isVisa = /-(visa|work-permit)\/$/.test(e.path) || /visa/i.test(e.title);
   const group = groups.find((g) => g.links.some((l) => l.href === e.path));
   const related = (group?.links ?? groups[0].links).filter((l) => l.href !== e.path).slice(0, 6);
   const faqs = faqsOf(html);
@@ -144,8 +143,8 @@ export function PageView({ e }: { e: Entry }) {
           <div className="relative isolate flex items-center justify-center px-4 py-10 lg:px-10">
             {/* The photo runs from the middle of the page to the edge of the screen. */}
             <div className="absolute inset-y-0 left-0 -z-10 w-full lg:w-[50vw]">
-              <Image src={isVisa ? '/images/passport-visa-stamps.jpg' : '/images/business-bay-dubai-sunset.jpg'} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-              <div className="absolute inset-0 bg-navy-950/45" aria-hidden="true" />
+              <Image src="/images/downtown-dubai-towers.jpg" alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_42%]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-navy-950/15 to-navy-950/25" aria-hidden="true" />
             </div>
             <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
               <h2 className="text-xl font-extrabold text-navy-900">{isService ? `${name}: price and time` : 'Talk to our team'}</h2>
