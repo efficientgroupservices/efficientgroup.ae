@@ -156,7 +156,7 @@ const news: NavLink[] = [
 export const nav: NavItem[] = [
   { label: 'Services', groups: [...cat('business-setup').groups, ...cat('pro-services').groups, ...cat('manpower-digital').groups].map((g) => top(g, 3)) },
   { label: 'UAE Visas', groups: cat('uae-visas').groups },
-  { label: 'International Visas', groups: intl.groups.map((g) => top(g, 4)) },
+  { label: 'International Visas', groups: intl.groups.map((g) => top(g, 3)) },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
