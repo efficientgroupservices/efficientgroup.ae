@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialIcons } from './SocialIcons';
-import { SkylineArt } from './SkylineArt';
 import { WhatsAppIcon } from './Header';
 import { footerQuick, footerResources, footerServices, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
@@ -28,7 +27,6 @@ function Col({ title, links }: { title: string; links: NavLink[] }) {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white">
-      <SkylineArt className="pointer-events-none absolute bottom-[3.2rem] right-6 hidden w-[22rem] text-white/[0.06] xl:block" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
         <div>
           <Logo light />
@@ -38,8 +36,8 @@ export function Footer() {
           <SocialIcons className="mt-6" />
         </div>
         <Col title="Our Services" links={footerServices} />
-        <Col title="Quick Links" links={footerQuick} />
         <Col title="UAE Resources" links={footerResources} />
+        <Col title="Company" links={footerQuick} />
         <div>
           <h2 className="mb-4 text-base font-bold text-white">Get in Touch</h2>
           <address className="space-y-3 text-[0.9rem] not-italic text-white/85">

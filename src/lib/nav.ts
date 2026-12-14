@@ -68,6 +68,7 @@ export const footerServices: NavLink[] = [
   { label: 'PRO & Document Clearing', href: '/documents-clearing-services/' },
   { label: 'UAE Visa Services', href: '/uae-visa-services/' },
   { label: 'Recruitment & Manpower', href: '/manpower-supplier-in-uae/' },
+  { label: 'Technical Services', href: '/technical-and-maintenance-services/' },
 ];
 export const footerQuick: NavLink[] = [
   { label: 'About Us', href: '/about/' },

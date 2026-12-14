@@ -58,7 +58,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
 
   if (state === 'sent')
     return (
-      <div role="status" className="grid place-items-center rounded-xl border border-line bg-white p-8 text-center">
+      <div role="status" className="grid place-items-center rounded-xl bg-white p-8 text-center">
         <div>
           <p className="text-xl font-extrabold text-navy-900">Thank you!</p>
           <p className="mt-2 text-muted">Our team will contact you shortly.</p>
@@ -67,11 +67,11 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
     );
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2" aria-label="Enquiry form">
+    <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]" aria-label="Enquiry form">
       <label className="sr-only" htmlFor="cf-name">Name</label>
-      <input id="cf-name" name="name" required autoComplete="name" placeholder="Name *" className={field} />
+      <input id="cf-name" name="name" required autoComplete="name" placeholder="Full Name *" className={field} />
       <label className="sr-only" htmlFor="cf-email">Email</label>
-      <input id="cf-email" name="email" type="email" required autoComplete="email" placeholder="Email *" className={field} />
+      <input id="cf-email" name="email" type="email" required autoComplete="email" placeholder="Email Address *" className={field} />
       <label className="sr-only" htmlFor="cf-phone">Phone or WhatsApp</label>
       <input id="cf-phone" name="phone" type="tel" required autoComplete="tel" placeholder="Phone / WhatsApp *" className={field} />
       <label className="sr-only" htmlFor="cf-service">Service required</label>
@@ -84,17 +84,17 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         ))}
       </select>
       <label className="sr-only" htmlFor="cf-message">Message</label>
-      <textarea id="cf-message" name="message" required rows={3} placeholder="Message *" className={`${field} sm:col-span-2`} />
+      <textarea id="cf-message" name="message" required rows={2} placeholder="Your Message *" className={`${field} sm:col-span-2`} />
       <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <button
         type="submit"
         disabled={state === 'sending'}
-        className="flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 font-bold text-white transition hover:bg-brand-500 disabled:opacity-60 sm:col-span-2"
+        className="flex items-center justify-center gap-2 rounded-lg bg-leaf-500 px-7 py-3.5 text-lg font-bold text-white transition hover:bg-leaf-600 disabled:opacity-60 sm:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:self-center"
       >
-        {state === 'sending' ? 'Sending…' : 'Submit Request'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        {state === 'sending' ? 'Sending…' : 'Submit Enquiry'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
       {state === 'error' && (
-        <p role="alert" className="text-sm text-red-600 sm:col-span-2">
+        <p role="alert" className="text-sm text-red-300 sm:col-span-2">
           Something went wrong. Please WhatsApp us on {site.phoneDisplay}.
         </p>
       )}

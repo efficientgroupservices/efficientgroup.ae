@@ -23,9 +23,9 @@ export function PostCard({ post }: { post: Entry }) {
           )}
         </div>
         <div className="flex flex-1 flex-col p-4">
-          <h3 className="line-clamp-2 font-bold leading-snug text-navy-900 group-hover:text-brand-600">{post.title}</h3>
+          <h3 className="line-clamp-2 font-bold leading-snug text-navy-900 group-hover:text-leaf-600">{post.title}</h3>
           <p className="mt-auto flex items-center gap-1.5 pt-3 text-[0.82rem] text-muted">
-            <Calendar className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+            <Calendar className="h-3.5 w-3.5 text-leaf-600" aria-hidden="true" />
             <time dateTime={post.date}>{formatDate(post.date)}</time>
           </p>
         </div>

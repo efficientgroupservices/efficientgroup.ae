@@ -11,7 +11,7 @@ export function ActiveLink({ href, children }: { href: string; children: React.R
       href={href}
       aria-current={active ? 'page' : undefined}
       className={`relative rounded-md px-3 py-2 text-[0.9rem] font-semibold hover:text-brand-600 ${
-        active ? 'text-brand-600 after:absolute after:inset-x-3 after:-bottom-[0.95rem] after:h-0.5 after:bg-brand-600' : 'text-navy-900'
+        active ? 'text-leaf-600 after:absolute after:inset-x-3 after:-bottom-[0.95rem] after:h-0.5 after:bg-leaf-500' : 'text-navy-900'
       }`}
     >
       {children}
