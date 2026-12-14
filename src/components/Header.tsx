@@ -97,7 +97,7 @@ export function Header() {
                           const Icon = g.icon ? menuIcons[g.icon] : null;
                           return (
                             <div key={g.title}>
-                              <div className="flex items-start gap-3">
+                              <div className="flex min-h-[3.75rem] items-start gap-3">
                                 {Icon && (
                                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
                                     <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
