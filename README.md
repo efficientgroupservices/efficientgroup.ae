@@ -39,12 +39,12 @@ src/lib/site.ts          Business details and settings
 The WordPress uploads must keep their paths. Download every file listed in `image-urls-to-download.txt` (from the export) into
 `public/wp-content/uploads/…` with the same folder structure. Old image URLs indexed by Google Images will then keep working.
 
-`public/images/about-temp.jpg` was cut from the design mockup and is low resolution. Replace it with the real photo.
+Stock photos in `public/images/` are free Unsplash photos (sources in `public/images/IMAGE-CREDITS.md`). None of them shows a person.
 
 ## Status
 
 - [x] Design system: header with mega menus, footer, trust bar, service cards, CTA banners, AdSense slots
-- [x] Homepage, matching the approved design (hero without a person, as requested)
+- [x] Homepage, matching the approved design: Dubai skyline hero photo (no person), photo banners
 - [x] `/services/` hub page linking to every service and visa page
 - [x] Same title, description and canonical as the live site; Organization and WebSite JSON-LD
 - [x] The 53 old-slug 301 redirects; `trailingSlash: true`

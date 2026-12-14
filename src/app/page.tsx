@@ -24,7 +24,6 @@ import {
   Wrench,
 } from 'lucide-react';
 import { AdSlot } from '@/components/AdSlot';
-import { Skyline } from '@/components/Skyline';
 import { Newsletter } from '@/components/Newsletter';
 import { PostCard } from '@/components/PostCard';
 import { getEntry, getLatestPosts } from '@/lib/content';
@@ -71,10 +70,18 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-navy-950">
-        <div className="absolute inset-y-0 right-0 flex w-full items-end bg-gradient-to-b from-navy-950 via-[#1d4f9c] to-[#f2a15a] md:w-[66%]">
-          <Skyline className="h-auto max-h-full w-full" />
+        <div className="absolute inset-y-0 right-0 w-full md:w-[64%]">
+          <Image
+            src="/images/dubai-skyline-burj-khalifa-sunset.jpg"
+            alt="Dubai skyline with the Burj Khalifa at sunset"
+            fill
+            priority
+            sizes="(min-width: 768px) 64vw, 100vw"
+            className="object-cover object-[50%_38%]"
+          />
+          <div className="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-navy-950 via-navy-950/60 to-transparent md:block" aria-hidden="true" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 from-30% via-navy-950/80 via-45% to-transparent to-70%" aria-hidden="true" />
+        <div className="absolute inset-0 bg-navy-950/75 md:bg-transparent" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-14 md:pb-32 md:pt-20">
           <div className="max-w-xl text-white">
             <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2.6rem] md:text-5xl">
@@ -111,7 +118,7 @@ export default function HomePage() {
       {/* ABOUT */}
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-2">
         <div className="img-fallback relative aspect-[16/10] overflow-hidden rounded-2xl">
-          <Image src="/images/about-temp.jpg" alt="Efficient Group consultants meeting a client in Dubai" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/business-bay-dubai-sunset.jpg" alt="Business Bay towers in Dubai at sunset" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           <div className="absolute bottom-0 left-0 rounded-tr-2xl bg-navy-900 px-5 py-3 text-white">
             <p className="text-3xl font-extrabold leading-none">5+</p>
             <p className="text-sm font-semibold leading-tight">
@@ -171,8 +178,10 @@ export default function HomePage() {
 
       {/* CTA BANNERS */}
       <section className="mx-auto grid max-w-7xl gap-4 px-4 py-10 md:grid-cols-2">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-navy-950 to-navy-800 p-8 text-white">
-          <MessageCircleQuestion className="absolute -right-6 -top-6 h-40 w-40 text-white/5" aria-hidden="true" />
+        <div className="relative isolate overflow-hidden rounded-2xl bg-navy-950 p-8 text-white">
+          <Image src="/images/downtown-dubai-towers.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-10 object-cover object-[50%_30%]" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/30" aria-hidden="true" />
+          <MessageCircleQuestion className="mb-3 h-10 w-10 text-white/90" strokeWidth={1.5} aria-hidden="true" />
           <h2 className="text-2xl font-extrabold">Not Sure Which Setup Fits You?</h2>
           <p className="mt-2 max-w-md text-white/85">
             Tell us about your business and our consultants will recommend the best mainland, free zone or offshore option for you.
@@ -181,8 +190,10 @@ export default function HomePage() {
             Get a Recommendation <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-navy-900 to-brand-600 p-8 text-white">
-          <Briefcase className="absolute -right-6 -top-6 h-40 w-40 text-white/5" aria-hidden="true" />
+        <div className="relative isolate overflow-hidden rounded-2xl bg-navy-950 p-8 text-white">
+          <Image src="/images/uae-jobs-safety-helmets.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-10 object-cover" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-900/90 to-brand-600/30" aria-hidden="true" />
+          <Briefcase className="mb-3 h-10 w-10 text-white/90" strokeWidth={1.5} aria-hidden="true" />
           <h2 className="text-2xl font-extrabold">Jobs Hiring in UAE Now</h2>
           <p className="mt-2 max-w-md text-white/85">Explore the latest job opportunities in the UAE across multiple industries.</p>
           <Link href="/category/jobs/" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 font-bold text-navy-900 hover:bg-brand-50">
