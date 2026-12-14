@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
     const retired: [string, string][] = [
       ['/shop', '/'], ['/cart', '/'], ['/checkout', '/'], ['/my-account', '/'],
       ['/page-2', '/services/'], ['/page-3', '/services/'], ['/onepage', '/services/'], ['/pricing-table', '/services/'],
+      ['/estate-planning', '/services/'], ['/cloud-computing', '/services/'], ['/change-management', '/services/'],
       ['/team', '/about/'], ['/teams/:slug', '/about/'], ['/team-category/:slug', '/about/'],
       ['/portfolios/:slug', '/services/'], ['/portfolio-category/:slug', '/services/'],
       ['/testimonials/:slug', '/'], ['/testimonial-category/:slug', '/'],

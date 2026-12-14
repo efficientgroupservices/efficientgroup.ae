@@ -4,8 +4,9 @@ import { ContactSection } from '@/components/ContactSection';
 import { WhatsAppIcon } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
-import { cleanHtml, faqsOf, hasWrongContent, priceOf, tidyTitle, withHeadingIds, wordCount } from '@/lib/clean';
+import { calm, cleanHtml, faqsOf, hasWrongContent, priceOf, tidyTitle, withHeadingIds, wordCount } from '@/lib/clean';
 import type { Entry } from '@/lib/content';
+import { faqHtml } from '@/lib/faqs';
 import { allGroups as groups } from '@/lib/nav';
 import { faqSchema, graph, serviceSchema } from '@/lib/schema';
 import { site, whatsappLink } from '@/lib/site';
@@ -20,9 +21,10 @@ const steps = [
 ];
 
 export function PageView({ e }: { e: Entry }) {
-  const name = tidyTitle(e.title);
+  const isFaq = e.path === '/faq/';
+  const name = isFaq ? 'Frequently Asked Questions' : tidyTitle(e.title);
   const wrong = hasWrongContent(e.path, e.content_html);
-  const { html, toc } = withHeadingIds(wrong ? '' : cleanHtml(e.content_html, e.title));
+  const { html, toc } = withHeadingIds(wrong ? '' : isFaq ? faqHtml : cleanHtml(e.content_html, e.title));
   const thin = wordCount(html) < 40;
   const price = priceOf(e.content_html);
   const isVisa = /-(visa|work-permit)\/$/.test(e.path) || /visa/i.test(e.title);
@@ -31,7 +33,7 @@ export function PageView({ e }: { e: Entry }) {
   const group = groups.find((g) => g.links.some((l) => l.href === e.path));
   const related = (group?.links ?? groups[0].links).filter((l) => l.href !== e.path).slice(0, 10);
   const faqs = faqsOf(html);
-  const intro = wrong && e.seo.description.startsWith('Manpower Supply Services') ? '' : e.seo.description.replace(/^["“]+|["”]+$/g, '');
+  const intro = wrong && e.seo.description.startsWith('Manpower Supply Services') ? '' : calm(e.seo.description.replace(/^["“]+|["”]+$/g, ''));
   const wa = isService ? whatsappLink(`Hello Efficient Group, I am interested in ${name}.`) : whatsappLink();
 
   return (
@@ -73,7 +75,7 @@ export function PageView({ e }: { e: Entry }) {
                       { label: 'Email', value: site.email, href: `mailto:${site.email}` },
                       { label: 'Office', value: `${site.address.street}, ${site.address.display}` },
                     ].map((c) => (
-                      <li key={c.label} className="rounded-xl border border-line p-5">
+                      <li key={c.label} className={`rounded-xl border border-line p-5 ${c.label === 'Office' ? 'sm:col-span-2' : ''}`}>
                         <span className="block text-sm font-semibold text-muted">{c.label}</span>
                         {c.href ? <a href={c.href} className="!font-bold !no-underline">{c.value}</a> : <span className="font-bold text-navy-900">{c.value}</span>}
                       </li>
@@ -108,7 +110,7 @@ export function PageView({ e }: { e: Entry }) {
           )}
 
           {isService && (
-            <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl bg-brand-50 p-6">
+            <div className="mt-10 flex max-w-[46rem] flex-wrap items-center gap-4 rounded-2xl bg-brand-50 p-6">
               <p className="flex-1 text-lg font-bold text-navy-900">Need help with {name}? Talk to a consultant today.</p>
               <a href={wa} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-[#15803d] px-5 py-3 font-bold text-white hover:bg-[#126c33]">
                 <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp

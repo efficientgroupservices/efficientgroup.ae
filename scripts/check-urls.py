@@ -30,7 +30,8 @@ for row in csv.DictReader(open(os.path.join(root, 'efficientgroup-all-urls.csv')
     if want:
         if title != re.sub(r'\s+', ' ', want['title']).strip(): errs.append(f'title: {title!r}')
         wrong = want['description'].startswith('Manpower Supply Services in Dubai') and path != '/manpower-supplier-in-uae/'  # old page showed another page's text
-        if want['description'] and not wrong and desc != want['description']: errs.append('description differs')  # empty old descriptions get a new specific one
+        rewritten = path in ('/faq/', '/websites-development-services/')  # old description was the theme's sample text; rewritten on purpose
+        if want['description'] and not wrong and not rewritten and desc != want['description']: errs.append('description differs')  # empty old descriptions get a new specific one
     if canon != 'https://efficientgroup.ae' + path: errs.append(f'canonical: {canon!r}')
     if errs: problems.append((path, '; '.join(errs)))
     else: ok += 1

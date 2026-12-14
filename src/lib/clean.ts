@@ -10,11 +10,19 @@ export const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&
 export const wordCount = (html: string) => (textOf(html) ? textOf(html).split(' ').length : 0);
 
 // "USA VISA" → "USA Visa" for headings, menus and sentences.
-const ACRONYMS: Record<string, string> = { Usa: 'USA', Uae: 'UAE', Uk: 'UK', Id: 'ID', Vat: 'VAT', Pro: 'PRO', Noc: 'NOC', Ded: 'DED', Gcc: 'GCC', Llc: 'LLC' };
+const ACRONYMS: Record<string, string> = { Usa: 'USA', Uae: 'UAE', Uk: 'UK', Id: 'ID', Vat: 'VAT', Pro: 'PRO', Noc: 'NOC', Ded: 'DED', Gcc: 'GCC', Llc: 'LLC', Hr: 'HR' };
 export const tidyTitle = (t: string) =>
   /[A-Z]/.test(t) && t === t.toUpperCase()
-    ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Usa|Uae|Uk|Id|Vat|Pro|Noc|Ded|Gcc|Llc)\b/g, (m) => ACRONYMS[m]).replace(/\b(Of|In|And|For|The|To|A)\b/g, (m, _w, i: number) => (i === 0 ? m : m.toLowerCase()))
+    ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Usa|Uae|Uk|Id|Vat|Pro|Noc|Ded|Gcc|Llc|Hr)\b/g, (m) => ACRONYMS[m]).replace(/\b(Of|In|And|For|The|To|A)\b/g, (m, _w, i: number) => (i === 0 ? m : m.toLowerCase()))
     : t;
+
+const KEEP_CAPS = /^(UAE|USA|UK|GCC|NOC|VAT|PRO|DED|LLC|HR|ID|EID|KSA|EU|DL|RTA|MOHRE|ICP|GDRFA|AED|PDF)$/;
+/** "SALARY CERTIFICATE SHOWING YOUR ANNUAL INCOME" → "Salary certificate showing your annual income". */
+export const calm = (text: string) =>
+  text.replace(/\baed\b/g, 'AED').replace(/\b[A-Z]{2,}(?:[ ,/&-]+[A-Z]{2,}){2,}\b/g, (run, i: number) => {
+    const out = run.replace(/[A-Z]{2,}/g, (w: string) => (KEEP_CAPS.test(w) ? w : w.toLowerCase()));
+    return i === 0 || /[.!?:]\s*$/.test(text.slice(0, i)) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+  });
 
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const pageByTitle = new Map((pages as { title: string; path: string }[]).map((p) => [key(p.title), p.path]));
@@ -45,6 +53,8 @@ export function cleanHtml(html: string, title = ''): string {
   // Old buttons: filler text, dead links and short-links to unknown WhatsApp numbers are removed.
   s = s.replace(/<a class="button"[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (m, href: string, inner: string) => (!href || href === '#' || /wa\.link|wa\.me/.test(href) || FILLER.test(textOf(inner)) ? '' : m));
 
+  // The manpower stock photo was pasted on unrelated pages too.
+  if (!/manpower/i.test(title)) s = s.replace(/<img\b[^>]*manpower-supply-services[^>]*>/g, '');
   // Cards keep their box; every other wrapper <div> from the page builder is dropped.
   s = s.replace(/<div class="card">([\s\S]*?)<\/div>/g, '<article data-card>$1</article>');
   s = s.replace(/<\/?div\b[^>]*>/g, '');
@@ -75,8 +85,51 @@ export function cleanHtml(html: string, title = ''): string {
     return path ? `${a}<a href="${path}">${tidyTitle(textOf(inner))}</a>${b}` : `${a}${tidyTitle(textOf(inner))}${b}`;
   });
 
+  // Text the page builder left outside any paragraph gets one.
+  s = s.replace(/(<\/(?:h[2-6]|p|ul|ol|article|details)>)\s*([^<\s][\s\S]*?)(?=<(?:h[2-6]|p|ul|ol|article|details|table|figure|blockquote|hr)\b|$)/g, '$1<p>$2</p>');
+  // Whole paragraphs set in italics read as noise: plain text instead.
+  s = s.replace(/<p>\s*<(em|i)>([\s\S]*?)<\/\1>\s*<\/p>/g, '<p>$2</p>');
+  // Lines typed with a leading dash become a real list.
+  s = s.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner: string) => {
+    const lines = inner.split(/<br\s*\/?>/).map((l) => l.trim()).filter((l) => l && !/^[.\-–•]+$/.test(l));
+    if (lines.filter((l) => /^[-–•]\s*\S/.test(l)).length < 2) return m;
+    let out = '';
+    let open = false;
+    for (const l of lines) {
+      const item = /^[-–•]\s*(.+)$/.exec(l);
+      if (item) out += `${open ? '' : '<ul>'}<li>${item[1]}</li>`;
+      else out += `${open ? '</ul>' : ''}<p>${l}</p>`;
+      open = !!item;
+    }
+    return out + (open ? '</ul>' : '');
+  });
+  s = s.replace(/<li>\s+/g, '<li>');
+  // A list item with a line break in it is two items.
+  s = s.replace(/<li>([^<]*?)<br\s*\/?>\s*([^<]+?)<\/li>/g, '<li>$1</li><li>$2</li>');
+  // Shouting capitals inside sentences, list items and headings.
+  s = s.replace(/<li>([^<]+)<\/li>/g, (m, t: string) => (/[A-Z]/.test(t) && t === t.toUpperCase() ? `<li>${tidyTitle(t.trim())}</li>` : m));
+  s = s.replace(/>([^<]+)</g, (_m, t: string) => `>${calm(/[A-Z]{3}/.test(t) && t.replace(/&[a-z]+;/g, '') === t.replace(/&[a-z]+;/g, '').toUpperCase() && t.trim().length > 8 ? t.replace(t.trim(), tidyTitle(t.trim().replace(/&amp;/g, '&')).replace(/&/g, '&amp;')) : t).replace(/(?<=[a-z,] )[A-Z]{6,}\b/g, (w) => (KEEP_CAPS.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase())).replace(/\s+([,.])(?=\s|$)/g, '$1').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')')}<`);
+  s = s.replace(/<(h[2-6])>([^<]+)<\/\1>/g, (_m, h: string, t: string) => `<${h}>${t.replace(/\b[A-Z]{4,}\b/g, (w) => (KEEP_CAPS.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase()))}</${h}>`);
+
   // Line breaks: a break in the middle of a sentence becomes a space, a break between sentences a new paragraph.
   s = s.replace(/<p>([\s\S]*?)<\/p>/g, (_m, inner: string) => `<p>${inner.replace(/\s*<br\s*\/?>\s*(?=[a-z(])/g, ' ').replace(/\s*<br\s*\/?>\s*/g, '</p><p>')}</p>`);
+
+  // Sentences glued together ("said.The") get their space back; a rule right before a heading is doubled, so it goes.
+  s = s.replace(/>([^<]+)</g, (_m, t: string) => `>${t.replace(/([a-z]{3})\.([A-Z][a-z])/g, '$1. $2')}<`);
+  s = s.replace(/<hr\s*\/?>\s*(?=<h[2-6])/g, '');
+  // A wall of text (120+ words in one paragraph) is split into short paragraphs at sentence ends.
+  s = s.replace(/<p>([^<]{600,})<\/p>/g, (m, t: string) => {
+    if (t.split(/\s+/).length < 120) return m;
+    const parts: string[] = [];
+    let cur = '';
+    for (const sentence of t.split(/(?<=[a-z]{3}[.!?]["”’)]?)\s+(?=["“‘(]?[A-Z])/)) {
+      cur += (cur ? ' ' : '') + sentence;
+      if (cur.split(/\s+/).length >= 55) { parts.push(cur); cur = ''; }
+    }
+    if (cur && cur.split(/\s+/).length < 20 && parts.length) parts[parts.length - 1] += ` ${cur}`;
+    else if (cur) parts.push(cur);
+    return parts.map((x) => `<p>${x}</p>`).join('');
+  });
 
   // Images: lazy loading and alt text; links: internal ones relative, external ones in a new tab.
   const alt = title.replace(/"/g, '&quot;');

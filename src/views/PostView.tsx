@@ -46,7 +46,7 @@ export function PostView({ e }: { e: Entry }) {
               {toc.map((t) => (
                 <li key={t.id}>
                   <a href={`#${t.id}`} className="text-brand-600 hover:underline">
-                    {t.text}
+                    {t.text.replace(/^\d+[.)]\s*/, '')}
                   </a>
                 </li>
               ))}

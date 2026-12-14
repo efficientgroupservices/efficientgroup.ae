@@ -22,6 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (e.type !== 'post') {
     const name = tidyTitle(e.title);
     // Pages that showed the Manpower article also carried its text as their description: give them their own.
+    if (e.path === '/faq/')
+      return seoMetadata({ ...e.seo, description: `Answers to common questions about ${site.name}: our services, office location, contact numbers, costs, processing times and the documents you need.` }, e.path);
+    // The old description here was the theme's sample text.
+    if (e.path === '/websites-development-services/')
+      return seoMetadata({ ...e.seo, description: 'Website development in Dubai and across the UAE: corporate websites, e-commerce stores and blogs that are fast, mobile-friendly and built to rank on Google.' }, e.path);
     const seo = hasWrongContent(e.path, e.content_html) && e.seo.description.startsWith('Manpower Supply Services') ? { ...e.seo, description: '' } : e.seo;
     return seoMetadata(seo, e.path, {}, `${name} in Dubai, UAE. Contact ${site.name} for requirements, documents, cost and processing time for ${name}. Call or WhatsApp ${site.phoneDisplay}.`);
   }

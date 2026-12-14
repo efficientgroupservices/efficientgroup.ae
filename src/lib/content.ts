@@ -50,7 +50,7 @@ export const getTerms = (taxonomy: keyof typeof taxonomies) => taxonomies[taxono
 export const imageSrc = (img: Image | null) => (img ? (img.path ? imageBase + img.path : img.url) : null);
 
 // Pages that are theme demo leftovers or empty WooCommerce pages: 301-redirected in next.config.ts instead of rebuilt.
-export const RETIRED_PAGES = ['/shop/', '/cart/', '/checkout/', '/my-account/', '/page-2/', '/page-3/', '/onepage/', '/pricing-table/', '/team/'];
+export const RETIRED_PAGES = ['/shop/', '/cart/', '/checkout/', '/my-account/', '/page-2/', '/page-3/', '/onepage/', '/pricing-table/', '/team/', '/estate-planning/', '/cloud-computing/', '/change-management/'];
 
 export const getPages = () =>
   (pages as unknown as Entry[]).filter((p) => p.path !== '/' && p.path !== '/blog/' && !RETIRED_PAGES.includes(p.path));

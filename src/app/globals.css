@@ -72,7 +72,7 @@ body {
   @apply mt-0;
 }
 .prose-content img {
-  @apply h-auto max-w-full rounded-xl;
+  @apply h-auto max-h-[24rem] w-auto max-w-full rounded-2xl;
 }
 .prose-content table {
   @apply w-full border-collapse text-left text-[0.95rem];
@@ -83,6 +83,9 @@ body {
 }
 .prose-content th {
   @apply bg-surface font-bold text-navy-900;
+}
+.prose-content hr {
+  @apply my-10 border-0 border-t border-line;
 }
 .prose-content blockquote {
   @apply rounded-r-xl border-l-4 border-brand-600 bg-brand-50 px-5 py-4;
