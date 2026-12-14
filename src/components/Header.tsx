@@ -66,7 +66,7 @@ export function TopBar() {
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
         <Logo />
 
         <nav aria-label="Main" className="hidden xl:block">

@@ -15,7 +15,7 @@ export function organizationSchema() {
     name: site.name,
     alternateName: site.shortName,
     url: `${site.url}/`,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/images/logo.png`,
     description: site.description,
     email: site.email,
     telephone: [site.phone, site.phone2],
