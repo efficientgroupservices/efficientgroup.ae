@@ -2,7 +2,7 @@ import pages from '@data/pages.json';
 import { imageBase } from './site';
 
 // Leftover Reobiz theme demo text that was never replaced on the WordPress site.
-const DEMO = /(lorem ipsum|egestas quis|ullamcorper|at vero eos|john doe|reobiztheme|rstheme|envato|leverage agil|dolor sit amet|consectetur|quis ipsum suspendisse)/i;
+const DEMO = /(lorem ipsum|egestas quis|ullamcorper|at vero eos|john doe|reobiztheme|rstheme|envato|leverage agil|dolor sit amet|consectetur|quis ipsum suspendisse|complete solution focused of any business|we are customer focused|success rate almost 100%|start your business with brainstorming|our team members|read latest updates|customers reviews)/i;
 // Filler lines and buttons from the old page builder; every page now has its own clear call-to-action instead.
 const FILLER = /^(what are you waiting for\??|call now!?|whats?app now!?|discover more|read more|learn more|get started)$/i;
 
@@ -10,10 +10,10 @@ export const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&
 export const wordCount = (html: string) => (textOf(html) ? textOf(html).split(' ').length : 0);
 
 // "USA VISA" → "USA Visa" for headings, menus and sentences.
-const ACRONYMS: Record<string, string> = { Usa: 'USA', Uae: 'UAE', Uk: 'UK', Id: 'ID', Vat: 'VAT', Pro: 'PRO', Noc: 'NOC', Ded: 'DED', Gcc: 'GCC' };
+const ACRONYMS: Record<string, string> = { Usa: 'USA', Uae: 'UAE', Uk: 'UK', Id: 'ID', Vat: 'VAT', Pro: 'PRO', Noc: 'NOC', Ded: 'DED', Gcc: 'GCC', Llc: 'LLC' };
 export const tidyTitle = (t: string) =>
   /[A-Z]/.test(t) && t === t.toUpperCase()
-    ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Usa|Uae|Uk|Id|Vat|Pro|Noc|Ded|Gcc)\b/g, (m) => ACRONYMS[m]).replace(/\b(Of|In|And|For|The|To|A)\b/g, (m, _w, i: number) => (i === 0 ? m : m.toLowerCase()))
+    ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Usa|Uae|Uk|Id|Vat|Pro|Noc|Ded|Gcc|Llc)\b/g, (m) => ACRONYMS[m]).replace(/\b(Of|In|And|For|The|To|A)\b/g, (m, _w, i: number) => (i === 0 ? m : m.toLowerCase()))
     : t;
 
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -39,6 +39,8 @@ export function cleanHtml(html: string, title = ''): string {
 
   // Demo images and demo links go; the words inside a demo link stay.
   s = s.replace(/<img\b[^>]*>/g, (m) => (/reobiztheme|rstheme/.test(m) ? '' : m));
+  s = s.replace(/<a class="button"[^>]*href="[^"]*(?:reobiztheme|rstheme)[^"]*"[^>]*>[\s\S]*?<\/a>/g, '');
+  s = s.replace(/Lorem ipsum[^<]*(?:<br\s*\/?>[^<]*)?/g, '');
   s = s.replace(/<a\b[^>]*href="[^"]*(?:reobiztheme|rstheme)[^"]*"[^>]*>([\s\S]*?)<\/a>/g, '$1');
   // Old buttons: filler text, dead links and short-links to unknown WhatsApp numbers are removed.
   s = s.replace(/<a class="button"[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (m, href: string, inner: string) => (!href || href === '#' || /wa\.link|wa\.me/.test(href) || FILLER.test(textOf(inner)) ? '' : m));
@@ -85,6 +87,17 @@ export function cleanHtml(html: string, title = ''): string {
 
   // Empty leftovers.
   for (let i = 0; i < 3; i++) s = s.replace(/<(p|h[2-6]|li|ul|ol|strong|em|span|a)\b[^>]*>(?:\s|&nbsp;)*<\/\1>/g, '');
+  s = s.replace(/\bCertifcate\b/g, 'Certificate');
+  // Cards: the old theme's stock icons go (they rendered huge and said nothing); real logos stay.
+  s = s.replace(/<article class="card">[\s\S]*?<\/article>/g, (m) => m.replace(/<img\b[^>]*\/wp-content\/uploads\/2023\/07\/[^>]*>/g, ''));
+  // A run of cards that are only a title becomes a tick list; other runs of cards sit in a grid.
+  const CARD = '<article class="card">[\\s\\S]*?<\\/article>';
+  s = s.replace(new RegExp(`(?:${CARD}\\s*){2,}`, 'g'), (run) => {
+    const cards = [...new Set(run.match(new RegExp(CARD, 'g')) ?? [])]; // the old pages repeated some cards
+    const titleOnly = cards.every((c) => /^<article class="card">\s*<h[2-4]>[\s\S]*?<\/h[2-4]>\s*<\/article>$/.test(c));
+    if (titleOnly) return `<ul class="checklist">${cards.map((c) => `<li>${c.replace(/<\/?(?:article|h[2-4])\b[^>]*>/g, '').trim()}</li>`).join('')}</ul>\n`;
+    return `<div class="card-grid">${cards.join('')}</div>\n`;
+  });
   // Headings left with nothing under them (their section was a slider, form or demo block) are removed.
   for (let i = 0; i < 4; i++) {
     s = s.replace(/<h([2-6])>(?:(?!<\/h\1>)[\s\S])*<\/h\1>\s*(?=<h([2-6])>|$)/g, (m, a: string, b?: string) => (!b || Number(b) <= Number(a) ? '' : m));

@@ -105,6 +105,30 @@ body {
 .prose-content .card + .card {
   @apply mt-4;
 }
+.prose-content .card h3 a,
+.prose-content ul.checklist a {
+  @apply font-bold text-navy-900 no-underline hover:text-brand-600;
+}
+.prose-content .card-grid {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+.prose-content .card-grid .card {
+  @apply mt-0 h-full;
+}
+.prose-content .card img {
+  @apply mb-3 mt-0 h-auto max-h-16 w-auto max-w-[10rem] rounded-none object-contain shadow-none;
+}
+.prose-content ul.checklist {
+  @apply grid list-none gap-x-6 gap-y-2.5 rounded-2xl border border-line bg-surface p-5 pl-5 sm:grid-cols-2 sm:p-6;
+}
+.prose-content ul.checklist li {
+  @apply relative m-0 pl-8 font-semibold text-navy-900;
+}
+.prose-content ul.checklist li::before {
+  content: '';
+  @apply absolute left-0 top-[0.2em] h-5 w-5 rounded-full bg-brand-600;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z' clip-rule='evenodd'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .prose-content a.button {
   @apply inline-flex rounded-lg bg-brand-600 px-5 py-2.5 font-bold text-white no-underline hover:bg-brand-500;
 }
