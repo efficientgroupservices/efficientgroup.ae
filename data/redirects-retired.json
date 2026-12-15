@@ -1,0 +1,130 @@
+[
+ {
+  "source": "/shop",
+  "destination": "/"
+ },
+ {
+  "source": "/cart",
+  "destination": "/"
+ },
+ {
+  "source": "/checkout",
+  "destination": "/"
+ },
+ {
+  "source": "/my-account",
+  "destination": "/"
+ },
+ {
+  "source": "/page-2",
+  "destination": "/services/"
+ },
+ {
+  "source": "/page-3",
+  "destination": "/services/"
+ },
+ {
+  "source": "/onepage",
+  "destination": "/services/"
+ },
+ {
+  "source": "/pricing-table",
+  "destination": "/services/"
+ },
+ {
+  "source": "/estate-planning",
+  "destination": "/services/"
+ },
+ {
+  "source": "/cloud-computing",
+  "destination": "/services/"
+ },
+ {
+  "source": "/change-management",
+  "destination": "/services/"
+ },
+ {
+  "source": "/team",
+  "destination": "/about/"
+ },
+ {
+  "source": "/teams/:slug",
+  "destination": "/about/"
+ },
+ {
+  "source": "/team-category/:slug",
+  "destination": "/about/"
+ },
+ {
+  "source": "/portfolios/:slug",
+  "destination": "/services/"
+ },
+ {
+  "source": "/portfolio-category/:slug",
+  "destination": "/services/"
+ },
+ {
+  "source": "/testimonials/:slug",
+  "destination": "/"
+ },
+ {
+  "source": "/testimonial-category/:slug",
+  "destination": "/"
+ },
+ {
+  "source": "/events",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/events/:slug",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/event-category/:slug",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/web-stories",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/web-stories/2",
+  "destination": "/2-year-residency-visa/"
+ },
+ {
+  "source": "/web-stories/business-consulting-services-in-uae",
+  "destination": "/consultation-services/"
+ },
+ {
+  "source": "/author/:slug*",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/:year(\\\\d{4})",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/:year(\\\\d{4})/:month(\\\\d{2})",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/:year(\\\\d{4})/:month(\\\\d{2})/:day(\\\\d{2})",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/blog/page/1",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/category/:slug/page/:n",
+  "destination": "/category/:slug/"
+ },
+ {
+  "source": "/tag/:slug/page/:n",
+  "destination": "/tag/:slug/"
+ },
+ {
+  "source": "/comments/feed",
+  "destination": "/feed/"
+ }
+]
