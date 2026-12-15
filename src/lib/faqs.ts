@@ -8,7 +8,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Where is your office?',
-    a: `Our office is at ${site.address.street}, ${site.address.display}.`,
+    a: `Our office is at ${site.address.street}, ${site.address.display}. Office hours are ${site.hours.display}.`,
   },
   {
     q: 'How can I contact you?',

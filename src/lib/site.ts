@@ -14,13 +14,13 @@ export const site = {
   whatsapp: '971529086662',
   email: 'info@efficientgroup.ae',
   address: {
-    street: 'Office No. 209, Arzoo Building, Al Qusais 2, Near Al Tawar Center',
+    street: 'Sharjah Islamic Building, Office No. 209, Al Qusais 2, Near Al Tawar Center',
     locality: 'Dubai',
     region: 'Dubai',
     country: 'AE',
     display: 'Dubai, United Arab Emirates',
   },
-  // Add the real profile URLs; empty ones are not shown.
+  hours: { display: '09:00 AM to 06:00 PM', opens: '09:00', closes: '18:00' },
   // Add the real profile URLs; empty ones are not shown.
   social: {
     facebook: '',

@@ -197,8 +197,9 @@ export function PageView({ e }: { e: Entry }) {
                   { label: 'WhatsApp', value: site.phoneDisplay, href: wa },
                   { label: 'Email', value: site.email, href: `mailto:${site.email}` },
                   { label: 'Office', value: `${site.address.street}, ${site.address.display}` },
+                  { label: 'Office hours', value: site.hours.display },
                 ].map((c) => (
-                  <li key={c.label} className={`rounded-xl border border-line p-5 ${c.label === 'Office' ? 'sm:col-span-2' : ''}`}>
+                  <li key={c.label} className={`rounded-xl border border-line p-5 ${c.label.startsWith('Office') ? 'sm:col-span-2' : ''}`}>
                     <span className="block text-sm font-semibold text-muted">{c.label}</span>
                     {c.href ? (
                       <a href={c.href} className="font-bold text-brand-600 hover:underline">

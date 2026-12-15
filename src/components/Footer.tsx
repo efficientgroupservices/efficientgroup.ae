@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ChevronRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialIcons } from './SocialIcons';
 import { WhatsAppIcon } from './Header';
@@ -58,6 +58,9 @@ export function Footer() {
               <span>
                 {site.address.street}, {site.address.display}
               </span>
+            </p>
+            <p className="flex items-center gap-2.5">
+              <Clock className="h-4 w-4 shrink-0" aria-hidden="true" /> Office hours: {site.hours.display}
             </p>
           </address>
         </div>

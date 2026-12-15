@@ -17,6 +17,7 @@ export function GET() {
     `> ${site.description}`,
     '',
     `- Location: ${site.address.street}, ${site.address.display}`,
+    `- Office hours: ${site.hours.display}`,
     `- Phone / WhatsApp: ${site.phone}`,
     `- Phone: ${site.phone2}`,
     `- Email: ${site.email}`,
