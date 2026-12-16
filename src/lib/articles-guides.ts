@@ -92,7 +92,12 @@ export const guidePosts: NewPost[] = [
 <li>Pakistani identity card (CNIC). GDRFA lists the national identity card as a requirement for nationals of Pakistan, Iraq, Iran and Afghanistan.</li>
 </ul>
 <h3>Proof that they are your parents</h3>
-<p>GDRFA asks you to prove the relationship. For parents, the usual document is <strong>your own birth certificate</strong>, which names your father and mother. For a mother visiting with your father, their marriage certificate may also be asked for. Gulf News reports that GDRFA expects these certificates to be attested. For Pakistani documents, attestation normally goes through Pakistan's Ministry of Foreign Affairs and the UAE Embassy in Islamabad (or the UAE Consulate in Karachi), followed by the UAE Ministry of Foreign Affairs. Confirm what your case needs when you apply.</p>
+<p>GDRFA asks you to prove the relationship. For parents, the usual document is <strong>your own birth certificate</strong>, which names your father and mother. For a mother visiting with your father, their marriage certificate may also be asked for. Gulf News reports that GDRFA expects these certificates to be attested.</p>
+<p>For a Pakistani birth certificate, use the NADRA birth certificate and attest it in two steps:</p>
+<ol>
+<li><strong>Ministry of Foreign Affairs, Pakistan:</strong> at its office in Islamabad or one of its camp offices in Karachi, Lahore, Peshawar or Quetta. The UAE missions will not attest a Pakistani document without this first stamp.</li>
+<li><strong>UAE Embassy in Islamabad or UAE Consulate General in Karachi:</strong> apply online on the UAE Ministry of Foreign Affairs website with UAE PASS. The attestation is digital: you receive the document by email, certified by both the UAE mission and the UAE Ministry of Foreign Affairs, and the original comes back by courier. The UAE Embassy asks for copies of the CNIC and passport of the father, mother and child with a birth certificate.</li>
+</ol>
 <p><strong>Tip:</strong> make sure the names on your birth certificate, your passport and your parents' passports and CNICs are spelled the same way. Spelling differences are a common reason for applications being sent back.</p>
 
 <h2>How to apply, step by step</h2>
@@ -182,6 +187,10 @@ ${sourceList([
   ['https://gulfnews.com/business/tourism/gdrfa-clarifies-visit-visa-rules-for-relatives-and-friends-1.500610820', 'Gulf News: GDRFA clarifies salary bands, entry within 60 days and 120-day limit (July 2026)'],
   ['https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-210.html', 'KPMG: GDRFA visit visa rules for relatives and friends (2026)'],
   ['https://icp.gov.ae', 'ICP: residents of emirates other than Dubai'],
+  ['https://www.mofa.gov.ae/missions/islamabad/services/services-for-individuals/attestation-information', 'UAE Embassy Islamabad: Pakistani documents need Pakistan MOFA attestation first; digital attestation'],
+  ['https://www.mofa.gov.ae/en/missions/islamabad/services/digital-attestation', 'UAE Embassy Islamabad: digital attestation steps (certified by the Embassy and UAE MOFA)'],
+  ['https://www.mofa.gov.ae/missions/islamabad/services/visas', 'UAE Embassy Islamabad: NADRA birth certificate needs prior Pakistan MOFA attestation, with CNIC and passport copies'],
+  ['https://mofa.gov.pk/abu-dhabi-attestation', 'Ministry of Foreign Affairs, Pakistan: attestation offices in Islamabad, Karachi, Lahore, Peshawar and Quetta'],
 ])}`,
   },
 
