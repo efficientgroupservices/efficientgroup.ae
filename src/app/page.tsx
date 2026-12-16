@@ -184,7 +184,7 @@ export default function HomePage() {
             </p>
             <h1 className="mt-6 text-[2rem] font-extrabold leading-[1.12] tracking-tight sm:text-[2.6rem] md:text-[2.9rem]">
               <span className="block">Manpower Recruitment &amp; Supply,</span>
-              <span className="block">Business Setup,</span>
+              <span className="block">Business Setup <span className="whitespace-nowrap">in UAE,</span></span>
               <span className="block text-[#4da3ff]">
                 <span className="whitespace-nowrap">Global Visas</span> <span className="whitespace-nowrap">&amp; Work Permits</span>
               </span>
