@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PostList } from '@/components/PostList';
-import { getTerm, postsForTerm, termsWithPosts } from '@/lib/content';
+import { getPages, getPosts, getTerm, postsForTerm, termsWithPosts } from '@/lib/content';
 import { seoMetadata } from '@/lib/meta';
 import { site } from '@/lib/site';
 
@@ -12,7 +12,11 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getTerm('category', (await params).slug);
-  return t ? seoMetadata(t.seo, t.path, {}, `Articles, guides and news about ${t.name} in the UAE from ${site.name}.`) : {};
+  if (!t) return {};
+  // A term named like a post or service page would share its title: the list page says it is a list of articles.
+  const clash = [...getPages(), ...getPosts()].some((e) => e.seo.title === t.seo.title);
+  const seo = clash ? { ...t.seo, title: `${t.name} Articles - ${site.name}` } : t.seo;
+  return seoMetadata(seo, t.path, {}, `Articles, guides and news about ${t.name} in the UAE from ${site.name}.`);
 }
 
 export default async function TermPage({ params }: Props) {

@@ -55,6 +55,6 @@ Stock photos in `public/images/` are free Unsplash photos (sources in `public/im
 - [x] RSS at `/feed/`, `llms-full.txt`, security headers, default social image, table of contents on posts, redirects for author/date archives
 - [x] Lighthouse SEO score 100 on home, service, post and blog pages
 - [ ] After launch: run `python3 scripts/indexnow.py`, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools
-- [ ] Copy WordPress uploads into `public/wp-content/uploads/` and set `NEXT_PUBLIC_WP_IMAGE_BASE=` (until then images load from the live WordPress site)
+- [ ] Copy WordPress uploads into `public/wp-content/uploads/` (the WordPress server is gone; until the files are copied, posts show a stock photo that matches their topic and missing images are left out of the text)
 - [x] Official logo (colour in the header, silver in the footer, ribbon mark as the browser icon)
 - [ ] Team photos, reviews and social links

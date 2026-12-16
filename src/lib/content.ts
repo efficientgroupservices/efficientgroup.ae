@@ -7,6 +7,8 @@ import teams from '@data/teams.json';
 import testimonials from '@data/testimonials.json';
 import webStories from '@data/web-stories.json';
 import taxonomies from '@data/taxonomies.json';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { imageBase } from './site';
 
 export type Image = { id: number; url: string; path: string | null; alt: string; width: number | null; height: number | null };
@@ -47,9 +49,18 @@ const rebrand = (t: string) =>
         .replace(/\bover 10 years\b/gi, 'over 15 years')
         .replace(/\bover a decade of experience\b/gi, 'over 15 years of experience')
         .replace(/\bfor over a decade\b/gi, 'for over 15 years')
+        .replace(/(?<![-/\w])Uae(?![-\w.])/g, 'UAE') // not inside file names
     : t;
+// Titles typed as "in Uae" or "Pro Services" get their acronyms back.
+const acronyms = (t: string) => t.replace(/\bUae\b/g, 'UAE').replace(/\bPro (Services?|Service Provider)\b/g, 'PRO $1');
 const fix = (list: unknown) =>
-  (list as Entry[]).map((e) => ({ ...e, content_html: rebrand(e.content_html), excerpt: rebrand(e.excerpt), seo: { ...e.seo, description: rebrand(e.seo.description) } }));
+  (list as Entry[]).map((e) => ({
+    ...e,
+    title: acronyms(e.title),
+    content_html: rebrand(e.content_html),
+    excerpt: rebrand(e.excerpt),
+    seo: { ...e.seo, title: acronyms(e.seo.title), description: rebrand(e.seo.description) },
+  }));
 const pageList = fix(pages);
 const postList = [...fix(posts), ...newPosts];
 
@@ -62,8 +73,48 @@ export const getLatestPosts = (n: number, withImage = true) =>
   getPosts().filter((p) => !withImage || p.featured_image).slice(0, n);
 export const getTerms = (taxonomy: keyof typeof taxonomies) => taxonomies[taxonomy] as unknown as Term[];
 
-// Images live under the same /wp-content/uploads/ path as on WordPress, so old image URLs keep working.
-export const imageSrc = (img: Image | null) => (img ? (img.path ? imageBase + img.path : img.url) : null);
+// A site image is used only when its file is in public/. The old WordPress uploads are not there (yet), and the
+// WordPress server is gone, so pointing at them would show broken images. Once they are copied into
+// public/wp-content/uploads/ with the same paths, they appear again automatically.
+const PUBLIC_DIR = join(process.cwd(), 'public');
+export const hasFile = (path: string) => {
+  try {
+    return existsSync(join(PUBLIC_DIR, decodeURIComponent(path.split(/[?#]/)[0])));
+  } catch {
+    return false;
+  }
+};
+export const imageSrc = (img: Image | null) => {
+  if (!img) return null;
+  if (img.path) return imageBase ? imageBase + img.path : hasFile(img.path) ? img.path : null;
+  if (img.url.startsWith('/')) return hasFile(img.url) ? img.url : null;
+  return /^https?:\/\/(?:www\.)?efficientgroup\.ae\//.test(img.url) ? null : img.url;
+};
+
+// Posts without a working photo get a stock photo that fits their topic, always the same one for the same post.
+const COVERS = {
+  visa: ['/images/passport-visa-stamps.jpg', '/images/passport-visa-application.jpg', '/images/eg-visa-passport.jpg', '/images/eg-visa-passport-stamps.jpg'],
+  jobs: ['/images/uae-jobs-safety-helmets.jpg', '/images/eg-cta-jobs-hard-hats.jpg'],
+  business: ['/images/business-bay-dubai-sunset.jpg', '/images/eg-about-business-bay.jpg', '/images/downtown-dubai-towers.jpg', '/images/eg-cta-downtown-dubai.jpg'],
+  dubai: ['/images/dubai-skyline-burj-khalifa-sunset.jpg', '/images/dubai-skyline-night.jpg', '/images/dubai-skyline-silhouette-sunset.jpg', '/images/eg-hero-dubai-skyline.jpg', '/images/eg-header-skyline-sunset.jpg'],
+};
+const coverFor = (e: Entry) => {
+  const topic = `${e.title} ${e.categories.map((c) => c.slug).join(' ')}`.toLowerCase();
+  const set = /visa|passport|immigration|residen|umrah|emirates id|absconding/.test(topic)
+    ? COVERS.visa
+    : /job|manpower|labour|labor|worker|recruit|construction/.test(topic)
+      ? COVERS.jobs
+      : /business|company|licen[cs]e|pro service|tax|vat|bank|invest|econom|trade|market|profit/.test(topic)
+        ? COVERS.business
+        : COVERS.dubai;
+  const n = [...e.slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return set[n % set.length];
+};
+/** The picture shown for a post: its own photo when the file exists, otherwise a matching stock photo. */
+export const postImage = (e: Entry) => {
+  const own = imageSrc(e.featured_image);
+  return own ? { src: own, alt: e.featured_image?.alt || e.title, own: true } : { src: coverFor(e), alt: '', own: false };
+};
 
 // Pages that are theme demo leftovers or empty WooCommerce pages: 301-redirected in next.config.ts instead of rebuilt.
 export const RETIRED_PAGES = ['/shop/', '/cart/', '/checkout/', '/my-account/', '/page-2/', '/page-3/', '/onepage/', '/pricing-table/', '/team/', '/estate-planning/', '/cloud-computing/', '/change-management/'];

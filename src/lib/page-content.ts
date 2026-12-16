@@ -3,7 +3,7 @@
 // and kept general on purpose: fees, thresholds and processing times change, so pages point to a consultant for those.
 
 type Section = { h: string; p?: string; list?: string[]; note?: string };
-type Page = { lead: string; sections: Section[] };
+type Page = { lead: string; sections: Section[]; noNote?: boolean };
 
 export const REVIEWED = 'December 2026';
 
@@ -34,6 +34,39 @@ const workPermit = (country: string, note = '', guide = ''): Page => ({
 });
 
 export const pageContent: Record<string, Page> = {
+  '/about/': {
+    lead: 'Efficient Group of Companies is a Dubai-based consultancy that has helped people and businesses with work permits, visas, manpower and company paperwork since 2010.',
+    noNote: true,
+    sections: [
+      {
+        h: 'Who we are',
+        p: 'From our office in Al Qusais, Dubai, our consultants handle the applications and government paperwork involved in working abroad, hiring staff and running a company in the UAE. We tell you the documents, cost and steps before you start, and we follow your case until it is finished.',
+      },
+      {
+        h: 'What we do',
+        list: [
+          '<a href="/services/#europe-work-permits">Europe work permits</a> for Poland, Romania, Hungary, Malta, Croatia, Bulgaria, Serbia and Lithuania',
+          '<a href="/services/#international-visas">Visas for Europe and countries worldwide</a>, including the <a href="/schengen-visa/">Schengen visa</a>, UK, USA and Canada',
+          '<a href="/manpower-supplier-in-uae/">Manpower and labour supply</a> for construction, maintenance, cleaning and other projects in the UAE',
+          '<a href="/recruitment-services/">Recruitment</a> of skilled and general staff',
+          '<a href="/business-setup/">Business setup</a>, <a href="/company-pro-services/">PRO services</a> and <a href="/services/#uae-visas">UAE visas</a>',
+        ],
+      },
+      {
+        h: 'How we work',
+        list: ['A free first consultation to understand your case', 'A clear list of documents and the cost before you pay', 'Applications prepared, checked and submitted for you', 'Regular updates until the result is in your hands'],
+      },
+      {
+        h: 'Why clients choose us',
+        list: ['Serving clients in the UAE since 2010', 'One team for work permits, visas, manpower and company services', 'Honest advice: if your case is unlikely to succeed, we tell you before you spend money', 'An office in Dubai that you can visit, open 09:00 AM to 06:00 PM'],
+      },
+    ],
+  },
+  '/partners/': {
+    lead: 'Efficient Group of Companies works with partner companies in the UAE, so that clients can be served by one team from start to finish.',
+    noNote: true,
+    sections: [{ h: 'Our partner companies', list: ['Efficient Documents Clearing Services LLC', 'Diamond Expert Technical Services LLC', 'Supreme Expert Technical Services LLC'] }],
+  },
   '/golden-visa/': {
     lead: 'The UAE Golden Visa is a long-term residence visa, valid for 5 or 10 years and renewable, that lets you live, work and study in the UAE without a sponsor.',
     sections: [
@@ -346,6 +379,6 @@ export function pageContentHtml(path: string): string | null {
   return (
     `<p>${c.lead}</p>` +
     c.sections.map((s) => `<h2>${s.h}</h2>${s.p ? `<p>${s.p}</p>` : ''}${list(s.list)}${s.note ? `<p>${s.note}</p>` : ''}`).join('') +
-    `<h2>Please note</h2><p>Rules, fees and processing times are set by the authorities and change. We confirm the current requirements for your case before you apply. Last reviewed: ${REVIEWED}.</p>`
+    (c.noNote ? '' : `<h2>Please note</h2><p>Rules, fees and processing times are set by the authorities and change. We confirm the current requirements for your case before you apply. Last reviewed: ${REVIEWED}.</p>`)
   );
 }

@@ -1,5 +1,5 @@
 import { site } from './site';
-import type { Entry } from './content';
+import { postImage, type Entry } from './content';
 
 // Structured data (JSON-LD). Google, Bing and AI assistants read this to understand who the business is,
 // what it offers and how pages relate to each other.
@@ -72,11 +72,7 @@ export function articleSchema(e: Entry) {
     mainEntityOfPage: e.url,
     author: { '@type': 'Organization', '@id': orgId, name: site.name },
     publisher: { '@id': orgId },
-    ...(e.featured_image?.path
-      ? { image: `${site.url}${e.featured_image.path}` }
-      : e.featured_image?.url?.startsWith('/')
-        ? { image: `${site.url}${e.featured_image.url}` }
-        : {}),
+    image: ((src) => (src.startsWith('/') ? `${site.url}${src}` : src))(postImage(e).src),
     ...(e.categories.length ? { articleSection: e.categories.map((c) => c.name) } : {}),
     ...(e.tags.length ? { keywords: e.tags.map((t) => t.name).join(', ') } : {}),
     inLanguage: 'en',

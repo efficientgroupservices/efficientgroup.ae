@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { calm, cleanHtml, faqsOf, hasWrongContent, priceOf, textOf, tidyTitle, wordCount } from '@/lib/clean';
 import type { Entry } from '@/lib/content';
 import { faqHtml } from '@/lib/faqs';
-import { allGroups as groups } from '@/lib/nav';
+import { allGroups as groups, catalog } from '@/lib/nav';
 import { pageContentHtml, REVIEWED } from '@/lib/page-content';
 import { breadcrumbSchema, faqSchema, graph, serviceSchema } from '@/lib/schema';
 import { site, whatsappLink } from '@/lib/site';
@@ -20,6 +20,33 @@ const steps = [
   'Application prepared and submitted for you',
   'Follow-up with the authority and updates until it is done',
 ];
+
+// Country visa pages that only had a short requirements list also explain the process and what to expect.
+const visaPaths = new Set(catalog.find((c) => c.id === 'international-visas')!.groups.flatMap((g) => g.links.map((l) => l.href)));
+const visaExtra = (name: string) => {
+  const visa = /visa$/i.test(name) ? name : `${name} visa`;
+  return (
+    `<h2>How the ${visa} process works</h2><ul>` +
+    [
+      'Send us a copy of your passport and UAE residence visa on WhatsApp',
+      'We confirm the visa type, the documents and the embassy fees for your nationality',
+      'We prepare the application and forms, and book the appointment where one is needed',
+      'You attend biometrics or an interview if the embassy asks for it, and we follow up until the decision',
+    ]
+      .map((s) => `<li>${s}</li>`)
+      .join('') +
+    `</ul><h2>Good to know before you apply</h2><ul>` +
+    [
+      'Requirements differ by nationality and by the type of UAE visa you hold',
+      'Your passport should be valid for at least six months after your trip',
+      'Apply well before your travel date: each embassy sets its own processing time',
+      'The decision on every application is made by the embassy or consulate',
+    ]
+      .map((s) => `<li>${s}</li>`)
+      .join('') +
+    '</ul>'
+  );
+};
 
 type Block = { id: string; title: string; body: string; wide: boolean; icon: LucideIcon };
 
@@ -81,9 +108,17 @@ function toBlocks(html: string, name: string): { lead: string; blocks: Block[] }
       icon: iconFor(title),
     };
   });
-  // Two cards per row: with an odd number of normal cards, the longest one takes a full row so no gap is left.
-  const narrow = blocks.filter((b) => !b.wide);
-  if (narrow.length % 2 === 1) narrow.reduce((a, b) => (wordCount(b.body) > wordCount(a.body) ? b : a)).wide = true;
+  // Two cards per row, in page order: a normal card sits next to the following one; a card with no partner
+  // (the next card is full width, or it is the last) takes the full row, so no gap is left.
+  let waiting: Block | null = null;
+  for (const b of blocks) {
+    if (b.wide) {
+      if (waiting) waiting.wide = true;
+      waiting = null;
+    } else if (waiting) waiting = null;
+    else waiting = b;
+  }
+  if (waiting) waiting.wide = true;
   return { lead, blocks };
 }
 
@@ -91,7 +126,7 @@ export function PageView({ e }: { e: Entry }) {
   const isFaq = e.path === '/faq/';
   const isContact = e.path === '/contact/';
   const isService = !INFO_PAGES.includes(e.path);
-  const name = isFaq ? 'Frequently Asked Questions' : tidyTitle(e.title);
+  const name = isFaq ? 'Frequently Asked Questions' : e.path === '/about/' ? 'About Efficient Group' : tidyTitle(e.title);
   const written = pageContentHtml(e.path);
   const wrong = hasWrongContent(e.path, e.content_html);
   // The old pages opened with a photo taken from other websites: it is dropped.
@@ -104,6 +139,7 @@ export function PageView({ e }: { e: Entry }) {
       `<h2>How we help with ${name}</h2><ul>${steps.map((s) => `<li>${s}</li>`).join('')}</ul>` +
       `<h2>Cost and processing time</h2><p>Requirements and government fees depend on your case. Message us on WhatsApp or call ${site.phoneDisplay} or ${site.phone2Display} and a consultant will confirm the exact documents, cost and processing time for ${name}.</p>`;
   }
+  if (!written && visaPaths.has(e.path) && wordCount(html) < 250 && !/<h2>How /i.test(html)) html += visaExtra(name);
   const { lead, blocks } = toBlocks(html, name);
   const price = priceOf(e.content_html);
   const group = groups.find((g) => g.links.some((l) => l.href === e.path));

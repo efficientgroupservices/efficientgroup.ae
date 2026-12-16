@@ -11,7 +11,7 @@ type Props = { params: Promise<{ n: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = (await params).n;
-  return { title: { absolute: `Blog - Page ${n} - ${site.name}` }, alternates: { canonical: `/blog/page/${n}/` } };
+  return { title: { absolute: `Blog - Page ${n} - ${site.name}` }, description: `Page ${n} of the ${site.name} blog: guides and news on UAE visas, work permits, business setup, PRO services and life in Dubai.`, alternates: { canonical: `/blog/page/${n}/` } };
 }
 
 export default async function BlogPaged({ params }: Props) {

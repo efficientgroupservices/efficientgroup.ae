@@ -6,12 +6,12 @@ import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { PostCard, formatDate } from '@/components/PostCard';
 import { cleanHtml, faqsOf, withHeadingIds } from '@/lib/clean';
-import { getPosts, imageSrc, type Entry } from '@/lib/content';
+import { getPosts, postImage, type Entry } from '@/lib/content';
 import { articleSchema, faqSchema, graph } from '@/lib/schema';
 
 export function PostView({ e }: { e: Entry }) {
   const { html, toc } = withHeadingIds(cleanHtml(e.content_html, e.title));
-  const src = imageSrc(e.featured_image);
+  const img = postImage(e);
   const cat = e.categories.find((c) => c.slug !== 'uncategorized');
   const related = getPosts()
     .filter((p) => p.id !== e.id && (cat ? p.categories.some((c) => c.slug === cat.slug) : true))
@@ -33,11 +33,9 @@ export function PostView({ e }: { e: Entry }) {
       </PageHeader>
 
       <article className="mx-auto max-w-3xl px-4 py-12">
-        {src && (
-          <div className="img-fallback relative mb-8 aspect-[16/9] overflow-hidden rounded-2xl">
-            <Image src={src} alt={e.featured_image?.alt || e.title} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
-          </div>
-        )}
+        <div className="img-fallback relative mb-8 aspect-[16/9] overflow-hidden rounded-2xl">
+          <Image src={img.src} alt={img.alt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+        </div>
         {toc.length >= 3 && (
           <nav aria-label="In this article" className="mb-8 rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-lg font-extrabold text-navy-900">In this article</h2>

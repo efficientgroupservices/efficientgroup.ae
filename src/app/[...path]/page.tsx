@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getEntry, getPages, getPosts, imageSrc } from '@/lib/content';
+import { getEntry, getPages, getPosts, postImage } from '@/lib/content';
 import { hasWrongContent, tidyTitle } from '@/lib/clean';
 import { seoMetadata } from '@/lib/meta';
 import { pageContent } from '@/lib/page-content';
@@ -31,8 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const seo = hasWrongContent(e.path, e.content_html) && e.seo.description.startsWith('Manpower Supply Services') ? { ...e.seo, description: '' } : e.seo;
     return seoMetadata(seo, e.path, {}, pageContent[e.path]?.lead ?? `${name} in Dubai, UAE. Contact ${site.name} for requirements, documents, cost and processing time for ${name}. Call or WhatsApp ${site.phoneDisplay}.`);
   }
-  const img = imageSrc(e.featured_image);
-  return seoMetadata(e.seo, e.path, { openGraph: { type: 'article', publishedTime: e.date, modifiedTime: e.modified, ...(img ? { images: [img] } : {}) } });
+  return seoMetadata(e.seo, e.path, { openGraph: { type: 'article', publishedTime: e.date, modifiedTime: e.modified, images: [postImage(e).src] } });
 }
 
 export default async function Page({ params }: Props) {

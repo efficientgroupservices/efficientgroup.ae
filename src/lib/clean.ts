@@ -1,4 +1,5 @@
 import pages from '@data/pages.json';
+import { hasFile } from './content';
 import { imageBase } from './site';
 
 // Leftover Reobiz theme demo text that was never replaced on the WordPress site.
@@ -138,7 +139,15 @@ export function cleanHtml(html: string, title = ''): string {
   const alt = title.replace(/"/g, '&quot;');
   s = s.replace(/<img\b([^>]*?)\s*\/?>/g, (_m, attrs: string) => `<img loading="lazy" decoding="async"${/\balt="[^"]+"/.test(attrs) ? attrs : `${attrs.replace(/\salt=""/, '')} alt="${alt}"`} />`);
   s = s.replace(/href="https?:\/\/(?:www\.)?efficientgroup\.ae\//g, 'href="/');
-  s = s.replace(/src="https?:\/\/(?:www\.)?efficientgroup\.ae\/wp-content/g, `src="${imageBase}/wp-content`);
+  s = s.replace(/src="https?:\/\/(?:www\.)?efficientgroup\.ae\/wp-content/g, 'src="/wp-content');
+  // Images whose file is not on this site (old uploads not copied yet) and photos hotlinked from news sites are left out.
+  s = s.replace(/<img\b[^>]*\bsrc="([^"]*)"[^>]*>/g, (m, src: string) =>
+    src.startsWith('/wp-content/') ? (imageBase ? m.replace(`src="${src}"`, `src="${imageBase}${src}"`) : hasFile(src) ? m : '') : /^https?:/.test(src) ? '' : m,
+  );
+  // Links into the old WordPress admin keep only their text; doubled words ("in in", "the The") lose the repeat.
+  s = s.replace(/<a\b[^>]*href="[^"]*\/wp-admin\/[^"]*"[^>]*>([\s\S]*?)<\/a>/g, '$1');
+  s = s.replace(/\b(in|the|to|of|on|for|and) \1\b/gi, '$1');
+  s = s.replace(/<a\b[^>]*>\s*<\/a>/g, '').replace(/<figure\b[^>]*>\s*(?:<figcaption\b[^>]*>[\s\S]*?<\/figcaption>\s*)?<\/figure>/g, '');
   s = s.replace(/<a\b(?![^>]*\btarget=)([^>]*href="https?:\/\/[^"]*"[^>]*)>/g, '<a$1 target="_blank" rel="noopener">');
 
   // Empty leftovers.
