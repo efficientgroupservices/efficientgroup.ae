@@ -52,7 +52,16 @@ const rebrand = (t: string) =>
         .replace(/(?<![-/\w])Uae(?![-\w.])/g, 'UAE') // not inside file names
     : t;
 // Titles typed as "in Uae" or "Pro Services" get their acronyms back.
-const acronyms = (t: string) => t.replace(/\bUae\b/g, 'UAE').replace(/\bPro (Services?|Service Provider)\b/g, 'PRO $1');
+// Typos and a repeated name in old page titles ("INSURANCE SEVICES", "ALGERIA VISA ALGERIA VISA") are corrected too.
+const acronyms = (t: string) =>
+  t
+    .replace(/\bUae\b/g, 'UAE')
+    .replace(/\bPro (Services?|Service Provider)\b/g, 'PRO $1')
+    .replace(/\bSEVICES\b/g, 'SERVICES')
+    .replace(/\bSevices\b/g, 'Services')
+    .replace(/ PAYMENT VOUCHER NEW\b/g, ' PAYMENT VOUCHER')
+    .replace(/\s*\/\s*(?=[A-Z])/g, ' / ')
+    .replace(/^(.{4,}?) \1\b/, '$1');
 const fix = (list: unknown) =>
   (list as Entry[]).map((e) => ({
     ...e,
