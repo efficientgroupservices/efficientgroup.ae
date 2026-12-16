@@ -72,7 +72,11 @@ export function articleSchema(e: Entry) {
     mainEntityOfPage: e.url,
     author: { '@type': 'Organization', '@id': orgId, name: site.name },
     publisher: { '@id': orgId },
-    ...(e.featured_image?.path ? { image: `${site.url}${e.featured_image.path}` } : {}),
+    ...(e.featured_image?.path
+      ? { image: `${site.url}${e.featured_image.path}` }
+      : e.featured_image?.url?.startsWith('/')
+        ? { image: `${site.url}${e.featured_image.url}` }
+        : {}),
     ...(e.categories.length ? { articleSection: e.categories.map((c) => c.name) } : {}),
     ...(e.tags.length ? { keywords: e.tags.map((t) => t.name).join(', ') } : {}),
     inLanguage: 'en',

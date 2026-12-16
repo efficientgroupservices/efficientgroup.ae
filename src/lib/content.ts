@@ -1,3 +1,4 @@
+import { newPosts } from './articles';
 import pages from '@data/pages.json';
 import posts from '@data/posts.json';
 import events from '@data/events.json';
@@ -50,7 +51,7 @@ const rebrand = (t: string) =>
 const fix = (list: unknown) =>
   (list as Entry[]).map((e) => ({ ...e, content_html: rebrand(e.content_html), excerpt: rebrand(e.excerpt), seo: { ...e.seo, description: rebrand(e.seo.description) } }));
 const pageList = fix(pages);
-const postList = fix(posts);
+const postList = [...fix(posts), ...newPosts];
 
 const all = [pageList, postList, events, portfolios, teams, testimonials, webStories].flat() as unknown as Entry[];
 const byPath = new Map(all.map((e) => [e.path, e]));
