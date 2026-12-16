@@ -7,12 +7,11 @@ import teams from '@data/teams.json';
 import testimonials from '@data/testimonials.json';
 import webStories from '@data/web-stories.json';
 import taxonomies from '@data/taxonomies.json';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { imageBase } from './site';
 import merged from '@data/redirects-blog-review.json';
 import { POST_SEO, isUnlisted } from './post-review';
-import { POST_UPDATES } from './post-updates';
 
 export type Image = { id: number; url: string; path: string | null; alt: string; width: number | null; height: number | null };
 export type TermRef = { name: string; slug: string; path: string };
@@ -94,17 +93,26 @@ const pageList = fix(pages).map((e) =>
 const MOVED = new Map((merged as { source: string; destination: string }[]).map((r) => [r.source, r.destination]));
 const relink = (html: string) =>
   html.replace(/href="(?:https?:\/\/(?:www\.)?efficientgroup\.ae)?(\/[^"#?]*)/g, (m, p: string) => (MOVED.has(p) ? `href="${MOVED.get(p)}` : m));
+// Rewritten posts (December 2026): content/posts/<slug>.html replaces the old WordPress text, and <slug>.json gives
+// its heading, search title, description and the date the facts were checked (shown as "Updated").
+type Rewrite = { title: string; seoTitle: string; description: string; reviewed: string; sources: string[] };
+const REWRITES = join(process.cwd(), 'content', 'posts');
+const rewriteOf = (slug: string) => {
+  const html = join(REWRITES, `${slug}.html`);
+  const meta = join(REWRITES, `${slug}.json`);
+  if (!existsSync(html) || !existsSync(meta)) return null;
+  return { html: readFileSync(html, 'utf8'), ...(JSON.parse(readFileSync(meta, 'utf8')) as Rewrite) };
+};
 const allPosts = [...fix(posts), ...newPosts]
   .filter((e) => !MOVED.has(e.path))
   .map((e) => {
-    const seo = POST_SEO[e.slug];
     const hidden = isUnlisted(e);
-    // Posts rewritten in December 2026 with checked facts (see post-updates.ts): same URL, new content and date.
-    const upd = POST_UPDATES[e.slug];
-    if (upd) e = { ...e, title: upd.title ?? e.title, excerpt: upd.excerpt, modified: upd.modified, content_html: upd.html.trim() };
+    const r = hidden ? null : rewriteOf(e.slug);
+    const seo = r ? { title: r.seoTitle, description: r.description } : POST_SEO[e.slug];
     return {
       ...e,
-      content_html: relink(e.content_html),
+      ...(r ? { title: r.title, excerpt: r.description, modified: `${r.reviewed}T12:00:00` } : {}),
+      content_html: relink(r ? r.html : e.content_html),
       unlisted: hidden,
       seo: { ...e.seo, ...(seo ?? {}), ...(hidden ? { robots: { noindex: true, nofollow: false } } : {}) },
     };
