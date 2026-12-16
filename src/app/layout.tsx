@@ -3,6 +3,7 @@ import './globals.css';
 import { TopBar, Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
+import { Analytics } from '@/components/Analytics';
 import { site } from '@/lib/site';
 import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
+        <Analytics />
       </body>
     </html>
   );
