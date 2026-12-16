@@ -9,7 +9,7 @@ export const REVIEWED = 'December 2026';
 
 const DOCS_RESIDENT = ['Passport copy (valid for at least six months)', 'Passport-size photo with a white background', 'Current visa or entry stamp copy, if you are inside the UAE'];
 
-const workPermit = (country: string, note = ''): Page => ({
+const workPermit = (country: string, note = '', guide = ''): Page => ({
   lead: `A ${country} work permit lets you live and work legally in ${country} for the employer named in your contract. Efficient Group of Companies helps applicants in the UAE prepare the documents and the visa application correctly the first time.`,
   sections: [
     {
@@ -27,8 +27,9 @@ const workPermit = (country: string, note = ''): Page => ({
     },
     {
       h: 'How we help',
-      p: `We check your documents, arrange attestation and translation where needed, complete the application forms and book your appointment. The decision on every application is made by the authorities of ${country}.`,
+      p: `We check your documents, arrange attestation and translation where needed, explain the application forms and guide you through booking your own appointment. The decision on every application is made by the authorities of ${country}.`,
     },
+    ...(guide ? [{ h: `${country} work permit guide for UAE residents`, p: `Read our step-by-step guide, with fees, processing times and official sources: <a href="${guide}">${country} work permit from Dubai</a>.` }] : []),
   ],
 });
 
@@ -328,8 +329,8 @@ export const pageContent: Record<string, Page> = {
       { h: 'How we help', list: ['We check whether your activity needs a sponsor at all', 'We introduce a suitable UAE national sponsor or service agent', 'We prepare a clear written agreement that protects your ownership and management rights', 'We complete the licence with the arrangement in place'] },
     ],
   },
-  '/poland-work-permit/': workPermit('Poland'),
-  '/romania-work-permit/': workPermit('Romania'),
+  '/poland-work-permit/': workPermit('Poland', '', '/2026/12/16/poland-work-permit-from-dubai-requirements-processing-time/'),
+  '/romania-work-permit/': workPermit('Romania', '', '/2026/12/16/romania-work-permit-from-dubai-2026-new-rules/'),
   '/hungary-work-permit/': workPermit('Hungary'),
   '/bulgaria-work-permit/': workPermit('Bulgaria'),
   '/crotia-work-permit/': workPermit('Croatia'),
