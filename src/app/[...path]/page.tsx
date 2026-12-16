@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getEntry, getPages, getPosts, postImage } from '@/lib/content';
+import { getAllPosts, getEntry, getPages, postImage } from '@/lib/content';
 import { hasWrongContent, tidyTitle } from '@/lib/clean';
 import { seoMetadata } from '@/lib/meta';
 import { catalog } from '@/lib/nav';
@@ -13,7 +13,7 @@ import { PostView } from '@/views/PostView';
 //   /golden-visa/                    → page
 //   /2024/10/22/etisalat/            → blog post (/%year%/%monthnum%/%day%/%postname%/)
 export const dynamicParams = false;
-export const generateStaticParams = () => [...getPages(), ...getPosts()].map((e) => ({ path: e.path.split('/').filter(Boolean) }));
+export const generateStaticParams = () => [...getPages(), ...getAllPosts()].map((e) => ({ path: e.path.split('/').filter(Boolean) }));
 
 type Props = { params: Promise<{ path: string[] }> };
 const find = async (params: Props['params']) => getEntry(`/${(await params).path.join('/')}/`);

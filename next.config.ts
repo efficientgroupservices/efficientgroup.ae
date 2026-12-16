@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import oldSlugRedirects from './data/redirects-old-slugs.json';
 import retiredRedirects from './data/redirects-retired.json';
+import mergedPostRedirects from './data/redirects-blog-review.json';
 
 // Two ways to build the site:
 // - `npm run build`: a Node.js server (DigitalOcean Web Service, Vercel). Real 301/308 redirects and security headers.
@@ -27,8 +28,9 @@ async function headers() {
 
 async function redirects() {
   // Old post URLs WordPress already redirects (from _wp_old_slug), then theme demo pages, empty shop pages
-  // and other WordPress URL shapes, each sent to the closest real page.
-  return [...oldSlugRedirects, ...retiredRedirects].map((r) => ({ source: r.source, destination: r.destination, permanent: true }));
+  // and other WordPress URL shapes, each sent to the closest real page; then duplicate and thin posts merged in the
+  // December 2026 blog review.
+  return [...oldSlugRedirects, ...retiredRedirects, ...mergedPostRedirects].map((r) => ({ source: r.source, destination: r.destination, permanent: true }));
 }
 
 const nextConfig: NextConfig = {

@@ -196,3 +196,43 @@ export function withHeadingIds(html: string): { html: string; toc: { id: string;
 // Pages that showed another page's article on the old site (the Manpower Supply text was pasted onto these).
 const MANPOWER_PAGES = ['/manpower-supplier-in-uae/'];
 export const hasWrongContent = (path: string, html: string) => /Manpower Supply Services in Dubai/.test(html) && !MANPOWER_PAGES.includes(path);
+
+/**
+ * Blog-post fixes on top of cleanHtml:
+ * - stray Markdown "**" left in headings by the editor;
+ * - one promotional link pasted as a heading over and over ("Get 2 Years Residency Visa") becomes one plain link;
+ * - "Introduction" headings go (they say nothing) and headings lose a trailing colon;
+ * - posts written with bold lines instead of headings get real <h2> headings, so readers, search engines and AI
+ *   assistants can see the structure.
+ */
+export function tidyPost(html: string): string {
+  let s = html.replace(/\*\*/g, '');
+  const seen = new Set<string>();
+  s = s.replace(/<h([2-6])>\s*(?:<(?:strong|em|b|i)>\s*)*(<a href="[^"]*"[^>]*>[\s\S]*?<\/a>)(?:\s*<\/(?:strong|em|b|i)>)*\s*<\/h\1>/g, (_m, _h: string, link: string) => {
+    const k = textOf(link).toLowerCase();
+    if (seen.has(k)) return '';
+    seen.add(k);
+    return `<p><strong>${link}</strong></p>`;
+  });
+  // Keyword lists left at the end of some posts ("Keywords: how to check visa status, UAE visa status check, …")
+  // read as keyword stuffing to readers and to Google. A paragraph goes when it is 5+ short comma-separated phrases
+  // with no sentence, and is labelled "Keywords:" or repeats one word in at least half the phrases. (A real list,
+  // such as documents to bring, does not repeat a word like that.)
+  s = s.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner: string) => {
+    const raw = textOf(inner);
+    const t = raw.replace(/^keywords\s*:\s*/i, '').replace(/\.$/, '');
+    const parts = t.split(/,\s*/);
+    if (parts.length < 5 || !parts.every((x) => x.split(/\s+/).length <= 6) || /[.!?]\s/.test(t)) return m;
+    const counts = new Map<string, number>();
+    for (const part of parts) for (const w of new Set(part.toLowerCase().match(/[a-z]{3,}/g) ?? [])) counts.set(w, (counts.get(w) ?? 0) + 1);
+    const repeated = Math.max(...counts.values()) >= parts.length / 2;
+    return /^keywords\s*:/i.test(raw) || repeated ? '' : m;
+  });
+  s = s.replace(/<hr\s*\/?>\s*$/, '');
+  s = s.replace(/<h([2-6])>\s*(?:<strong>)?\s*Introduction:?\s*(?:<\/strong>)?\s*<\/h\1>/gi, '');
+  s = s.replace(/<h([2-6])>([\s\S]*?):\s*<\/h\1>/g, '<h$1>$2</h$1>');
+  if ((s.match(/<h2\b/g) || []).length < 2) {
+    s = s.replace(/<p>\s*<strong>([^<]{4,90})<\/strong>\s*:?\s*<\/p>/g, (_m, t: string) => `<h2>${t.trim().replace(/:$/, '')}</h2>`);
+  }
+  return s;
+}

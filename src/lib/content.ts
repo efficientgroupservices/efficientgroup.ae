@@ -10,6 +10,8 @@ import taxonomies from '@data/taxonomies.json';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { imageBase } from './site';
+import merged from '@data/redirects-blog-review.json';
+import { POST_SEO, isUnlisted } from './post-review';
 
 export type Image = { id: number; url: string; path: string | null; alt: string; width: number | null; height: number | null };
 export type TermRef = { name: string; slug: string; path: string };
@@ -86,13 +88,33 @@ const pageList = fix(pages).map((e) =>
       }
     : e,
 );
-const postList = [...fix(posts), ...newPosts];
+// Blog review (see post-review.ts): merged posts are gone (redirected), off-topic news is kept online but noindexed and
+// unlisted, and the posts that stay get search titles and descriptions that fit in search results.
+const MOVED = new Map((merged as { source: string; destination: string }[]).map((r) => [r.source, r.destination]));
+const relink = (html: string) =>
+  html.replace(/href="(?:https?:\/\/(?:www\.)?efficientgroup\.ae)?(\/[^"#?]*)/g, (m, p: string) => (MOVED.has(p) ? `href="${MOVED.get(p)}` : m));
+const allPosts = [...fix(posts), ...newPosts]
+  .filter((e) => !MOVED.has(e.path))
+  .map((e) => {
+    const seo = POST_SEO[e.slug];
+    const hidden = isUnlisted(e);
+    return {
+      ...e,
+      content_html: relink(e.content_html),
+      unlisted: hidden,
+      seo: { ...e.seo, ...(seo ?? {}), ...(hidden ? { robots: { noindex: true, nofollow: false } } : {}) },
+    };
+  });
+const postList = allPosts.filter((e) => !e.unlisted);
 
-const all = [pageList, postList, events, portfolios, teams, testimonials, webStories].flat() as unknown as Entry[];
+const all = [pageList, allPosts, events, portfolios, teams, testimonials, webStories].flat() as unknown as Entry[];
 const byPath = new Map(all.map((e) => [e.path, e]));
 
 export const getEntry = (path: string) => byPath.get(path);
+/** Posts shown on the blog, in feeds and in the sitemap (newest first). */
 export const getPosts = () => postList.slice().sort((a, b) => b.date.localeCompare(a.date));
+/** Every post that has a page, including the unlisted (noindexed) ones. */
+export const getAllPosts = () => allPosts as Entry[];
 export const getLatestPosts = (n: number, withImage = true) =>
   getPosts().filter((p) => !withImage || p.featured_image).slice(0, n);
 export const getTerms = (taxonomy: keyof typeof taxonomies) => taxonomies[taxonomy] as unknown as Term[];
@@ -153,4 +175,7 @@ export type TermKind = 'category' | 'post_tag';
 export const postsForTerm = (kind: TermKind, slug: string) =>
   getPosts().filter((p) => (kind === 'category' ? p.categories : p.tags).some((t) => t.slug === slug));
 export const termsWithPosts = (kind: TermKind) => getTerms(kind).filter((t) => postsForTerm(kind, t.slug).length > 0);
+/** A category or tag page worth showing in search: at least 3 listed posts, and not WordPress's "Uncategorized".
+ *  Thinner list pages stay online for visitors but are noindexed and left out of the sitemap. */
+export const termIndexable = (kind: TermKind, slug: string) => slug !== 'uncategorized' && postsForTerm(kind, slug).length >= 3;
 export const getTerm = (kind: TermKind, slug: string) => getTerms(kind).find((t) => t.slug === slug);

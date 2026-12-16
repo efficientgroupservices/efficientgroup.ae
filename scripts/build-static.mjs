@@ -25,7 +25,7 @@ if (existsSync(feed) && !existsSync(join(feed, 'index.html'))) {
 
 const site = 'https://efficientgroup.ae';
 const read = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
-const rules = [...read('data/redirects-old-slugs.json'), ...read('data/redirects-retired.json')];
+const rules = [...read('data/redirects-old-slugs.json'), ...read('data/redirects-retired.json'), ...read('data/redirects-blog-review.json')];
 
 // Turn "/teams/:slug" or "/:year(\\d{4})" into a regular expression; returns the destination with params filled in.
 const compile = ({ source, destination }) => {

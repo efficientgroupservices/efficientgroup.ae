@@ -5,12 +5,15 @@ import { ContactSection } from '@/components/ContactSection';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { PostCard, formatDate } from '@/components/PostCard';
-import { cleanHtml, faqsOf, withHeadingIds } from '@/lib/clean';
+import { cleanHtml, faqsOf, tidyPost, withHeadingIds } from '@/lib/clean';
 import { getPosts, postImage, type Entry } from '@/lib/content';
+import { serviceFor } from '@/lib/post-review';
 import { articleSchema, faqSchema, graph } from '@/lib/schema';
+import { site, whatsappLink } from '@/lib/site';
 
 export function PostView({ e }: { e: Entry }) {
-  const { html, toc } = withHeadingIds(cleanHtml(e.content_html, e.title));
+  const { html, toc } = withHeadingIds(tidyPost(cleanHtml(e.content_html, e.title)));
+  const service = e.type === 'post' && e.id > 0 ? serviceFor(e.title) : null;
   const img = postImage(e);
   const cat = e.categories.find((c) => c.slug !== 'uncategorized');
   const related = getPosts()
@@ -51,6 +54,22 @@ export function PostView({ e }: { e: Entry }) {
           </nav>
         )}
         <div className="prose-content [&_h2]:scroll-mt-28" dangerouslySetInnerHTML={{ __html: html }} />
+        {service && (
+          <aside aria-label="Related service" className="mt-10 rounded-2xl border border-line bg-surface p-6">
+            <p className="text-lg font-extrabold text-navy-900">Need help with {service.name}?</p>
+            <p className="mt-2 text-[0.97rem] text-muted">
+              {site.name} has handled paperwork for clients in Dubai since 2010. Tell us your case and we will explain the documents, cost and time before you start.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-3">
+              <Link href={service.href} className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-navy-900">
+                See {service.name}
+              </Link>
+              <a href={whatsappLink(`Hello Efficient Group, I read your article "${e.title}" and need help with ${service.name}.`)} target="_blank" rel="noopener" className="rounded-full px-5 py-2.5 text-sm font-bold text-brand-600 ring-1 ring-brand-600 hover:bg-brand-50">
+                WhatsApp {site.phoneDisplay}
+              </a>
+            </p>
+          </aside>
+        )}
         {e.tags.length > 0 && (
           <ul className="mt-10 flex flex-wrap gap-2 border-t border-line pt-6" aria-label="Tags">
             {e.tags.map((t) => (
