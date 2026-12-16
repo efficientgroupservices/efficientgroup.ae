@@ -3,7 +3,7 @@ import { ChevronRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialIcons } from './SocialIcons';
 import { WhatsAppIcon } from './Header';
-import { footerNews, footerQuick, footerServices, type NavLink } from '@/lib/nav';
+import { footerNews, footerOther, footerQuick, footerServices, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
 
 function Col({ title, links }: { title: string; links: NavLink[] }) {
@@ -27,7 +27,7 @@ function Col({ title, links }: { title: string; links: NavLink[] }) {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white">
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_1fr_1fr_1fr_0.8fr_1.2fr] xl:gap-8">
         <div>
           <Logo light />
           <p className="mt-5 max-w-xs text-[0.9rem] leading-relaxed text-white/80">
@@ -35,7 +35,8 @@ export function Footer() {
           </p>
           <SocialIcons className="mt-6" />
         </div>
-        <Col title="Our Services" links={footerServices} />
+        <Col title="Main Services" links={footerServices} />
+        <Col title="Other Services" links={footerOther} />
         <Col title="Latest News" links={footerNews} />
         <Col title="Company" links={footerQuick} />
         <div>

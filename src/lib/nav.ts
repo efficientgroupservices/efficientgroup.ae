@@ -164,12 +164,10 @@ const news: NavLink[] = [
 ];
 export const nav: NavItem[] = [
   { label: 'Work Permits', groups: cat('work-permits').groups },
-  { label: 'Visas', groups: cat('international-visas').groups.map((g) => top(g, g.title === 'Europe' ? 5 : 3)) },
+  { label: 'Visas', groups: cat('international-visas').groups.map((g) => top(g, 3)) },
   { label: 'Manpower Supply', groups: cat('manpower').groups },
-  {
-    label: 'More Services',
-    groups: [...cat('business-setup').groups, ...cat('pro-services').groups, ...cat('uae-visas').groups, ...cat('digital').groups].map((g) => top(g, 3)),
-  },
+  // Everything else (business setup, PRO, UAE visas, digital) lives on the Services page and in the footer.
+  { label: 'All Services', href: '/services/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
@@ -181,6 +179,16 @@ export const footerServices: NavLink[] = [
   { label: 'Manpower & Labour Supply', href: '/manpower-supplier-in-uae/' },
   { label: 'Recruitment Services', href: '/recruitment-services/' },
   { label: 'Business Setup & PRO', href: '/business-setup/' },
+];
+export const footerOther: NavLink[] = [
+  { label: 'Business Setup', href: '/business-setup/' },
+  { label: 'Trade License Renewal', href: '/trade-license-renewal/' },
+  { label: 'PRO & Document Clearing', href: '/documents-clearing-services/' },
+  { label: 'Amer & Tasheel', href: '/amer-services/' },
+  { label: 'UAE Visa Services', href: '/uae-visa-services/' },
+  { label: 'Golden Visa', href: '/golden-visa/' },
+  { label: 'VAT Services', href: '/vat-services/' },
+  { label: 'Website & Digital', href: '/websites-development-services/' },
 ];
 export const footerQuick: NavLink[] = [
   { label: 'About Us', href: '/about/' },
