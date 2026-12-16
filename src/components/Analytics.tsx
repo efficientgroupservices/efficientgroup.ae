@@ -25,7 +25,7 @@ export function Analytics() {
       if (!name) return;
       gtag('event', name, {
         link_url: href.replace(/\?.*$/, ''),
-        link_text: (a?.textContent || '').trim().slice(0, 60),
+        link_text: (a?.getAttribute('aria-label') || a?.textContent || '').trim().slice(0, 60),
         page_path: window.location.pathname,
       });
     };

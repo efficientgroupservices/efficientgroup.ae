@@ -4,6 +4,7 @@ import { TopBar, Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { Analytics } from '@/components/Analytics';
+import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { site } from '@/lib/site';
 import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
+        <FloatingWhatsApp />
         <Analytics />
       </body>
     </html>
