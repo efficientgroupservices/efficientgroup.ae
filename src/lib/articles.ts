@@ -22,6 +22,9 @@ const sourceList = (links: [string, string][]) =>
     .map(([href, text]) => `<li><a href="${href}" target="_blank" rel="noopener">${text}</a></li>`)
     .join('')}</ul>`;
 
+const faq = (items: [string, string][]) =>
+  `<h2>Frequently asked questions</h2>${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`;
+
 const posts: NewPost[] = [
   {
     slug: 'poland-work-permit-from-dubai-requirements-processing-time',
@@ -71,7 +74,7 @@ const posts: NewPost[] = [
 <li>The original work permit issued by the voivode, and a copy (or, for some nationalities and jobs, a registered declaration or a seasonal work permit instead)</li>
 </ul>
 
-<h2>Step 4: Fee, decision and collection</h2>
+<h2>Step 4: How much does the visa cost and how long does it take?</h2>
 <table>
 <thead><tr><th>Item</th><th>Details (as of ${REVIEWED})</th></tr></thead>
 <tbody>
@@ -84,7 +87,7 @@ const posts: NewPost[] = [
 </table>
 <p>You collect your passport in person at the embassy on the day it tells you. A visa does not guarantee entry: the Polish Border Guard makes the final decision at the border.</p>
 
-<h2>Be careful with "appointment agents"</h2>
+<h2>Can an agent get you an embassy appointment?</h2>
 <p>The Polish Embassy in Abu Dhabi states that it does not work with any intermediaries, that agencies cannot secure visa appointments, and that the consular fee is the only fee it charges. Anyone who promises you a guaranteed appointment date or a "fast track" at the embassy is not telling the truth.</p>
 <p>Before you pay anyone for a job in Poland, ask for the employer's full company name and check that it exists. A real employer will apply for your work permit in its own name.</p>
 
@@ -97,6 +100,13 @@ const posts: NewPost[] = [
 <li>Help with your other paperwork in the UAE, such as visa cancellation when you leave</li>
 </ul>
 <p>See our <a href="/poland-work-permit/">Poland work permit service</a> or message us on WhatsApp for a free consultation.</p>
+
+${faq([
+  ['Can I apply for a Poland work permit myself?', 'No. A Polish employer applies for the work permit online through praca.gov.pl. Once it is issued, you apply for the national (D) work visa yourself.'],
+  ['How much is the Poland work visa fee in the UAE?', `AED 861 as of ${REVIEWED}, paid at the embassy in cash or by card. It is not refunded if the visa is refused.`],
+  ['How long does a Poland work visa take?', 'The embassy aims to decide within 15 days of your application, and up to 30 days in justified cases. The work permit before it commonly takes one to three months.'],
+  ['Where do UAE residents apply for a Poland work visa?', 'At the Consular Section of the Embassy of Poland in Abu Dhabi, with an appointment booked through e-Konsulat. You need a UAE residence visa and a valid Emirates ID.'],
+])}
 
 ${sourceList([
   ['https://www.gov.pl/web/uae/d-type-national-visa', 'Embassy of Poland in Abu Dhabi: D-type national visa'],
@@ -127,7 +137,7 @@ ${sourceList([
 </ul>
 <p>Many websites still describe the old work permit. If a guide mentions applying to IGI for an "aviz de muncă", it is out of date.</p>
 
-<h2>D/AM1 or D/AM2: which visa applies to you</h2>
+<h2>D/AM1 or D/AM2: which visa applies to you?</h2>
 <table>
 <thead><tr><th></th><th>D/AM1</th><th>D/AM2</th></tr></thead>
 <tbody>
@@ -150,10 +160,10 @@ ${sourceList([
 <li><strong>In Romania,</strong> you apply for a residence permit for work.</li>
 </ol>
 
-<h2>Where UAE residents apply</h2>
+<h2>Where do UAE residents apply?</h2>
 <p>Romania has an embassy in Abu Dhabi and a consulate general in Dubai. The office you use depends on the emirate you live in. Visa applications are started on the Romanian Foreign Ministry's eViza portal and then submitted in person. Ask the mission for its current document list and fee before your appointment: the long-stay visa fee changed in 2026, so older figures online may be wrong.</p>
 
-<h2>How to protect yourself</h2>
+<h2>How can you avoid Romania job scams?</h2>
 <ul>
 <li>Ask for the employer's full company name and the placement agency's name, and check that the agency appears in the official register on WorkinRomania.gov.ro.</li>
 <li>Remember that you do not file the application yourself. Nobody can sell you a "Romania work permit" without a real employer behind it.</li>
@@ -169,6 +179,13 @@ ${sourceList([
 <li>Your UAE paperwork when you leave, such as visa cancellation</li>
 </ul>
 <p>See our <a href="/romania-work-permit/">Romania work permit service</a> or message us on WhatsApp for a free consultation.</p>
+
+${faq([
+  ['Can I still get a Romanian work permit (aviz de muncă)?', 'No. Since August 2026 the old work permit is replaced by one single application that the employer, or an authorised placement agency, files on WorkinRomania.gov.ro.'],
+  ['What is the difference between the D/AM1 and D/AM2 visas?', 'D/AM1 is for highly qualified workers and has no quota. D/AM2 is for other permanent, seasonal and cross-border workers, the job must be on the shortage list, and there is a quota of 90,000 places for 2026.'],
+  ['Do I have to pay a placement agency in Romania?', 'No. The 2026 reform removed any commission or fee charged to the foreign worker by placement agencies.'],
+  ['How long is the Romanian work visa valid?', 'The D/AM1 or D/AM2 visa is issued with an initial validity of 90 days. After you arrive, you apply for a residence permit for work in Romania.'],
+])}
 
 ${sourceList([
   ['https://workinromania.gov.ro/workinro/default/vize-si-sedere?lang=en', 'WorkinRomania.gov.ro: visas and residence (official platform)'],

@@ -109,6 +109,37 @@ export const pageContent: Record<string, Page> = {
       { h: 'Documents usually requested', list: [...DOCS_RESIDENT, 'Attested degree certificate', 'Employment contract and salary proof, or your freelance permit and bank statements'] },
     ],
   },
+  // The old page promised a "guaranteed" visa in 10 to 15 days: no agency can guarantee a government decision or time.
+  '/2-year-residency-visa/': {
+    lead: 'A 2-year residency visa is the standard UAE residence visa for people who work for a company or own a share in one. It is linked to an employer or to your own company, and you renew it while that link continues.',
+    sections: [
+      {
+        h: 'Which route fits you',
+        list: [
+          'Employment visa: a UAE employer sponsors you after you accept a job offer',
+          'Partner or investor visa: you set up a company, or join one as a partner, and the company sponsors your residence',
+          'Family visa: once you hold a residence visa and meet the salary rules, you can sponsor your spouse, children and in some cases parents',
+          'Longer options: the 5-year Green Visa and the 10-year Golden Visa, for people who meet their conditions',
+        ],
+      },
+      {
+        h: 'Steps to get a 2-year residency visa',
+        list: [
+          'Work permit or company approval (MOHRE for mainland companies, or the free zone authority)',
+          'Entry permit, or change of status if you are already in the UAE',
+          'Medical fitness test',
+          'Emirates ID application and biometrics',
+          'Residence visa issued',
+        ],
+      },
+      { h: 'Documents usually requested', list: [...DOCS_RESIDENT, 'Job offer or labour contract, or the trade licence and share documents of your company', 'Attested education certificate for skilled positions'] },
+      {
+        h: 'How long it takes',
+        p: 'The time depends on the authority, your nationality, the medical test and whether you apply from inside or outside the UAE. We tell you the expected time and the full cost before you start. Nobody can guarantee a visa or a processing time, because the decision is made by the government.',
+      },
+      { h: 'How we help', p: 'We compare the routes for your situation, prepare and submit each application, and follow up until your Emirates ID and residence visa are issued.' },
+    ],
+  },
   '/employment-visa/': {
     lead: 'An employment visa is the residence visa your employer sponsors so that you can work legally in the UAE. In the private sector it is commonly issued for two years and renewed with your contract.',
     sections: [
