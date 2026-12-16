@@ -13,19 +13,21 @@ import {
   Droplets,
   Earth,
   FileCheck,
-  FileText,
-  Gem,
   Handshake,
   HardHat,
   Headset,
+  HeartPulse,
+  House,
   IdCard,
-  Landmark,
   Laptop,
   type LucideIcon,
   Quote,
-  ScrollText,
+  Rocket,
+  Scale,
+  ShieldCheck,
   Sparkles,
   Star,
+  UserCheck,
   UsersRound,
   Zap,
 } from 'lucide-react';
@@ -59,30 +61,44 @@ const core: Core[] = [
   {
     icon: BriefcaseBusiness,
     title: 'Europe Work Permits',
-    text: 'Apply from the UAE for a work permit in Poland, Romania, Malta and five more European countries. We check your documents, prepare the file and follow it up for you.',
-    links: workPermits.map(short),
+    text: 'Apply from the UAE for a work permit in eight European countries. We check your documents, prepare the file and follow it up for you.',
+    links: workPermits.slice(0, 6).map(short),
     more: { label: 'All work permits', href: '/services/#europe-work-permits' },
   },
   {
     icon: Castle,
     title: 'Europe Visas',
-    text: 'Schengen, UK, Ireland, Cyprus and Turkey visas for UAE residents, with your forms and supporting documents prepared and checked before you apply.',
+    text: 'Schengen, UK, Ireland, Cyprus and Turkey visas for UAE residents, with your forms and documents prepared and checked before you apply.',
     links: pick('schengen-visa', 'united-kingdom-visa', 'ireland-visa', 'cyprus-visa', 'turkey-visa', 'albania-visa').map(short),
     more: { label: 'All Europe visas', href: '/services/#europe' },
   },
   {
     icon: Earth,
     title: 'Non-Europe Visas',
-    text: 'USA, Canada, Australia, Japan, China, Saudi Arabia and 30+ more countries. Tell us where you are going and we tell you exactly what you need.',
-    links: pick('usa-visa', 'canada-visa', 'australia-visa', 'new-zealand-visa', 'japan-visa', 'china-visa', 'singapore-visa', 'saudi-arabia-visa').map(short),
+    text: 'USA, Canada, Australia, Japan, China and 30+ more countries. Tell us where you are going and we tell you exactly what you need.',
+    links: pick('usa-visa', 'canada-visa', 'australia-visa', 'japan-visa', 'china-visa', 'saudi-arabia-visa').map(short),
     more: { label: 'All international visas', href: '/international-visa-services/' },
   },
   {
     icon: HardHat,
     title: 'Manpower & Labour Supply',
-    text: 'Construction labour, electricians, plumbers, mechanical technicians, helpers and cleaners for building, maintenance and facility projects across the UAE.',
+    text: 'Construction labour, electricians, plumbers, technicians, helpers and cleaners for building, maintenance and facility projects across the UAE.',
     links: pick('manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services'),
     more: { label: 'Request manpower', href: '/manpower-supplier-in-uae/' },
+  },
+  {
+    icon: Rocket,
+    title: 'Business Setup in UAE',
+    text: 'Start your company in Dubai or anywhere in the UAE, then keep its trade licence in order with renewals, amendments and approvals handled for you.',
+    links: [{ label: 'Company Formation', href: '/business-setup/' }, ...pick('instant-license-services', 'e-trader-license', 'trade-license-renewal', 'amendment-of-trade-license', 'local-sponsership-arrange')],
+    more: { label: 'All business setup services', href: '/services/#business-setup' },
+  },
+  {
+    icon: IdCard,
+    title: 'UAE Visas & PRO Services',
+    text: 'Golden, family and employment visas, plus Amer, Tasheel and company PRO work: your government paperwork typed, submitted and followed up.',
+    links: pick('golden-visa', 'family-dependents-visa', 'employment-visa', 'amer-services', 'tasheel-services', 'company-pro-services').map((l) => ({ ...l, label: l.label.replace(' / Dependents', '') })),
+    more: { label: 'All UAE visa & PRO services', href: '/services/#uae-visas' },
   },
 ];
 
@@ -110,13 +126,13 @@ const trades = [
 ];
 
 const other = [
-  { icon: Building2, title: 'Business Setup', href: '/business-setup/' },
-  { icon: FileText, title: 'PRO & Document Clearing', href: '/documents-clearing-services/' },
-  { icon: IdCard, title: 'UAE Visa Services', href: '/uae-visa-services/' },
-  { icon: Gem, title: 'Golden Visa', href: '/golden-visa/' },
-  { icon: ScrollText, title: 'Trade License Renewal', href: '/trade-license-renewal/' },
-  { icon: Landmark, title: 'Amer & Tasheel Services', href: '/amer-services/' },
   { icon: Calculator, title: 'VAT Services', href: '/vat-services/' },
+  { icon: House, title: 'Ejari (Tenancy Contract)', href: '/ejari/' },
+  { icon: ShieldCheck, title: 'Insurance Services', href: '/insurance-sevices/' },
+  { icon: Building2, title: 'Office for Rent', href: '/office-for-rent/' },
+  { icon: Scale, title: 'Fine Reduction', href: '/fine-reduce-services/' },
+  { icon: UserCheck, title: 'Absconding Removal', href: '/absconding-removal-services/' },
+  { icon: HeartPulse, title: 'Occupational Health Card', href: '/occupational-health-card/' },
   { icon: Laptop, title: 'Website & Digital', href: '/websites-development-services/' },
 ];
 
@@ -209,33 +225,40 @@ export default function HomePage() {
       <section aria-labelledby="services-title" className="mx-auto max-w-7xl px-4 pb-14 pt-12">
         <Eyebrow center>Our Main Services</Eyebrow>
         <h2 id="services-title" className="mt-2 text-center text-3xl font-extrabold text-navy-900 md:text-[2.2rem]">
-          Work Permits, Visas &amp; Manpower Supply
+          Work Permits, Visas, Manpower &amp; Business Setup
         </h2>
-        <p className="mx-auto mt-2 max-w-2xl text-center text-muted">
-          Work abroad, travel abroad or staff your project in the UAE. One team in Dubai handles the paperwork from start to finish.
+        <p className="mx-auto mt-3 max-w-2xl text-center text-muted">
+          Work or travel abroad, staff your project or start your company in the UAE. One experienced team in Dubai handles the paperwork from start to finish.
         </p>
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {core.map(({ icon: Icon, title, text, links: list, more }) => (
-            <li key={title} className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-[0_6px_20px_-12px_rgba(10,37,82,0.25)] md:p-7">
-              <div className="flex items-center gap-4">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-50">
-                  <Icon className="h-7 w-7 text-brand-600" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <h3 className="text-xl font-extrabold text-navy-900">{title}</h3>
-              </div>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{text}</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
+            <li
+              key={title}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-7 shadow-[0_10px_30px_-20px_rgba(10,37,82,0.4)] transition duration-300 hover:-translate-y-1 hover:border-brand-600/25 hover:shadow-[0_26px_50px_-26px_rgba(10,37,82,0.5)]"
+            >
+              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 to-leaf-500 opacity-0 transition duration-300 group-hover:opacity-100" aria-hidden="true" />
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-navy-900 text-white shadow-[0_10px_20px_-10px_rgba(21,101,216,0.8)]">
+                <Icon className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-[1.3rem] font-extrabold leading-snug text-navy-900">{title}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{text}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {list.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="block rounded-full border border-line px-3 py-1 text-[0.85rem] font-semibold text-navy-900 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-600">
+                    <Link href={l.href} className="block rounded-full bg-surface px-3 py-1.5 text-[0.82rem] font-semibold text-navy-900 ring-1 ring-line transition hover:bg-brand-600 hover:text-white hover:ring-brand-600">
                       {l.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <Link href={more.href} className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-leaf-600 hover:underline">
-                {more.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="mt-auto pt-6">
+                <Link href={more.href} className="flex items-center justify-between border-t border-line pt-4 font-bold text-brand-600 hover:text-leaf-600">
+                  {more.label}
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-50 transition group-hover:bg-brand-600 group-hover:text-white">
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </div>
             </li>
           ))}
         </ul>
@@ -347,7 +370,7 @@ export default function HomePage() {
           <div>
             <Eyebrow>More Services</Eyebrow>
             <h2 id="other-title" className="mt-1 text-2xl font-extrabold text-navy-900 md:text-[1.75rem]">
-              Business Setup, PRO &amp; UAE Visas
+              More Ways We Can Help Your Business
             </h2>
           </div>
           <Link href="/services/" className="flex shrink-0 items-center gap-1 text-sm font-bold text-navy-900 hover:text-leaf-600">
