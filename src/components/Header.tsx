@@ -4,6 +4,7 @@ import { ArrowRight, Briefcase, BriefcaseBusiness, Building2, Castle, ChevronDow
 const menuIcons: Record<string, LucideIcon> = { Rocket, ScrollText, Briefcase, Landmark, FileText, Scale, HardHat, Laptop, IdCard, Users, Plane, Earth, MoonStar, BriefcaseBusiness, Newspaper, Building2, Castle, Sunrise, TreePalm, MountainSnow };
 import { Logo } from './Logo';
 import { ActiveLink } from './ActiveLink';
+import { MenuAutoClose } from './MenuAutoClose';
 import { nav } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
 
@@ -66,6 +67,7 @@ export function TopBar() {
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+      <MenuAutoClose />
       <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
         <Logo />
 
