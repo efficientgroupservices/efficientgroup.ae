@@ -36,9 +36,9 @@ import { getLatestPosts } from '@/lib/content';
 import { allGroups, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
 
-const title = 'Europe Work Permit, Visa & Manpower Supply in Dubai | Efficient Group';
+const title = 'Manpower Recruitment, Business Setup & Europe Visas in UAE | Efficient Group';
 const description =
-  'Europe work permits for Poland, Romania, Malta and more, Schengen, UK and worldwide visas, and construction manpower and labour supply in Dubai, UAE.';
+  'Manpower recruitment and labour supply, new business setup in the UAE, and Europe visas and work permits. A Dubai team serving clients since 2010.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -159,28 +159,31 @@ export default function HomePage() {
           sizes="100vw"
           className="-z-10 object-cover object-[50%_36%]"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/80 via-45% to-navy-950/0 max-md:bg-navy-950/75" aria-hidden="true" />
-        <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 md:pb-28 md:pt-16">
-          <div className="max-w-2xl text-white">
-            <h1 className="font-extrabold leading-[1.08] tracking-tight">
-              <span className="block text-xl sm:text-2xl md:text-[1.75rem]">From Dubai to Europe and Beyond</span>
-              <span className="mt-2 block text-[2.1rem] sm:text-5xl md:text-[3.2rem]">
-                Europe Work Permits, Visas &amp; <span className="text-[#4da3ff]">Manpower Supply</span>
-              </span>
-            </h1>
-            <p className="mt-5 max-w-xl text-base text-white/90 md:text-lg">
-              Work permits for Poland, Romania, Malta and five more European countries. Visas for Schengen, the UK, USA, Canada and 40+ destinations.
-              Construction labour and skilled tradesmen for projects across the UAE.
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/85 via-50% to-navy-950/10 max-md:bg-navy-950/80" aria-hidden="true" />
+        <div className="mx-auto max-w-7xl px-4 pb-28 pt-14 md:pb-32 md:pt-20">
+          <div className="max-w-[40rem] text-white">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-leaf-500" aria-hidden="true" />
+              Trusted in the UAE since 2010
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <h1 className="mt-6 text-[2.15rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-[3.4rem]">
+              <span className="block">Manpower Recruitment,</span>
+              <span className="block">Business Setup</span>
+              <span className="block text-[#4da3ff]">&amp; Europe Visas</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+              Skilled and general workers for your projects, new companies set up in the UAE, and visas and work permits for Europe. One experienced
+              team in Dubai handles it from start to finish.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href="#contact" className="inline-flex items-center gap-2 rounded-lg bg-leaf-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-black/20 hover:bg-leaf-600">
-                Free Eligibility Check <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Get Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
-                href={whatsappLink('Hello Efficient Group, I would like to ask about a work permit, visa or manpower supply.')}
+                href={whatsappLink('Hello Efficient Group, I would like to ask about manpower supply, business setup or a Europe visa.')}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-lg border-2 border-white/80 px-6 py-3 font-bold text-white backdrop-blur-sm hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/40 bg-white/5 px-6 py-3.5 font-bold text-white backdrop-blur-sm hover:bg-white/15"
               >
                 <WhatsAppIcon /> WhatsApp Us
               </a>
