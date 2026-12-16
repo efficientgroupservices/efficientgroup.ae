@@ -14,7 +14,7 @@ export function ContactSection({ service }: { service?: string }) {
           <h2 id="contact-title" className="text-2xl font-extrabold leading-tight md:text-[1.7rem]">
             Let&rsquo;s Discuss Your Requirements
           </h2>
-          <p className="mt-2 text-[0.95rem] text-white/85">Get expert guidance for business setup, visas, PRO services or corporate solutions.</p>
+          <p className="mt-2 text-[0.95rem] text-white/85">Tell us about your work permit, visa or manpower requirement and we will guide you on the next steps.</p>
         </div>
         <ContactForm defaultService={service} />
       </div>

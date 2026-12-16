@@ -55,7 +55,7 @@ const LABELS: Record<string, string> = {
   'international-visa-services': 'All International Visas',
   'usa-visa': 'USA Visa',
   'united-kingdom-visa': 'UK Visa',
-  'manpower-supplier-in-uae': 'Manpower Supply',
+  'manpower-supplier-in-uae': 'Manpower & Labour Supply',
   'recruitment-services': 'Recruitment Services',
   'technical-and-maintenance-services': 'Technical & Maintenance',
   'web-design': 'Website Design',
@@ -79,7 +79,35 @@ const top = (g: NavGroup, n = 4): NavGroup => (g.links.length <= n ? g : { ...g,
 const visas = (list: string[]) => list.map((c) => `${c}-visa`);
 
 // ---------- The full catalogue: every service page, in one clear place each ----------
+// Order matters: the main services (work permits, visas, manpower) come first here, in the menu,
+// on the Services page and on the homepage. Everything else follows under "More Services".
+const workPermits = group('Europe Work Permits', ['poland', 'romania', 'hungary', 'malta', 'crotia', 'bulgaria', 'serbia', 'lithunia'].map((c) => `${c}-work-permit`), 'BriefcaseBusiness', 'Work legally in Europe, applied for from the UAE.');
 export const catalog: Category[] = [
+  {
+    id: 'work-permits',
+    title: 'Europe Work Permits',
+    intro: 'Work permits for Poland, Romania, Hungary, Malta, Croatia, Bulgaria, Serbia and Lithuania, handled from Dubai.',
+    groups: [workPermits],
+  },
+  {
+    id: 'international-visas',
+    title: 'Visas: Europe & Worldwide',
+    intro: 'Visit, tourist and business visas for Europe and non-European countries, for UAE residents.',
+    groups: [
+      group('Europe', [...visas(['schengen', 'united-kingdom', 'ireland', 'cyprus', 'croatia', 'bulgaria', 'romania', 'albania', 'turkey'])], 'Castle', 'Schengen, UK and other European visas.'),
+      group('Americas', visas(['usa', 'canada', 'mexico', 'brazil', 'venezuela']), 'Building2', 'USA, Canada and Latin America.'),
+      group('Asia & Pacific', visas(['australia', 'new-zealand', 'japan', 'china', 'south-korea', 'singapore', 'malaysia', 'hong-kong', 'taiwan', 'indonesia', 'thailand', 'cambodia', 'india', 'pakistan', 'sri-lanka']), 'Sunrise', 'Australia, Japan, China and more.'),
+      group('Saudi Arabia & Umrah', ['saudi-multiple-entry-visa', 'saudi-1-year-multiple-visa', 'saudi-arabia-visa', 'umrah-visa'], 'MoonStar', 'Saudi visit, multiple-entry and Umrah visas.'),
+      group('Middle East & Africa', visas(['bahrain', 'oman', 'jordan', 'lebanon', 'egypt', 'morocco', 'tunisia', 'algeria', 'kenya', 'tanzania', 'ghana', 'south-africa']), 'TreePalm', 'GCC, Egypt, Morocco, Kenya and more.'),
+      group('Russia & Central Asia', visas(['russia', 'ukraine', 'armenia', 'kazakhstan', 'kyrgyzstan']), 'MountainSnow', 'Russia, Ukraine, Armenia, Kazakhstan.'),
+    ],
+  },
+  {
+    id: 'manpower',
+    title: 'Manpower & Labour Supply',
+    intro: 'Construction labour, skilled tradesmen and helpers for projects across the UAE.',
+    groups: [group('Manpower & Recruitment', ['manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services'], 'HardHat', 'Construction labour, technicians and staff for your projects.')],
+  },
   {
     id: 'business-setup',
     title: 'Business Setup',
@@ -111,35 +139,17 @@ export const catalog: Category[] = [
     ],
   },
   {
-    id: 'international-visas',
-    title: 'International Visas',
-    intro: 'Visa assistance for UAE residents travelling abroad, by region.',
-    groups: [
-      group('Saudi Arabia & Umrah', ['saudi-multiple-entry-visa', 'saudi-1-year-multiple-visa', 'saudi-arabia-visa', 'umrah-visa'], 'MoonStar', 'Saudi visit, multiple-entry and Umrah visas.'),
-      group('Europe', [...visas(['schengen', 'united-kingdom', 'ireland', 'cyprus', 'croatia', 'bulgaria', 'romania', 'albania', 'turkey'])], 'Castle', 'Schengen, UK and other European visas.'),
-      group('Americas', visas(['usa', 'canada', 'mexico', 'brazil', 'venezuela']), 'Building2', 'USA, Canada and Latin America.'),
-      group('Asia & Pacific', visas(['china', 'hong-kong', 'japan', 'south-korea', 'taiwan', 'singapore', 'malaysia', 'indonesia', 'thailand', 'cambodia', 'india', 'pakistan', 'sri-lanka', 'australia', 'new-zealand']), 'Sunrise', 'China, Japan, Australia and more.'),
-      group('Middle East & Africa', visas(['bahrain', 'oman', 'jordan', 'lebanon', 'egypt', 'morocco', 'tunisia', 'algeria', 'kenya', 'tanzania', 'ghana', 'south-africa']), 'TreePalm', 'GCC, Egypt, Morocco, Kenya and more.'),
-      group('Russia & Central Asia', visas(['russia', 'ukraine', 'armenia', 'kazakhstan', 'kyrgyzstan']), 'MountainSnow', 'Russia, Ukraine, Armenia, Kazakhstan.'),
-      group('Europe Work Permits', ['poland', 'romania', 'hungary', 'malta', 'crotia', 'bulgaria', 'serbia', 'lithunia'].map((c) => `${c}-work-permit`), 'BriefcaseBusiness', 'Work legally in Europe.'),
-    ],
-  },
-  {
-    id: 'manpower-digital',
-    title: 'Manpower & Digital',
-    intro: 'Staffing for your projects and digital services for your brand.',
-    groups: [
-      group('Manpower & Recruitment', ['manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services'], 'HardHat', 'Skilled workers and staff for your projects.'),
-      group('Website & Digital', ['web-design', 'websites-development-services', 'digital-marketing', 'app-development'], 'Laptop', 'Websites, apps and digital marketing.'),
-    ],
+    id: 'digital',
+    title: 'Website & Digital',
+    intro: 'Websites, apps and digital marketing for your brand.',
+    groups: [group('Website & Digital', ['web-design', 'websites-development-services', 'digital-marketing', 'app-development'], 'Laptop', 'Websites, apps and digital marketing.')],
   },
 ];
 
 export const allGroups: NavGroup[] = catalog.flatMap((c) => c.groups);
 const cat = (id: string) => catalog.find((c) => c.id === id)!;
 
-// ---------- Top menu: same top-level order as the old WordPress menu, with clear groups inside each dropdown ----------
-const intl = cat('international-visas');
+// ---------- Top menu: the three main services first, then everything else, then who we are ----------
 // Blog categories under the labels the old "Latest News" menu used (only categories that have articles).
 const news: NavLink[] = [
   { label: 'All Articles', href: '/blog/' },
@@ -152,22 +162,25 @@ const news: NavLink[] = [
   { label: 'Absconding and Fine', href: '/category/absconding-and-fine/' },
   { label: 'Jobs', href: '/category/jobs/' },
 ];
-// Five items only: what the company sells, then who it is and how to reach it. News lives in the footer.
 export const nav: NavItem[] = [
-  { label: 'Services', groups: [...cat('business-setup').groups, ...cat('pro-services').groups, ...cat('manpower-digital').groups].map((g) => top(g, 3)) },
-  { label: 'UAE Visas', groups: cat('uae-visas').groups },
-  { label: 'International Visas', groups: intl.groups.map((g) => top(g, 3)) },
+  { label: 'Work Permits', groups: cat('work-permits').groups },
+  { label: 'Visas', groups: cat('international-visas').groups.map((g) => top(g, g.title === 'Europe' ? 5 : 3)) },
+  { label: 'Manpower Supply', groups: cat('manpower').groups },
+  {
+    label: 'More Services',
+    groups: [...cat('business-setup').groups, ...cat('pro-services').groups, ...cat('uae-visas').groups, ...cat('digital').groups].map((g) => top(g, 3)),
+  },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
 export const footerServices: NavLink[] = [
-  { label: 'Business Setup', href: '/business-setup/' },
-  { label: 'Company Formation', href: '/instant-license-services/' },
-  { label: 'PRO & Document Clearing', href: '/documents-clearing-services/' },
-  { label: 'UAE Visa Services', href: '/uae-visa-services/' },
-  { label: 'Recruitment & Manpower', href: '/manpower-supplier-in-uae/' },
-  { label: 'Technical Services', href: '/technical-and-maintenance-services/' },
+  { label: 'Europe Work Permits', href: '/services/#europe-work-permits' },
+  { label: 'Schengen Visa', href: '/schengen-visa/' },
+  { label: 'International Visas', href: '/international-visa-services/' },
+  { label: 'Manpower & Labour Supply', href: '/manpower-supplier-in-uae/' },
+  { label: 'Recruitment Services', href: '/recruitment-services/' },
+  { label: 'Business Setup & PRO', href: '/business-setup/' },
 ];
 export const footerQuick: NavLink[] = [
   { label: 'About Us', href: '/about/' },

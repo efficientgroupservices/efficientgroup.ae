@@ -5,15 +5,16 @@ import { ArrowRight } from 'lucide-react';
 import { formEndpoint, site } from '@/lib/site';
 
 export const serviceOptions = [
+  'Europe Work Permit',
+  'Europe Visa (Schengen, UK…)',
+  'Other International Visa',
+  'Manpower & Labour Supply',
+  'Recruitment',
   'Business Setup',
-  'Company Formation',
   'PRO & Document Clearing',
   'UAE Visa',
   'Golden Visa',
-  'International Visa',
-  'Manpower & Recruitment',
   'VAT & Accounting',
-  'Travel & Tourism',
   'Website & Digital Services',
   'Other',
 ];

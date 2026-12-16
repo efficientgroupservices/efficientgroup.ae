@@ -11,7 +11,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'All Services',
   description:
-    'All services from Efficient Group of Companies in the UAE: business setup, PRO and government services, UAE visas, international visas by country, manpower supply and digital services.',
+    'All services from Efficient Group of Companies in Dubai: Europe work permits, visas for Europe and worldwide, manpower and labour supply, business setup, PRO services, UAE visas and digital services.',
   alternates: { canonical: '/services/' },
 };
 

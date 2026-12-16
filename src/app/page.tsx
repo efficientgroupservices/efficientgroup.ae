@@ -6,76 +6,136 @@ import {
   Award,
   BriefcaseBusiness,
   Building2,
-  Calculator,
   CalendarDays,
+  Calculator,
+  Castle,
+  Cog,
+  Droplets,
+  Earth,
+  FileCheck,
   FileText,
   Gem,
   Handshake,
+  HardHat,
   Headset,
   IdCard,
+  Landmark,
   Laptop,
-  Layers,
-  Plane,
+  type LucideIcon,
   Quote,
-  ShieldCheck,
-  ShoppingCart,
+  ScrollText,
+  Sparkles,
   Star,
   UsersRound,
-  Wrench,
+  Zap,
 } from 'lucide-react';
 import { ContactSection } from '@/components/ContactSection';
 import { PostCard } from '@/components/PostCard';
-import { getEntry, getLatestPosts } from '@/lib/content';
-import { site } from '@/lib/site';
+import { WhatsAppIcon } from '@/components/Header';
+import { getLatestPosts } from '@/lib/content';
+import { allGroups, type NavLink } from '@/lib/nav';
+import { site, whatsappLink } from '@/lib/site';
 
-const home = getEntry('/')!;
+const title = 'Europe Work Permit, Visa & Manpower Supply in Dubai | Efficient Group';
+const description =
+  'Europe work permits for Poland, Romania, Malta and more, Schengen, UK and worldwide visas, and construction manpower and labour supply in Dubai, UAE.';
 
-// Same title, description and canonical as the live WordPress homepage.
 export const metadata: Metadata = {
-  title: { absolute: home.seo.title },
-  description: home.seo.description,
+  title: { absolute: title },
+  description,
   alternates: { canonical: '/' },
-  openGraph: { title: home.seo.title, description: home.seo.description, url: '/', images: ['/images/dubai-skyline-burj-khalifa-sunset.jpg'] },
+  openGraph: { title, description, url: '/', images: ['/images/dubai-skyline-burj-khalifa-sunset.jpg'] },
 };
 
-const trust = [
-  { icon: ShieldCheck, label: 'Professional Guidance' },
-  { icon: Layers, label: 'UAE-Focused Solutions' },
-  { icon: UsersRound, label: 'Experienced Consultants' },
-  { icon: Headset, label: 'Dedicated Support' },
+// Menu labels for any service page, so the homepage uses the same names as the menu.
+const links = new Map(allGroups.flatMap((g) => g.links).map((l) => [l.href, l]));
+const pick = (...slugs: string[]): NavLink[] => slugs.map((s) => links.get(`/${s}/`)!).filter(Boolean);
+const short = (l: NavLink) => ({ ...l, label: l.label.replace(/ (Work Permit|Visa)$/, '') });
+
+const workPermits = pick('poland-work-permit', 'romania-work-permit', 'hungary-work-permit', 'malta-work-permit', 'crotia-work-permit', 'bulgaria-work-permit', 'serbia-work-permit', 'lithunia-work-permit');
+
+type Core = { icon: LucideIcon; title: string; text: string; links: NavLink[]; more: NavLink };
+const core: Core[] = [
+  {
+    icon: BriefcaseBusiness,
+    title: 'Europe Work Permits',
+    text: 'Apply from the UAE for a work permit in Poland, Romania, Malta and five more European countries. We check your documents, prepare the file and follow it up for you.',
+    links: workPermits.map(short),
+    more: { label: 'All work permits', href: '/services/#europe-work-permits' },
+  },
+  {
+    icon: Castle,
+    title: 'Europe Visas',
+    text: 'Schengen, UK, Ireland, Cyprus and Turkey visas for UAE residents, with your forms and supporting documents prepared and checked before you apply.',
+    links: pick('schengen-visa', 'united-kingdom-visa', 'ireland-visa', 'cyprus-visa', 'turkey-visa', 'albania-visa').map(short),
+    more: { label: 'All Europe visas', href: '/services/#europe' },
+  },
+  {
+    icon: Earth,
+    title: 'Non-Europe Visas',
+    text: 'USA, Canada, Australia, Japan, China, Saudi Arabia and 30+ more countries. Tell us where you are going and we tell you exactly what you need.',
+    links: pick('usa-visa', 'canada-visa', 'australia-visa', 'new-zealand-visa', 'japan-visa', 'china-visa', 'singapore-visa', 'saudi-arabia-visa').map(short),
+    more: { label: 'All international visas', href: '/international-visa-services/' },
+  },
+  {
+    icon: HardHat,
+    title: 'Manpower & Labour Supply',
+    text: 'Construction labour, electricians, plumbers, mechanical technicians, helpers and cleaners for building, maintenance and facility projects across the UAE.',
+    links: pick('manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services'),
+    more: { label: 'Request manpower', href: '/manpower-supplier-in-uae/' },
+  },
 ];
 
-const services = [
-  { icon: Building2, title: 'Business Setup', text: 'Start and grow your business in the UAE.', href: '/business-setup/' },
-  { icon: Layers, title: 'Company Formation', text: 'Register your company in Mainland, Free Zone or Offshore.', href: '/instant-license-services/' },
-  { icon: FileText, title: 'PRO & Document Clearing', text: 'Complete PRO services and government liaison.', href: '/documents-clearing-services/' },
-  { icon: IdCard, title: 'UAE Visa Services', text: 'All types of UAE visas including employment, family and visit visas.', href: '/uae-visa-services/' },
-  { icon: UsersRound, title: 'Recruitment & Manpower', text: 'Reliable manpower supply and recruitment solutions.', href: '/manpower-supplier-in-uae/' },
-  { icon: Wrench, title: 'Technical Services', text: 'Skilled technical workforce for various industries.', href: '/technical-and-maintenance-services/' },
-  { icon: Calculator, title: 'VAT & Accounting', text: 'VAT registration, filing and accounting support.', href: '/vat-services/' },
-  { icon: Plane, title: 'Travel & Tourism', text: 'UAE visit visas, holiday packages and travel support.', href: '/international-visa-services/' },
-  { icon: Laptop, title: 'Website & Digital Services', text: 'Website development, SEO and digital marketing solutions.', href: '/websites-development-services/' },
-  { icon: ShoppingCart, title: 'E-Commerce', text: 'Setup and support for your e-commerce business in the UAE.', href: '/e-trader-license/' },
-  { icon: BriefcaseBusiness, title: 'Business Support Services', text: 'Ongoing corporate and administrative support for your business.', href: '/biz-solutions/' },
-  { icon: Gem, title: 'Golden Visa Services', text: 'Expert assistance for UAE Golden Visa eligibility and application.', href: '/golden-visa/' },
+const trust = [
+  { icon: CalendarDays, label: 'Serving Clients Since 2010' },
+  { icon: BriefcaseBusiness, label: '8 Europe Work Permit Countries' },
+  { icon: Earth, label: '40+ Visa Destinations' },
+  { icon: HardHat, label: 'Labour for UAE Projects' },
+];
+
+const steps = [
+  { title: 'Free assessment', text: 'Share your passport, trade and experience. We tell you which countries fit your profile.' },
+  { title: 'Document checklist', text: 'You get the exact list of documents the country asks for, and we check each one.' },
+  { title: 'Application', text: 'We prepare the file and follow it up with the employer and the authorities.' },
+  { title: 'Visa & travel', text: 'Once the permit is approved, we help you with the work visa appointment and travel.' },
+];
+
+const trades = [
+  { icon: HardHat, title: 'Construction Labour', text: 'Skilled and general labour for civil, construction and infrastructure projects.' },
+  { icon: Zap, title: 'Electricians', text: 'Qualified electricians and technicians for installation and maintenance.' },
+  { icon: Cog, title: 'Mechanical Technicians', text: 'Experienced staff for mechanical installation and maintenance.' },
+  { icon: Droplets, title: 'Plumbers', text: 'Reliable plumbers for new buildings and ongoing maintenance.' },
+  { icon: UsersRound, title: 'Helpers & General Labour', text: 'Flexible general labour to support your site and warehouse teams.' },
+  { icon: Sparkles, title: 'Cleaning Staff', text: 'Cleaners for offices, buildings and post-construction cleaning.' },
+];
+
+const other = [
+  { icon: Building2, title: 'Business Setup', href: '/business-setup/' },
+  { icon: FileText, title: 'PRO & Document Clearing', href: '/documents-clearing-services/' },
+  { icon: IdCard, title: 'UAE Visa Services', href: '/uae-visa-services/' },
+  { icon: Gem, title: 'Golden Visa', href: '/golden-visa/' },
+  { icon: ScrollText, title: 'Trade License Renewal', href: '/trade-license-renewal/' },
+  { icon: Landmark, title: 'Amer & Tasheel Services', href: '/amer-services/' },
+  { icon: Calculator, title: 'VAT Services', href: '/vat-services/' },
+  { icon: Laptop, title: 'Website & Digital', href: '/websites-development-services/' },
 ];
 
 const why = [
-  { icon: Award, title: 'Experienced Team', text: 'Industry experts with practical knowledge.' },
-  { icon: Layers, title: 'Comprehensive Services', text: 'All corporate solutions under one roof.' },
-  { icon: Handshake, title: 'Transparent Process', text: 'Clear guidance and honest communication.' },
-  { icon: Headset, title: 'Dedicated Support', text: 'Assistance at every step of your journey.' },
+  { icon: Award, title: 'Since 2010', text: 'More than 15 years handling permits, visas and manpower from Dubai.' },
+  { icon: FileCheck, title: 'Clear Checklists', text: 'You know exactly which documents each country needs.' },
+  { icon: Handshake, title: 'Transparent Process', text: 'Clear guidance and honest communication at every step.' },
+  { icon: Headset, title: 'One Point of Contact', text: 'Reach your consultant on WhatsApp or phone from start to finish.' },
 ];
 
 const stats = [
   { icon: CalendarDays, big: '15+', label: 'Years of Experience' },
-  { icon: UsersRound, big: '', label: 'Professional Consultants' },
-  { icon: Layers, big: '', label: 'Wide Range of Services' },
+  { icon: BriefcaseBusiness, big: '8', label: 'Europe Work Permit Countries' },
+  { icon: Earth, big: '40+', label: 'Visa Destinations' },
 ];
 
-function Eyebrow({ children, center = false }: { children: React.ReactNode; center?: boolean }) {
+function Eyebrow({ children, center = false, light = false }: { children: React.ReactNode; center?: boolean; light?: boolean }) {
   return (
-    <p className={`flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-leaf-600 ${center ? 'justify-center' : ''}`}>
+    <p className={`flex items-center gap-3 text-xs font-bold uppercase tracking-wider ${light ? 'text-leaf-500' : 'text-leaf-600'} ${center ? 'justify-center' : ''}`}>
       {center && <span className="h-0.5 w-8 bg-leaf-500" aria-hidden="true" />}
       {!center && <span className="h-3.5 w-0.5 bg-leaf-500" aria-hidden="true" />}
       {children}
@@ -103,22 +163,27 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 md:pb-28 md:pt-16">
           <div className="max-w-2xl text-white">
             <h1 className="font-extrabold leading-[1.08] tracking-tight">
-              <span className="block text-2xl sm:text-3xl md:text-[2.1rem]">Your Trusted Partner for</span>
-              <span className="mt-1 block text-[2.2rem] sm:text-5xl md:text-[3.4rem]">
-                Business Setup &amp; Corporate Services in the <span className="text-[#4da3ff]">UAE</span>
+              <span className="block text-xl sm:text-2xl md:text-[1.75rem]">From Dubai to Europe and Beyond</span>
+              <span className="mt-2 block text-[2.1rem] sm:text-5xl md:text-[3.2rem]">
+                Europe Work Permits, Visas &amp; <span className="text-[#4da3ff]">Manpower Supply</span>
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-white/90 md:text-lg">
-              From company formation and business setup to visa processing, PRO services and manpower solutions, we simplify your business journey in
-              the UAE.
+              Work permits for Poland, Romania, Malta and five more European countries. Visas for Schengen, the UK, USA, Canada and 40+ destinations.
+              Construction labour and skilled tradesmen for projects across the UAE.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="#contact" className="inline-flex items-center gap-2 rounded-lg bg-leaf-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-black/20 hover:bg-leaf-600">
-                Get Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Free Eligibility Check <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/services/" className="inline-flex items-center rounded-lg border-2 border-white/80 px-6 py-3 font-bold text-white backdrop-blur-sm hover:bg-white/10">
-                Explore Our Services
-              </Link>
+              <a
+                href={whatsappLink('Hello Efficient Group, I would like to ask about a work permit, visa or manpower supply.')}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 rounded-lg border-2 border-white/80 px-6 py-3 font-bold text-white backdrop-blur-sm hover:bg-white/10"
+              >
+                <WhatsAppIcon /> WhatsApp Us
+              </a>
             </div>
           </div>
         </div>
@@ -135,30 +200,121 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* SERVICES */}
-      <section aria-labelledby="services-title" className="mx-auto max-w-7xl px-4 pb-12 pt-12">
-        <Eyebrow center>Our Services</Eyebrow>
+      {/* MAIN SERVICES */}
+      <section aria-labelledby="services-title" className="mx-auto max-w-7xl px-4 pb-14 pt-12">
+        <Eyebrow center>Our Main Services</Eyebrow>
         <h2 id="services-title" className="mt-2 text-center text-3xl font-extrabold text-navy-900 md:text-[2.2rem]">
-          Our Business &amp; Corporate Services
+          Work Permits, Visas &amp; Manpower Supply
         </h2>
-        <p className="mx-auto mt-2 max-w-2xl text-center text-muted">A complete range of business, visa and corporate solutions under one roof in the UAE.</p>
-        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-          {services.map(({ icon: Icon, title, text, href }) => (
-            <li key={title}>
-              <Link
-                href={href}
-                className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 shadow-[0_6px_20px_-12px_rgba(10,37,82,0.25)] transition hover:-translate-y-0.5 hover:border-leaf-500/50 hover:shadow-[0_14px_30px_-12px_rgba(10,37,82,0.35)] sm:p-5"
-              >
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-50"><Icon className="h-7 w-7 text-brand-600" strokeWidth={1.5} aria-hidden="true" /></span>
-                <span className="mt-3 block font-bold leading-snug text-navy-900">{title}</span>
-                <span className="mt-1.5 block text-[0.82rem] leading-snug text-muted">{text}</span>
-                <span className="mt-auto grid h-6 w-6 place-items-center self-end rounded-full bg-leaf-500/15 text-leaf-600 transition group-hover:bg-leaf-500 group-hover:text-white">
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <p className="mx-auto mt-2 max-w-2xl text-center text-muted">
+          Work abroad, travel abroad or staff your project in the UAE. One team in Dubai handles the paperwork from start to finish.
+        </p>
+        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+          {core.map(({ icon: Icon, title, text, links: list, more }) => (
+            <li key={title} className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-[0_6px_20px_-12px_rgba(10,37,82,0.25)] md:p-7">
+              <div className="flex items-center gap-4">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-50">
+                  <Icon className="h-7 w-7 text-brand-600" strokeWidth={1.5} aria-hidden="true" />
                 </span>
+                <h3 className="text-xl font-extrabold text-navy-900">{title}</h3>
+              </div>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{text}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {list.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="block rounded-full border border-line px-3 py-1 text-[0.85rem] font-semibold text-navy-900 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-600">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={more.href} className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-leaf-600 hover:underline">
+                {more.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* WORK PERMITS: how it works */}
+      <section aria-labelledby="permits-title" className="bg-navy-900 text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div className="img-fallback relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+            <Image src="/images/passport-visa-stamps.jpg" alt="Open passport with entry stamps" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          </div>
+          <div>
+            <Eyebrow light>Europe Work Permits</Eyebrow>
+            <h2 id="permits-title" className="mt-2 text-2xl font-extrabold leading-tight md:text-[2rem]">
+              Work in Europe: Apply for Your Work Permit from Dubai
+            </h2>
+            <p className="mt-3 leading-relaxed text-white/85">
+              Poland, Romania, Hungary, Malta, Croatia, Bulgaria, Serbia and Lithuania hire workers from abroad in construction, logistics, hospitality,
+              manufacturing and other trades. We guide you through each step:
+            </p>
+            <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+              {steps.map((s, i) => (
+                <li key={s.title} className="flex gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-leaf-500 text-sm font-extrabold">{i + 1}</span>
+                  <span>
+                    <span className="block font-bold">{s.title}</span>
+                    <span className="block text-[0.9rem] leading-snug text-white/80">{s.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-[0.82rem] text-white/60">Approvals and processing times are decided by each country&rsquo;s authorities.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {workPermits.map((l) => (
+                <Link key={l.href} href={l.href} className="rounded-full border border-white/30 px-3 py-1 text-[0.85rem] font-semibold hover:border-leaf-500 hover:bg-leaf-500">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MANPOWER & LABOUR SUPPLY */}
+      <section aria-labelledby="manpower-title" className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div>
+          <Eyebrow>Manpower &amp; Labour Supply</Eyebrow>
+          <h2 id="manpower-title" className="mt-2 text-2xl font-extrabold leading-tight text-navy-900 md:text-[2rem]">
+            Construction Manpower and Skilled Labour for UAE Projects
+          </h2>
+          <p className="mt-3 leading-relaxed text-muted">
+            Tell us the trades, the number of workers and the start date. We supply screened workers for construction sites, maintenance contracts and
+            facilities, and take care of their paperwork.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {trades.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-bold text-navy-900">{title}</span>
+                  <span className="block text-[0.88rem] leading-snug text-muted">{text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={whatsappLink('Hello Efficient Group, I need manpower for my project. Trades: , number of workers: , start date: ')}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 rounded-lg bg-leaf-500 px-5 py-3 font-bold text-white hover:bg-leaf-600"
+            >
+              <WhatsAppIcon /> Request Manpower
+            </a>
+            <Link href="/manpower-supplier-in-uae/" className="inline-flex items-center gap-1.5 rounded-lg border-2 border-navy-900 px-5 py-2.5 font-bold text-navy-900 hover:bg-navy-900 hover:text-white">
+              Manpower supply details <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <div className="img-fallback relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+          <Image src="/images/uae-jobs-safety-helmets.jpg" alt="Rows of construction safety helmets in a site storage cage" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        </div>
       </section>
 
       {/* WHY CHOOSE */}
@@ -173,11 +329,35 @@ export default function HomePage() {
               <li key={title} className="px-4 text-center">
                 <Icon className="mx-auto h-10 w-10 text-brand-600" strokeWidth={1.3} aria-hidden="true" />
                 <h3 className="mt-2 font-bold text-navy-900">{title}</h3>
-                <p className="mx-auto mt-1 max-w-[11rem] text-[0.86rem] leading-snug text-muted">{text}</p>
+                <p className="mx-auto mt-1 max-w-[12rem] text-[0.86rem] leading-snug text-muted">{text}</p>
               </li>
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* OTHER SERVICES */}
+      <section aria-labelledby="other-title" className="mx-auto max-w-7xl px-4 pb-4 pt-12">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <Eyebrow>More Services</Eyebrow>
+            <h2 id="other-title" className="mt-1 text-2xl font-extrabold text-navy-900 md:text-[1.75rem]">
+              Business Setup, PRO &amp; UAE Visas
+            </h2>
+          </div>
+          <Link href="/services/" className="flex shrink-0 items-center gap-1 text-sm font-bold text-navy-900 hover:text-leaf-600">
+            All Services <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {other.map(({ icon: Icon, title, href }) => (
+            <li key={title}>
+              <Link href={href} className="flex h-full items-center gap-3 rounded-xl border border-line bg-white p-3.5 text-[0.92rem] font-bold text-navy-900 hover:border-leaf-500/50 hover:text-brand-600">
+                <Icon className="h-6 w-6 shrink-0 text-brand-600" strokeWidth={1.5} aria-hidden="true" /> {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ABOUT */}
@@ -188,12 +368,12 @@ export default function HomePage() {
         <div>
           <Eyebrow>About Us</Eyebrow>
           <h2 id="about-title" className="mt-2 text-2xl font-extrabold leading-tight text-navy-900 md:text-[2rem]">
-            Comprehensive Business &amp; Corporate Solutions in the UAE
+            Your Dubai Partner for Work Abroad, Travel and Manpower
           </h2>
           <p className="mt-4 leading-relaxed text-muted">
-            Efficient Group offers a diverse range of services, including Documents Clearing (Business Setup + Pro Services), Visa Services, Manpower
-            Supply, Recruitment, Technical and Maintenance, Travel &amp; Tourism, Digital Marketing, E-Commerce Solutions, and Website Development. Our
-            focus is on delivering tailored solutions with professionalism and efficiency, ensuring your business success across multiple industries.
+            {site.name} has worked from Dubai since 2010. Our main work is helping people work and travel abroad, with Europe work permits and visas for
+            European and non-European countries, and supplying construction labour and skilled tradesmen to companies in the UAE. We also handle
+            business setup, PRO services and UAE visas, so you can manage all your paperwork in one place.
           </p>
           <Link href="/about/" className="mt-5 inline-flex items-center gap-1.5 font-bold text-leaf-600 hover:underline">
             Learn more about us <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -204,7 +384,7 @@ export default function HomePage() {
             <li key={label} className="flex flex-col items-center gap-2 text-center lg:flex-row lg:gap-4 lg:text-left">
               <Icon className="h-9 w-9 shrink-0 text-brand-600" strokeWidth={1.3} aria-hidden="true" />
               <span>
-                {big && <span className="block text-2xl font-extrabold leading-none text-navy-900">{big}</span>}
+                <span className="block text-2xl font-extrabold leading-none text-navy-900">{big}</span>
                 <span className="block text-[0.9rem] font-semibold leading-snug text-navy-900/80">{label}</span>
               </span>
             </li>
@@ -245,7 +425,6 @@ export default function HomePage() {
         </section>
       )}
 
-
       {/* BLOG */}
       <section aria-labelledby="latest-title" className="mx-auto max-w-7xl px-4 pb-12">
         <Eyebrow>Latest Updates &amp; Guides</Eyebrow>
@@ -265,7 +444,6 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
-
 
       <ContactSection />
     </>
