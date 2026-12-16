@@ -38,9 +38,9 @@ import { getLatestPosts } from '@/lib/content';
 import { allGroups, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
 
-const title = 'Manpower Recruitment, Business Setup, Visas & Work Permits in UAE | Efficient Group';
+const title = 'Manpower Recruitment & Supply, Business Setup, Visas & Work Permits in UAE';
 const description =
-  'Manpower recruitment and supply, business setup in the UAE, visas for Europe and countries worldwide, and Europe work permits. Dubai team since 2010.';
+  'Manpower Recruitment & Supply, business setup in the UAE, visas for Europe and countries worldwide, and Europe work permits. Dubai team since 2010.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -81,7 +81,7 @@ const core: Core[] = [
   },
   {
     icon: HardHat,
-    title: 'Manpower & Labour Supply',
+    title: 'Manpower Recruitment & Supply',
     text: 'Construction labour, electricians, plumbers, technicians, helpers and cleaners for building, maintenance and facility projects across the UAE.',
     links: pick('manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services'),
     more: { label: 'Request manpower', href: '/manpower-supplier-in-uae/' },
@@ -183,7 +183,7 @@ export default function HomePage() {
               Trusted in the UAE since 2010
             </p>
             <h1 className="mt-6 text-[2rem] font-extrabold leading-[1.12] tracking-tight sm:text-[2.6rem] md:text-[2.9rem]">
-              <span className="block">Manpower Recruitment,</span>
+              <span className="block">Manpower Recruitment &amp; Supply,</span>
               <span className="block">Business Setup,</span>
               <span className="block text-[#4da3ff]">
                 <span className="whitespace-nowrap">Global Visas</span> <span className="whitespace-nowrap">&amp; Work Permits</span>
@@ -302,10 +302,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* MANPOWER & LABOUR SUPPLY */}
+      {/* MANPOWER RECRUITMENT & SUPPLY */}
       <section aria-labelledby="manpower-title" className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
-          <Eyebrow>Manpower &amp; Labour Supply</Eyebrow>
+          <Eyebrow>Manpower Recruitment &amp; Supply</Eyebrow>
           <h2 id="manpower-title" className="mt-2 text-2xl font-extrabold leading-tight text-navy-900 md:text-[2rem]">
             Construction Manpower and Skilled Labour for UAE Projects
           </h2>
@@ -336,7 +336,7 @@ export default function HomePage() {
               <WhatsAppIcon /> Request Manpower
             </a>
             <Link href="/manpower-supplier-in-uae/" className="inline-flex items-center gap-1.5 rounded-lg border-2 border-navy-900 px-5 py-2.5 font-bold text-navy-900 hover:bg-navy-900 hover:text-white">
-              Manpower supply details <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Manpower Recruitment &amp; Supply <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

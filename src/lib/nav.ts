@@ -55,7 +55,7 @@ const LABELS: Record<string, string> = {
   'international-visa-services': 'All International Visas',
   'usa-visa': 'USA Visa',
   'united-kingdom-visa': 'UK Visa',
-  'manpower-supplier-in-uae': 'Manpower & Labour Supply',
+  'manpower-supplier-in-uae': 'Manpower Recruitment & Supply',
   'recruitment-services': 'Recruitment Services',
   'technical-and-maintenance-services': 'Technical & Maintenance',
   'web-design': 'Website Design',
@@ -104,9 +104,9 @@ export const catalog: Category[] = [
   },
   {
     id: 'manpower',
-    title: 'Manpower & Labour Supply',
+    title: 'Manpower Recruitment & Supply',
     intro: 'Construction labour, skilled tradesmen and helpers for projects across the UAE.',
-    groups: [group('Manpower & Recruitment', ['manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services'], 'HardHat', 'Construction labour, technicians and staff for your projects.')],
+    groups: [group('Manpower Recruitment & Supply', ['manpower-supplier-in-uae', 'recruitment-services', 'technical-and-maintenance-services'], 'HardHat', 'Construction labour, technicians and staff for your projects.')],
   },
   {
     id: 'business-setup',
@@ -165,7 +165,7 @@ const news: NavLink[] = [
 export const nav: NavItem[] = [
   { label: 'Work Permits', groups: cat('work-permits').groups },
   { label: 'Visas', groups: cat('international-visas').groups.map((g) => top(g, 3)) },
-  { label: 'Manpower Supply', groups: cat('manpower').groups },
+  { label: 'Manpower Recruitment & Supply', groups: cat('manpower').groups },
   // Everything else (business setup, PRO, UAE visas, digital) lives on the Services page and in the footer.
   { label: 'All Services', href: '/services/' },
   { label: 'About', href: '/about/' },
@@ -176,7 +176,7 @@ export const footerServices: NavLink[] = [
   { label: 'Europe Work Permits', href: '/services/#europe-work-permits' },
   { label: 'Schengen Visa', href: '/schengen-visa/' },
   { label: 'International Visas', href: '/international-visa-services/' },
-  { label: 'Manpower & Labour Supply', href: '/manpower-supplier-in-uae/' },
+  { label: 'Manpower Recruitment & Supply', href: '/manpower-supplier-in-uae/' },
   { label: 'Recruitment Services', href: '/recruitment-services/' },
   { label: 'Business Setup & PRO', href: '/business-setup/' },
 ];

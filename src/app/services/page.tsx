@@ -11,7 +11,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'All Services',
   description:
-    'Europe work permits, visas for Europe and worldwide, manpower and labour supply, business setup, PRO services and UAE visas from our Dubai team.',
+    'Europe work permits, visas for Europe and worldwide, Manpower Recruitment & Supply, business setup, PRO services and UAE visas from our Dubai team.',
   alternates: { canonical: '/services/' },
 };
 

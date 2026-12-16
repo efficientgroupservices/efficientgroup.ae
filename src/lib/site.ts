@@ -4,9 +4,9 @@ export const site = {
   name: 'Efficient Group of Companies',
   shortName: 'Efficient Group',
   url: 'https://efficientgroup.ae',
-  tagline: 'Manpower Recruitment, Business Setup, Global Visas & Work Permits',
+  tagline: 'Manpower Recruitment & Supply, Business Setup, Global Visas & Work Permits',
   description:
-    'Efficient Group of Companies is a Dubai-based company offering Europe work permits, visas for European and non-European countries, and manpower and labour supply for construction and maintenance projects in the UAE. We also handle business setup, PRO services and UAE visas.',
+    'Efficient Group of Companies is a Dubai-based company offering Europe work permits, visas for European and non-European countries, and Manpower Recruitment & Supply for construction and maintenance projects in the UAE. We also handle business setup, PRO services and UAE visas.',
   phone: '+971529086662',
   phoneDisplay: '+971 52 908 6662',
   phone2: '+971551588869',

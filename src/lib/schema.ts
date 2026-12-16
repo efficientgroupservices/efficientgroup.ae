@@ -39,7 +39,7 @@ export function organizationSchema() {
       'Schengen visa',
       'UK visa',
       'International visa services',
-      'Manpower supply',
+      'Manpower Recruitment & Supply',
       'Construction labour supply',
       'Recruitment',
       'UAE business setup',

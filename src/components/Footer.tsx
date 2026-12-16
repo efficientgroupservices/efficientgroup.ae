@@ -31,7 +31,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-5 max-w-xs text-[0.9rem] leading-relaxed text-white/80">
-            A Dubai-based company for Europe work permits, visas for Europe and worldwide, and manpower and labour supply, plus business setup and PRO services.
+            A Dubai-based company for Europe work permits, visas for Europe and worldwide, and Manpower Recruitment &amp; Supply, plus business setup and PRO services.
           </p>
           <SocialIcons className="mt-6" />
         </div>

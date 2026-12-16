@@ -70,7 +70,22 @@ const fix = (list: unknown) =>
     excerpt: rebrand(e.excerpt),
     seo: { ...e.seo, title: acronyms(e.seo.title), description: rebrand(e.seo.description) },
   }));
-const pageList = fix(pages);
+// The manpower service is called "Manpower Recruitment & Supply" everywhere (owner's wording, December 2026).
+const MANPOWER = 'Manpower Recruitment & Supply';
+const pageList = fix(pages).map((e) =>
+  e.path === '/manpower-supplier-in-uae/'
+    ? {
+        ...e,
+        title: `${MANPOWER} in UAE`,
+        content_html: e.content_html.replace(/Manpower Supply Services in Dubai, UAE/g, `${MANPOWER} in Dubai, UAE`),
+        seo: {
+          ...e.seo,
+          title: `${MANPOWER} in UAE - Efficient Group of Companies`,
+          description: `${MANPOWER} in Dubai and the UAE: construction labour, electricians, plumbers, technicians and cleaners. Trusted supplier since 2010.`,
+        },
+      }
+    : e,
+);
 const postList = [...fix(posts), ...newPosts];
 
 const all = [pageList, postList, events, portfolios, teams, testimonials, webStories].flat() as unknown as Entry[];

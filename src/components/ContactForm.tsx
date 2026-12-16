@@ -8,7 +8,7 @@ export const serviceOptions = [
   'Europe Work Permit',
   'Europe Visa (Schengen, UK…)',
   'Other International Visa',
-  'Manpower & Labour Supply',
+  'Manpower Recruitment & Supply',
   'Recruitment',
   'Business Setup',
   'PRO & Document Clearing',

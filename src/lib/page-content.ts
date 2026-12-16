@@ -47,7 +47,7 @@ export const pageContent: Record<string, Page> = {
         list: [
           '<a href="/services/#europe-work-permits">Europe work permits</a> for Poland, Romania, Hungary, Malta, Croatia, Bulgaria, Serbia and Lithuania',
           '<a href="/services/#international-visas">Visas for Europe and countries worldwide</a>, including the <a href="/schengen-visa/">Schengen visa</a>, UK, USA and Canada',
-          '<a href="/manpower-supplier-in-uae/">Manpower and labour supply</a> for construction, maintenance, cleaning and other projects in the UAE',
+          '<a href="/manpower-supplier-in-uae/">Manpower Recruitment & Supply</a> for construction, maintenance, cleaning and other projects in the UAE',
           '<a href="/recruitment-services/">Recruitment</a> of skilled and general staff',
           '<a href="/business-setup/">Business setup</a>, <a href="/company-pro-services/">PRO services</a> and <a href="/services/#uae-visas">UAE visas</a>',
         ],
