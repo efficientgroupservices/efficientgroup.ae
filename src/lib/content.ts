@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { imageBase } from './site';
 import merged from '@data/redirects-blog-review.json';
 import { POST_SEO, isUnlisted } from './post-review';
+import { POST_UPDATES } from './post-updates';
 
 export type Image = { id: number; url: string; path: string | null; alt: string; width: number | null; height: number | null };
 export type TermRef = { name: string; slug: string; path: string };
@@ -98,6 +99,9 @@ const allPosts = [...fix(posts), ...newPosts]
   .map((e) => {
     const seo = POST_SEO[e.slug];
     const hidden = isUnlisted(e);
+    // Posts rewritten in December 2026 with checked facts (see post-updates.ts): same URL, new content and date.
+    const upd = POST_UPDATES[e.slug];
+    if (upd) e = { ...e, title: upd.title ?? e.title, excerpt: upd.excerpt, modified: upd.modified, content_html: upd.html.trim() };
     return {
       ...e,
       content_html: relink(e.content_html),

@@ -88,8 +88,8 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'Etisalat (now e&) in the UAE: its history, mobile, internet and TV services, smart services, how to recharge online and how to reach customer support.',
   },
   'nol-card-recharge-online': {
-    title: 'Nol Card Recharge Online: Methods, Card Types, FAQs',
-    description: 'How to recharge your Nol card online in Dubai: the RTA website and apps, other top-up options, the types of Nol card, and answers to common questions.',
+    title: 'Nol Card Recharge Online: Apps, Limits, Minimums',
+    description: 'Recharge a Nol card with nol Pay, rta.ae, the RTA Dubai or S’hail app (up to AED 150). AED 20 minimum at metro machines, AED 50 at ticket offices. 2026 rules.',
   },
   'dubai-world-trade-centre': {
     title: 'Dubai World Trade Centre: Venue, Features and Events',
@@ -132,24 +132,24 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'How to check your visit visa validity online in a few steps: why it matters, the official websites to use, the details you need and what to do if it expires.',
   },
   'how-to-check-nol-card-balance-a-step-by-step-guide': {
-    title: 'How to Check Your Nol Card Balance in Dubai',
-    description: 'Ways to check your Nol card balance in Dubai: the RTA website, the RTA Dubai and Nol card apps, SMS and metro station machines, plus tips for managing the card.',
+    title: 'Nol Card Balance Check: 4 Ways in Dubai (2026)',
+    description: 'Check your Nol card balance with the Nol tag ID on rta.ae or the RTA Dubai app, with nol Pay on an NFC phone, or at a metro ticket machine. 2026 top-up rules.',
   },
   'how-to-check-visa-status': {
     title: 'How to Check UAE Visa Status: GDRFA, ICP and Amer',
     description: 'How to check your UAE visa status online: the GDRFA Dubai and ICP websites and apps, Amer centres in Dubai, and who to contact if the status is not shown.',
   },
   'how-to-check-du-balance': {
-    title: 'How to Check du Balance: USSD Code, App, SMS, Web',
-    description: 'How to check your du balance in the UAE: the USSD code, the du app, SMS, the du website and customer service, plus tips for managing your du account.',
+    title: 'du Balance Check Code *135#: All Ways (2026)',
+    description: 'Check your du balance free with *135#, by calling 135, or in the du app and My Account. Prepaid credit, data and postpaid bills, plus how to recharge or pay.',
   },
   'how-to-check-etisalat-balance-a-step-by-step-guide': {
-    title: 'How to Check Etisalat Balance: Code, App and SMS',
-    description: 'How to check your Etisalat (e&) balance in the UAE: the USSD code, the My Etisalat UAE app, SMS, the website and customer support, step by step.',
+    title: 'Etisalat (e&) Balance Check Code *121# (2026)',
+    description: 'Check your Etisalat by e& prepaid balance with *121# or by calling 121. Postpaid bills and usage are in the e& UAE app and Self-Care. Recharge and pay options.',
   },
   'bls-international-visa-passport-services-premium-lounge-a-complete-guide': {
-    title: 'BLS International Premium Lounge: Services, Benefits',
-    description: 'What the BLS International Premium Lounge offers visa and passport applicants: its key features and the benefits over a standard application counter.',
+    title: 'BLS Premium Lounge UAE: What Changed in 2026',
+    description: 'BLS no longer takes Indian passport or visa applications in the UAE: Al Hind runs 16 centres since July 2026, no premium fee. BLS keeps a Spain visa lounge.',
   },
   'visa-free-countries-for-uae-residents': {
     title: 'Visa-Free Countries for UAE Residents',
