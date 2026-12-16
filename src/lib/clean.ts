@@ -11,10 +11,10 @@ export const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&
 export const wordCount = (html: string) => (textOf(html) ? textOf(html).split(' ').length : 0);
 
 // "USA VISA" → "USA Visa" for headings, menus and sentences.
-const ACRONYMS: Record<string, string> = { Usa: 'USA', Uae: 'UAE', Uk: 'UK', Id: 'ID', Vat: 'VAT', Pro: 'PRO', Noc: 'NOC', Ded: 'DED', Gcc: 'GCC', Llc: 'LLC', Hr: 'HR' };
+const ACRONYMS: Record<string, string> = { Usa: 'USA', Uae: 'UAE', Uk: 'UK', Id: 'ID', Vat: 'VAT', Pro: 'PRO', Noc: 'NOC', Ded: 'DED', Gcc: 'GCC', Llc: 'LLC', Hr: 'HR', Aed: 'AED', Icp: 'ICP', Gdrfa: 'GDRFA', Mohre: 'MOHRE', Rta: 'RTA' };
 export const tidyTitle = (t: string) =>
   /[A-Z]/.test(t) && t === t.toUpperCase()
-    ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Usa|Uae|Uk|Id|Vat|Pro|Noc|Ded|Gcc|Llc|Hr)\b/g, (m) => ACRONYMS[m]).replace(/\b(Of|In|And|For|The|To|A)\b/g, (m, _w, i: number) => (i === 0 ? m : m.toLowerCase()))
+    ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Usa|Uae|Uk|Id|Vat|Pro|Noc|Ded|Gcc|Llc|Hr|Aed|Icp|Gdrfa|Mohre|Rta)\b/g, (m) => ACRONYMS[m]).replace(/\b(Of|In|And|For|The|To|A)\b/g, (m, _w, i: number) => (i === 0 ? m : m.toLowerCase()))
     : t;
 
 const KEEP_CAPS = /^(UAE|USA|UK|GCC|NOC|VAT|PRO|DED|LLC|HR|ID|EID|KSA|EU|DL|RTA|MOHRE|ICP|GDRFA|AED|PDF)$/;

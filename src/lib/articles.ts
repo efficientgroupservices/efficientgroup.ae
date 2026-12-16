@@ -2,11 +2,12 @@
 // Facts were checked against the official sources linked at the end of each article on the date in `REVIEWED`.
 // Visa rules change: re-check each source before editing a fact, and update `modified` when you do.
 import type { Entry } from './content';
+import { guidePosts } from './articles-guides';
 
 const REVIEWED = '16 December 2026';
 const site = 'https://efficientgroup.ae';
 
-type NewPost = {
+export type NewPost = {
   slug: string;
   date: string;
   title: string;
@@ -14,6 +15,7 @@ type NewPost = {
   description: string;
   focus: string;
   image: { url: string; alt: string; width: number; height: number };
+  category?: { name: string; slug: string; path: string };
   html: string;
 };
 
@@ -199,7 +201,7 @@ ${sourceList([
 
 const intl = { name: 'International Visa', slug: 'international-visa', path: '/category/international-visa/' };
 
-export const newPosts: Entry[] = posts.map((p, i) => {
+export const newPosts: Entry[] = [...posts, ...guidePosts].map((p, i) => {
   const path = `/${p.date.slice(0, 4)}/${p.date.slice(5, 7)}/${p.date.slice(8, 10)}/${p.slug}/`;
   const url = `${site}${path}`;
   return {
@@ -214,7 +216,7 @@ export const newPosts: Entry[] = posts.map((p, i) => {
     author: 'Efficient Group of Companies',
     excerpt: p.description,
     featured_image: { id: 0, url: p.image.url, path: null, alt: p.image.alt, width: p.image.width, height: p.image.height },
-    categories: [intl],
+    categories: [p.category ?? intl],
     tags: [],
     content_html: p.html.trim(),
     word_count: p.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
