@@ -23,7 +23,7 @@ export const site = {
   hours: { display: '09:00 AM to 06:00 PM', opens: '09:00', closes: '18:00' },
   // Add the real profile URLs; empty ones are not shown.
   social: {
-    facebook: 'https://www.facebook.com/profile.php?id=100090227564092',
+    facebook: 'https://www.facebook.com/efficientgroup.ae',
     instagram: 'https://www.instagram.com/efficientgroup.ae/',
     youtube: '',
     x: '',
