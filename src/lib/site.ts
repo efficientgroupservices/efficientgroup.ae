@@ -23,13 +23,14 @@ export const site = {
   hours: { display: '09:00 AM to 06:00 PM', opens: '09:00', closes: '18:00' },
   // Add the real profile URLs; empty ones are not shown.
   social: {
-    facebook: '',
-    instagram: '',
+    facebook: 'https://www.facebook.com/profile.php?id=100090227564092',
+    instagram: 'https://www.instagram.com/efficientgroup.ae/',
     youtube: '',
     x: '',
-    tiktok: '',
+    tiktok: 'https://www.tiktok.com/@efficientgroup.ae',
     linkedin: '',
-  } as Record<'facebook' | 'linkedin' | 'youtube' | 'x' | 'instagram' | 'tiktok', string>,
+    threads: 'https://www.threads.net/@efficientgroup.ae',
+  } as Record<'facebook' | 'linkedin' | 'youtube' | 'x' | 'instagram' | 'tiktok' | 'threads', string>,
   // Real team members (photo in /public/images/team/). Empty = role cards without names.
   team: [] as { name: string; role: string; photo: string }[],
   // Real client reviews only. Empty = the reviews block is hidden.
