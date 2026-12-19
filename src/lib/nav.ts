@@ -82,12 +82,13 @@ const visas = (list: string[]) => list.map((c) => `${c}-visa`);
 // Order matters: the main services (work permits, visas, manpower) come first here, in the menu,
 // on the Services page and on the homepage. Everything else follows under "More Services".
 const workPermits = group('Europe Work Permits', ['poland', 'romania', 'hungary', 'malta', 'crotia', 'bulgaria', 'serbia', 'lithunia'].map((c) => `${c}-work-permit`), 'BriefcaseBusiness', 'Work legally in Europe, applied for from the UAE.');
+const ukCanadaPermits = group('UK & Canada Work Permits', ['uk-work-permit', 'canada-work-permit'], 'BriefcaseBusiness', 'UK Skilled Worker visa and Canada work permits.');
 export const catalog: Category[] = [
   {
     id: 'work-permits',
-    title: 'Europe Work Permits',
-    intro: 'Work permits for Poland, Romania, Hungary, Malta, Croatia, Bulgaria, Serbia and Lithuania, handled from Dubai.',
-    groups: [workPermits],
+    title: 'Work Permits',
+    intro: 'Work permits for Poland, Romania, Hungary, Malta, Croatia, Bulgaria, Serbia and Lithuania, plus the UK and Canada, handled from Dubai.',
+    groups: [workPermits, ukCanadaPermits],
   },
   {
     id: 'international-visas',
@@ -174,6 +175,7 @@ export const nav: NavItem[] = [
 
 export const footerServices: NavLink[] = [
   { label: 'Europe Work Permits', href: '/services/#europe-work-permits' },
+  { label: 'UK & Canada Work Permits', href: '/services/#uk-canada-work-permits' },
   { label: 'Schengen Visa', href: '/schengen-visa/' },
   { label: 'International Visas', href: '/international-visa-services/' },
   { label: 'Manpower Recruitment & Supply', href: '/manpower-supplier-in-uae/' },

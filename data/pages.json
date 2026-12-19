@@ -5405,5 +5405,89 @@
   "theme_demo_content_found": [
    "reobiztheme.com"
   ]
+ },
+ {
+  "id": 44790,
+  "type": "page",
+  "slug": "uk-work-permit",
+  "path": "/uk-work-permit/",
+  "url": "https://efficientgroup.ae/uk-work-permit/",
+  "title": "UK Work Permit",
+  "date": "2026-12-19T13:40:00",
+  "modified": "2026-12-19T13:40:00",
+  "author": "admin",
+  "excerpt": "",
+  "featured_image": null,
+  "categories": [],
+  "tags": [],
+  "taxonomies": {},
+  "parent_id": null,
+  "menu_order": 0,
+  "template": null,
+  "is_front_page": false,
+  "is_posts_page": false,
+  "content_source": "post_content",
+  "content_html": "",
+  "word_count": 0,
+  "seo": {
+   "title": "UK Work Permit from Dubai - Efficient Group of Companies",
+   "description": "UK work permit (Skilled Worker visa) help for UAE residents: approved employer, certificate of sponsorship, salary, English and how to apply online.",
+   "canonical": "https://efficientgroup.ae/uk-work-permit/",
+   "robots": {
+    "noindex": false,
+    "nofollow": false
+   },
+   "focus_keyphrase": "UK Work Permit",
+   "og": {
+    "title": null,
+    "description": null,
+    "image": null
+   },
+   "custom_title_template": null,
+   "custom_description_template": null
+  },
+  "theme_demo_content_found": []
+ },
+ {
+  "id": 44791,
+  "type": "page",
+  "slug": "canada-work-permit",
+  "path": "/canada-work-permit/",
+  "url": "https://efficientgroup.ae/canada-work-permit/",
+  "title": "Canada Work Permit",
+  "date": "2026-12-19T13:40:00",
+  "modified": "2026-12-19T13:40:00",
+  "author": "admin",
+  "excerpt": "",
+  "featured_image": null,
+  "categories": [],
+  "tags": [],
+  "taxonomies": {},
+  "parent_id": null,
+  "menu_order": 0,
+  "template": null,
+  "is_front_page": false,
+  "is_posts_page": false,
+  "content_source": "post_content",
+  "content_html": "",
+  "word_count": 0,
+  "seo": {
+   "title": "Canada Work Permit from Dubai - Efficient Group of Companies",
+   "description": "Canada work permit help for UAE residents: LMIA or offer of employment number, IRCC online application, CAD 155 fee, biometrics and documents.",
+   "canonical": "https://efficientgroup.ae/canada-work-permit/",
+   "robots": {
+    "noindex": false,
+    "nofollow": false
+   },
+   "focus_keyphrase": "Canada Work Permit",
+   "og": {
+    "title": null,
+    "description": null,
+    "image": null
+   },
+   "custom_title_template": null,
+   "custom_description_template": null
+  },
+  "theme_demo_content_found": []
  }
 ]
