@@ -2,7 +2,9 @@
 // Written in December 2026 from official UAE sources (u.ae, ICP, GDRFA Dubai, MOHRE, Dubai Land Department)
 // and kept general on purpose: fees, thresholds and processing times change, so pages point to a consultant for those.
 
-type Section = { h: string; p?: string; list?: string[]; note?: string };
+import { canadaWorkPermit, ukWorkPermit } from './page-content-work-permits';
+
+type Section = { h: string; p?: string; list?: string[]; note?: string; html?: string };
 type Page = { lead: string; sections: Section[]; noNote?: boolean };
 
 export const REVIEWED = 'December 2026';
@@ -402,94 +404,8 @@ export const pageContent: Record<string, Page> = {
   '/lithunia-work-permit/': workPermit('Lithuania'),
   '/malta-work-permit/': workPermit('Malta'),
   '/serbia-work-permit/': workPermit('Serbia', 'Serbia is not a member of the European Union, so a Serbian permit does not give the right to work in EU countries.'),
-  // Written 19 Dec 2026 from GOV.UK (gov.uk/skilled-worker-visa and the Home Office sponsor guidance).
-  '/uk-work-permit/': {
-    lead: 'A UK work permit for a job with a UK employer is the Skilled Worker visa. It lets you come to the UK to do an eligible job for an employer approved by the Home Office. Efficient Group of Companies helps applicants in the UAE check their job offer and prepare a complete application.',
-    sections: [
-      {
-        h: 'Who can apply for a UK Skilled Worker visa?',
-        list: [
-          'Your employer is a UK employer approved by the Home Office (a licensed sponsor). You can check the employer on the register of licensed sponsors on GOV.UK.',
-          'You have a certificate of sponsorship (CoS) from that employer with the details of the job. It is an electronic record with a reference number, not a paper document.',
-          'The job is on the list of eligible occupations.',
-          'You will be paid at least the minimum salary for the job. The amount depends on the type of work and the date your CoS was issued.',
-          'You can speak, read, write and understand English, and you can usually prove it.',
-        ],
-      },
-      {
-        h: 'How do I apply from the UAE?',
-        list: [
-          'Your employer assigns you a certificate of sponsorship and gives you its reference number.',
-          'You apply online on GOV.UK. You can apply up to 3 months before the start date on your CoS, and you must apply within 3 months of getting the CoS.',
-          'You prove your identity and provide your documents. You may need an appointment at a visa application centre for this.',
-          'When you apply from outside the UK, you usually get a decision within 3 weeks.',
-        ],
-      },
-      {
-        h: 'What does the visa allow?',
-        list: [
-          'You can stay for up to 5 years before you need to extend, and you can extend as long as you still meet the requirements.',
-          'Your partner and children can apply to join you as dependants if they meet the eligibility requirements.',
-          'After 5 years you may be able to apply to settle in the UK.',
-        ],
-      },
-      {
-        h: 'Who pays for the certificate of sponsorship?',
-        p: 'The employer. Under the Home Office sponsor rules, an employer may not pass the cost of a certificate of sponsorship (assigned on or after 31 December 2024) or of its sponsor licence on to the worker. If anyone asks you to pay for a CoS or a UK job offer, treat it as a warning sign.',
-      },
-      {
-        h: 'Documents usually requested',
-        list: ['Passport valid for your stay', 'Certificate of sponsorship reference number', 'Proof of your English language ability', 'Education and experience certificates, attested where required', 'UAE residence visa and Emirates ID copies, if you apply from the UAE'],
-      },
-      {
-        h: 'How we help',
-        p: 'We check that your employer is on the register of licensed sponsors, review your job offer and documents, arrange attestation and translation where needed, and help you prepare your online application. We are not a UK sponsor and do not issue certificates of sponsorship. Every application is decided by UK Visas and Immigration. For visits rather than work, see our <a href="/united-kingdom-visa/">UK visit visa</a> service.',
-      },
-    ],
-  },
-  // Written 19 Dec 2026 from canada.ca (IRCC: apply from outside Canada, forms and documents, Employer Portal) and ESDC.
-  '/canada-work-permit/': {
-    lead: 'A Canada work permit lets you work in Canada for the employer, job and period it names. With a job offer you usually need an employer-specific work permit, and your employer must complete their part before you apply. Efficient Group of Companies helps applicants in the UAE check their offer and prepare the application.',
-    sections: [
-      {
-        h: 'What must my employer do first?',
-        list: [
-          'If the job needs a Labour Market Impact Assessment (LMIA), the employer applies to Employment and Social Development Canada (ESDC) and pays the CAD 1,000 processing fee. You then receive a copy of the positive LMIA and its number.',
-          'If the job is LMIA-exempt, the employer submits an offer of employment in the IRCC Employer Portal and pays the CAD 230 employer compliance fee before you apply. You then receive an offer of employment number.',
-        ],
-      },
-      {
-        h: 'How do I apply from the UAE?',
-        list: [
-          'Answer the questionnaire on canada.ca to get your personal document checklist.',
-          'Sign in to (or create) your IRCC secure account.',
-          'Upload the forms and documents on your checklist.',
-          'Pay the fees by credit or debit card and submit the complete application. An incomplete application may be refused.',
-          'If you need to give biometrics, wait for your biometrics instruction letter and book an appointment as soon as you can.',
-        ],
-      },
-      {
-        h: 'How much does a Canada work permit cost?',
-        p: 'IRCC fees as of December 2026, in Canadian dollars:',
-        list: ['Work permit processing: CAD 155 (all applicants)', 'Biometrics: CAD 85 per person, or up to CAD 170 for a family applying together', 'Open work permit holder fee: CAD 100 (open work permits only)', 'Paid by the employer, not by you: LMIA processing CAD 1,000, or the employer compliance fee CAD 230'],
-      },
-      {
-        h: 'Documents usually requested',
-        list: [
-          'Application for Work Permit Made Outside of Canada (IMM 1295)',
-          'Your resume',
-          'A copy of the positive LMIA and its number, or the offer of employment number for an LMIA-exempt job',
-          'Your employment contract and job offer letter',
-          'A Quebec Acceptance Certificate (CAQ), if you will work in Quebec for more than 30 days',
-          'Passport, and the other documents on your personal checklist',
-        ],
-      },
-      {
-        h: 'How we help',
-        p: 'We review your job offer and the LMIA or offer of employment number, check your documents against your IRCC checklist, arrange attestation and translation where needed, and help you prepare your online application. We are not a Canadian employer or recruiter. Every application is decided by Immigration, Refugees and Citizenship Canada (IRCC). The LMIA and compliance fees are the employer\'s costs, so if anyone asks you to pay for an LMIA or a job offer, treat it as a warning sign. For visits rather than work, see our <a href="/canada-visa/">Canada visa</a> service.',
-      },
-    ],
-  },
+  '/uk-work-permit/': ukWorkPermit,
+  '/canada-work-permit/': canadaWorkPermit,
 };
 
 export function pageContentHtml(path: string): string | null {
@@ -498,7 +414,7 @@ export function pageContentHtml(path: string): string | null {
   const list = (items?: string[]) => (items ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '');
   return (
     `<p>${c.lead}</p>` +
-    c.sections.map((s) => `<h2>${s.h}</h2>${s.p ? `<p>${s.p}</p>` : ''}${list(s.list)}${s.note ? `<p>${s.note}</p>` : ''}`).join('') +
+    c.sections.map((s) => `<h2>${s.h}</h2>${s.p ? `<p>${s.p}</p>` : ''}${list(s.list)}${s.note ? `<p>${s.note}</p>` : ''}${s.html ?? ''}`).join('') +
     (c.noNote ? '' : `<h2>Please note</h2><p>Rules, fees and processing times are set by the authorities and change. We confirm the current requirements for your case before you apply. Last reviewed: ${REVIEWED}.</p>`)
   );
 }
