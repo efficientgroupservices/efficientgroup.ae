@@ -72,13 +72,13 @@ export function Header() {
         <Logo />
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-2">
+          <ul className="flex items-center gap-0.5 2xl:gap-2">
             {nav.map((item) =>
               item.groups ? (
                 <li key={item.label} className={`group ${item.groups.length <= 2 ? 'relative' : ''}`}>
                   <button
                     type="button"
-                    className="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[0.95rem] font-semibold text-navy-900 hover:text-brand-600 focus:text-brand-600"
+                    className="flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[0.92rem] 2xl:px-3 2xl:text-[0.95rem] font-semibold text-navy-900 hover:text-brand-600 focus:text-brand-600"
                     aria-haspopup="true"
                   >
                     {item.label}
@@ -206,6 +206,11 @@ export function Header() {
                     </li>
                   ),
                 )}
+                <li>
+                  <Link href="/services/" className="block py-3 font-semibold text-navy-900">
+                    All Services
+                  </Link>
+                </li>
               </ul>
               <Link href="/contact/" className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-leaf-500 px-5 py-3 font-bold text-white">
                 Get Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />

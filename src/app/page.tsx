@@ -12,13 +12,16 @@ import {
   Cog,
   Droplets,
   Earth,
+  Check,
   FileCheck,
+  FileText,
   Handshake,
   HardHat,
   Headset,
   HeartPulse,
   House,
   IdCard,
+  Landmark,
   Laptop,
   type LucideIcon,
   Quote,
@@ -134,6 +137,40 @@ const other = [
   { icon: UserCheck, title: 'Absconding Removal', href: '/absconding-removal-services/' },
   { icon: HeartPulse, title: 'Occupational Health Card', href: '/occupational-health-card/' },
   { icon: Laptop, title: 'Website & Digital', href: '/websites-development-services/' },
+];
+
+// Business setup and PRO services: the two company-side services, shown together in their own section.
+const bizLinks = [{ label: 'Company Formation', href: '/business-setup/' }, ...pick('instant-license-services', 'e-trader-license', 'trade-license-renewal', 'amendment-of-trade-license', 'local-sponsership-arrange', 'trade-license-liquidation-cancellation', 'ejari')];
+const proLinks = pick('company-pro-services', 'amer-services', 'tasheel-services', 'tadbeer-services', 'labour-services', 'uae-immigration-services', 'documents-clearing-services', 'medical-and-id-typing');
+const company: { icon: LucideIcon; id: string; eyebrow: string; title: string; text: string; links: NavLink[]; cta: NavLink; message: string; button: string }[] = [
+  {
+    icon: Rocket,
+    id: 'business-setup',
+    eyebrow: 'Business Setup',
+    title: 'Start Your Company in the UAE',
+    text: 'From choosing the activity and legal form to the trade licence in your hand. After that we keep the licence in order: renewals, amendments, Ejari and approvals.',
+    links: bizLinks,
+    cta: { label: 'Business setup services', href: '/business-setup/' },
+    message: 'Hello Efficient Group, I want to set up a business in the UAE. Activity: , emirate: ',
+    button: 'Start My Business',
+  },
+  {
+    icon: Landmark,
+    id: 'pro-services',
+    eyebrow: 'PRO Services',
+    title: 'Government Paperwork, Handled for You',
+    text: 'One PRO team for Amer, Tasheel, Tadbeer, labour and immigration work. We type, submit and follow up each application, so your staff do not queue at counters.',
+    links: proLinks,
+    cta: { label: 'Company PRO services', href: '/company-pro-services/' },
+    message: 'Hello Efficient Group, I need PRO services for my company. Service needed: ',
+    button: 'Get PRO Support',
+  },
+];
+const companySteps = [
+  { title: 'Free consultation', text: 'Tell us what you need. We explain the options, the documents and the cost.' },
+  { title: 'Documents checked', text: 'We check every paper before it goes to the authority, to avoid rejections.' },
+  { title: 'Submitted for you', text: 'We type and submit the application and follow it up with the department.' },
+  { title: 'Delivered', text: 'You receive the licence, permit or approval, with a reminder before it expires.' },
 ];
 
 const why = [
@@ -342,6 +379,66 @@ export default function HomePage() {
         </div>
         <div className="img-fallback relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
           <Image src="/images/uae-jobs-safety-helmets.jpg" alt="Rows of construction safety helmets in a site storage cage" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        </div>
+      </section>
+
+      {/* BUSINESS SETUP & PRO SERVICES */}
+      <section aria-labelledby="company-title" className="bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-14">
+          <Eyebrow center>For Companies &amp; Investors</Eyebrow>
+          <h2 id="company-title" className="mt-2 text-center text-2xl font-extrabold leading-tight text-navy-900 md:text-[2rem]">
+            Business Setup and PRO Services in Dubai
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center leading-relaxed text-muted">
+            One team sets up your company and then looks after its government paperwork, so you can focus on running the business.
+          </p>
+          <div className="mt-9 grid gap-6 lg:grid-cols-2">
+            {company.map(({ icon: Icon, id, eyebrow, title, text, links: items, cta, message, button }) => (
+              <article key={id} className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
+                <div className="flex items-center gap-4">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                    <Icon className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-[0.78rem] font-bold uppercase tracking-[0.14em] text-leaf-600">{eyebrow}</p>
+                    <h3 className="text-xl font-extrabold leading-tight text-navy-900 md:text-[1.4rem]">{title}</h3>
+                  </div>
+                </div>
+                <p className="mt-4 leading-relaxed text-muted">{text}</p>
+                <ul className="mt-5 grid gap-x-6 gap-y-2.5 border-t border-line pt-5 sm:grid-cols-2">
+                  {items.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="flex items-start gap-2 text-[0.95rem] font-semibold text-navy-900 hover:text-brand-600">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf-500" strokeWidth={3} aria-hidden="true" /> {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-7">
+                  <a href={whatsappLink(message)} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-leaf-500 px-5 py-3 font-bold text-white hover:bg-leaf-600">
+                    <WhatsAppIcon /> {button}
+                  </a>
+                  <Link href={cta.href} className="inline-flex items-center gap-1.5 font-bold text-navy-900 hover:text-brand-600">
+                    {cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {companySteps.map((st, i) => (
+              <li key={st.title} className="flex gap-3 rounded-xl border border-line bg-white p-4">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy-900 text-sm font-extrabold text-white">{i + 1}</span>
+                <span>
+                  <span className="block font-bold text-navy-900">{st.title}</span>
+                  <span className="block text-[0.86rem] leading-snug text-muted">{st.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 flex items-center justify-center gap-2 text-center text-[0.9rem] text-muted">
+            <FileText className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" /> Licences, permits and approvals are issued by the UAE authorities. Government fees are extra and we confirm them before you pay.
+          </p>
         </div>
       </section>
 

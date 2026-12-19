@@ -166,9 +166,11 @@ const news: NavLink[] = [
 export const nav: NavItem[] = [
   { label: 'Work Permits', groups: cat('work-permits').groups },
   { label: 'Visas', groups: cat('international-visas').groups.map((g) => top(g, 3)) },
-  { label: 'Manpower Recruitment & Supply', groups: cat('manpower').groups },
-  // Everything else (business setup, PRO, UAE visas, digital) lives on the Services page and in the footer.
-  { label: 'All Services', href: '/services/' },
+  // Short label so seven menu items fit at 1280px; the menu itself shows the full name.
+  { label: 'Manpower Supply', groups: cat('manpower').groups },
+  // Business setup and PRO services have their own menus (as on proservice.ae). Each mega menu links to the full Services page.
+  { label: 'Business Setup', groups: cat('business-setup').groups },
+  { label: 'PRO Services', groups: cat('pro-services').groups },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
