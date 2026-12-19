@@ -1,4 +1,11 @@
 {
-  "note": "Kept by scripts/publish-due.mjs: one entry per scheduled blog post that is live on the site. Do not edit by hand.",
-  "published": []
+  "note": "Kept by scripts/publish-due.mjs: one entry per blog post that is live on the site. Do not edit by hand.",
+  "published": [
+    {
+      "date": "2026-12-19",
+      "path": "/2026/12/19/serbia-work-permit-from-dubai/",
+      "name": "Serbia Work Permit from Dubai: Single Permit, Visa D and Steps for UAE Residents",
+      "loggedOn": "2026-12-20"
+    }
+  ]
 }
