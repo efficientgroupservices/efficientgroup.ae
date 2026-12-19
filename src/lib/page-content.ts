@@ -2,6 +2,7 @@
 // Written in December 2026 from official UAE sources (u.ae, ICP, GDRFA Dubai, MOHRE, Dubai Land Department)
 // and kept general on purpose: fees, thresholds and processing times change, so pages point to a consultant for those.
 
+import { businessSetup, companyPro } from './page-content-business';
 import { canadaWorkPermit, ukWorkPermit } from './page-content-work-permits';
 
 type Section = { h: string; p?: string; list?: string[]; note?: string; html?: string };
@@ -368,13 +369,8 @@ export const pageContent: Record<string, Page> = {
       { h: 'Important', p: 'MOHRE makes the decision, so the result cannot be guaranteed.' },
     ],
   },
-  '/company-pro-services/': {
-    lead: 'A PRO (public relations officer) handles a company’s government paperwork. Our PRO service gives you that support without hiring a full-time employee.',
-    sections: [
-      { h: 'What our PRO service covers', list: ['Trade licence renewal and amendments', 'Employee visas: new, renewal and cancellation', 'Work permits and labour contracts', 'Establishment card and immigration file', 'Emirates ID and medical typing', 'Ejari and other municipality approvals', 'Document attestation and legal translation'] },
-      { h: 'Why companies use it', list: ['One point of contact for every government department', 'Renewal dates tracked, so fines are avoided', 'No need to send staff to service centres'] },
-    ],
-  },
+  '/company-pro-services/': companyPro,
+  '/business-setup/': businessSetup,
   '/documents-clearing-services/': {
     lead: 'Document clearing means preparing, typing and submitting your paperwork to UAE government departments and collecting the result for you.',
     sections: [
