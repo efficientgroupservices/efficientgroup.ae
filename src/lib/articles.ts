@@ -3,6 +3,7 @@
 // Visa rules change: re-check each source before editing a fact, and update `modified` when you do.
 import type { Entry } from './content';
 import { guidePosts } from './articles-guides';
+import { scheduledPosts } from './articles-scheduled';
 
 const REVIEWED = '16 December 2026';
 const site = 'https://efficientgroup.ae';
@@ -201,7 +202,7 @@ ${sourceList([
 
 const intl = { name: 'International Visa', slug: 'international-visa', path: '/category/international-visa/' };
 
-export const newPosts: Entry[] = [...posts, ...guidePosts].map((p, i) => {
+export const newPosts: Entry[] = [...posts, ...guidePosts, ...scheduledPosts].map((p, i) => {
   const path = `/${p.date.slice(0, 4)}/${p.date.slice(5, 7)}/${p.date.slice(8, 10)}/${p.slug}/`;
   const url = `${site}${path}`;
   return {

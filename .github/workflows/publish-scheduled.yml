@@ -1,0 +1,85 @@
+name: Publish scheduled posts
+
+# Blog posts with a future date stay hidden until the first build on or after that date
+# (Dubai time, see src/lib/articles-scheduled.ts). The host rebuilds the site on every push to main.
+# Every day this workflow checks for posts whose date has arrived. If there are any, it adds
+# them to content/published-log.json and pushes that one file, which makes the host rebuild
+# and the posts go live. On a day with nothing due it changes nothing.
+#
+# After a push it waits until the new posts answer on the live site, then tells Bing, Yandex and
+# the other IndexNow search engines. It does that itself because a push made by a workflow does
+# not start the IndexNow workflow (GitHub does not start workflows from another workflow's push).
+# If a post is still not live after 20 minutes the run fails, and GitHub sends a failure e-mail.
+#
+# "Run workflow" on the Actions page does the same check at once.
+# GitHub switches off scheduled workflows in a repository with no activity for 60 days;
+# if that happens, switch this one back on from the Actions page.
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 00:17 in Dubai (UTC+4)
+    - cron: "17 2 * * *" # 06:17 in Dubai: second try, in case the first run was late or failed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Only the company repo deploys the live site, so only it publishes.
+    if: github.repository == 'efficientgroupservices/efficientgroup.ae'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Find posts that are due
+        id: due
+        run: node scripts/publish-due.mjs
+
+      - name: Push the log so the host rebuilds the site
+        if: steps.due.outputs.count != '0'
+        env:
+          MESSAGE: ${{ steps.due.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/published-log.json
+          git commit -m "$MESSAGE"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push failed (attempt $attempt). Getting the latest main and trying again."
+            git pull --rebase origin main
+            sleep 5
+          done
+          exit 1
+
+      - name: Wait until the new posts are live
+        if: steps.due.outputs.count != '0'
+        env:
+          PATHS: ${{ steps.due.outputs.paths }}
+        run: |
+          for attempt in $(seq 1 40); do
+            sleep 30
+            missing=""
+            for path in $PATHS; do
+              code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://efficientgroup.ae${path}?check=${attempt}" || true)
+              [ "$code" = "200" ] || missing="$missing $path"
+            done
+            if [ -z "$missing" ]; then
+              echo "Live after about $((attempt * 30)) seconds."
+              exit 0
+            fi
+          done
+          echo "::error::Logged but not live after 20 minutes:$missing. The host did not rebuild the site. Push any change to main, or press Deploy in the DigitalOcean app, to publish."
+          exit 1
+
+      - name: Tell the IndexNow search engines about the new posts
+        if: steps.due.outputs.count != '0'
+        run: python3 scripts/indexnow.py
