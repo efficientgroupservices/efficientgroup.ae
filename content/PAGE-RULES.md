@@ -1,0 +1,66 @@
+# Rules for long service pages (2,000+ words)
+
+Owner: Jay, for Efficient Group of Companies (efficientgroup.ae). Set on 19 December 2026.
+These rules are for anyone, person or AI session, who writes or expands a service page.
+
+## The goal
+
+Every service page has at least 2,000 words of useful content that fully answers the reader's question,
+ranks on Google and can be quoted by AI search (ChatGPT, Claude, Perplexity, Google AI Overviews).
+Publishing nothing is better than publishing a padded or unverified page. Google treats many thin,
+similar pages made at once as "scaled content abuse", so every page must be its own work.
+
+## Where a page lives
+
+- One file per page: `src/lib/long-pages/<slug>.ts`, default-exporting a `LongPage` (types and the `faq()` helper are in `src/lib/long-pages/index.ts`).
+- Add one import and one line to `longPages` in `src/lib/long-pages/index.ts`, keyed by the path (`'/trade-license-renewal/'`). That replaces the short version in `src/lib/page-content.ts`; do not delete the short version.
+- Format models: `src/lib/page-content-business.ts` and `src/lib/page-content-work-permits.ts`. Read one in full before writing.
+- A section is `{ h, p?, list?, note?, html? }`. `p` and `note` are wrapped in `<p>` by the site, list items in `<li>`. Links are plain HTML: `<a href="/ejari/">Ejari registration</a>`. The FAQ section uses `html: faq([[question, answer], ...])`.
+- Title and description: update `seo.title` (60 characters or fewer, main keyword first) and `seo.description` (140 to 158 characters) of the page in `data/pages.json`. Load and save that file with Python `json.dumps(pages, ensure_ascii=False, indent=1)` so the rest of the file does not change. Never change `slug`, `path`, `url` or `id`.
+- Never change a URL. Some slugs are misspelt on purpose because they already rank (`crotia-work-permit`, `lithunia-work-permit`, `insurance-sevices`, `local-sponsership-arrange`, `partner-invester-visa`). Spell the word correctly in the text.
+
+## Facts
+
+- Every fee, step, document, time limit, fine and rule comes from an OFFICIAL page opened in the same run: u.ae, dubai.ae, dubaidet.gov.ae / investindubai.gov.ae, mohre.gov.ae, gdrfad.gov.ae, icp.gov.ae, dubailand.gov.ae (Ejari), tax.gov.ae, the embassy, consulate or government site of the country for visas and work permits, and its official visa centre (VFS, TLScontact, BLS) for appointment and service fees.
+- Write the source and the date in a comment at the top of the file, and name the source in the text ("According to GDRFA Dubai, ...").
+- Give amounts with the currency and "as of <Month Year>". If the authority publishes no figure, say so and say where to check. Never invent or estimate a government fee, a processing time or a success rate.
+- Never copy sentences from a source or from another website, including proservice.ae and bizzaxiss.com. Never copy blocks between two pages of this site: a country page must be about that country.
+- If the official facts cannot support 2,000 useful words, skip the page (see the queue file) and take the next one.
+
+## What a page must contain
+
+1. Lead paragraph: the direct answer in 2 to 4 sentences, with the main keyword in the first sentence.
+2. First section "<topic>: the short answer" with the key facts.
+3. Question-style headings, the way people search ("How much does ... cost?", "Which documents do I need?").
+4. Who can apply or who needs it, the documents, numbered steps with the official channel, cost (government fee separate from our service fee), how long it takes if officially published, common mistakes or refusal reasons, a checklist.
+5. "How we help": only what the company really does. Efficient Group of Companies is a private consultancy in Al Qusais, Dubai, working since 2010. Main business: manpower recruitment and supply. Also work permits, visas, business setup and PRO services. It is not a government office, an employer, a sponsor or a recruiter for overseas jobs, and it does not sell job offers.
+6. A last section "<topic>: frequently asked questions" with 6 to 8 questions, each answer 30 to 60 words and starting with the direct answer.
+7. Three to six internal links with descriptive text to related pages that exist (check the slug in `data/pages.json`).
+
+## What a page must never contain
+
+- A promise or guarantee of a visa, permit, licence, job, approval or processing time. No "100%", "guaranteed", "no risk".
+- Invented prices, reviews, staff, licences, partners or statistics about the company.
+- Nationality restrictions in job or manpower content.
+- Anything negative about the UAE, its authorities or its rules.
+- The words of the page stuffed with keywords, keyword lists, or text hidden from readers.
+- A phone number or address in the body text (the site template shows the contact details).
+
+## Style
+
+Plain, simple English for readers whose first language is not English. Short paragraphs and short list items.
+British spelling as on the rest of the site (licence as a noun, authorise, centre). No clickbait.
+
+## Checks before pushing
+
+1. `npx tsc --noEmit` passes.
+2. `npm run build` passes.
+3. `python3 scripts/page-words.py <slug> ...` prints OK for each new page (2,000+ words and at least 6 FAQs).
+4. Every internal link points to a slug that exists in `data/pages.json`.
+5. `git status` shows only the page files, `src/lib/long-pages/index.ts`, `data/pages.json` and `content/page-queue.md`.
+6. Never touch `.github/workflows/`: a change there stops the automatic copy to the company repository.
+
+## Publishing
+
+Push to `main` of `mrjaved121/efficientgroup.ae`. The workflow `.github/workflows/sync-from-source.yml` in the company
+repository (`efficientgroupservices/efficientgroup.ae`) copies new commits across twice a day, and the host rebuilds the live site.

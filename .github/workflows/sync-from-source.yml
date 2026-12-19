@@ -1,0 +1,70 @@
+name: Copy new pages from the working repository
+
+# The live site is built from this repository (efficientgroupservices/efficientgroup.ae).
+# Page content is written in the working repository, mrjaved121/efficientgroup.ae (public).
+# Twice a day this workflow merges the working repository's main branch into this one and pushes,
+# which makes the host rebuild the site. On a day with nothing new it changes nothing.
+# Then it tells the IndexNow search engines (a push made by a workflow does not start the IndexNow workflow).
+#
+# It cannot copy a change to a file in .github/workflows (GitHub does not let a workflow change workflows).
+# If the run fails for that reason or for a merge conflict, push by hand from a PC:
+#   git pull origin main  then  git push company main
+# "Run workflow" on the Actions page does the same copy at once.
+
+on:
+  schedule:
+    - cron: "37 11 * * *" # 15:37 in Dubai
+    - cron: "37 16 * * *" # 20:37 in Dubai: second try
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-source
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Only the company repository deploys the live site.
+    if: github.repository == 'efficientgroupservices/efficientgroup.ae'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge the working repository
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
+          git fetch https://github.com/mrjaved121/efficientgroup.ae.git main
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Nothing new in the working repository."
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only HEAD...FETCH_HEAD | grep -q '^\.github/workflows/'; then
+            echo "::error::The working repository changed a workflow file. A workflow cannot copy that. Push by hand: git pull origin main, then git push company main."
+            exit 1
+          fi
+          git merge --no-edit FETCH_HEAD
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            echo "Push failed (attempt $attempt). Getting the latest main and trying again."
+            git pull --no-rebase --no-edit origin main
+            sleep 5
+            if [ "$attempt" = 3 ]; then exit 1; fi
+          done
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+          echo "Copied: $(git log --oneline "$before"..HEAD | wc -l) commits."
+
+      - name: Wait for the host to rebuild, then tell the IndexNow search engines
+        if: steps.merge.outputs.changed == 'yes'
+        run: |
+          sleep 480
+          python3 scripts/indexnow.py

@@ -2,6 +2,7 @@
 // Written in December 2026 from official UAE sources (u.ae, ICP, GDRFA Dubai, MOHRE, Dubai Land Department)
 // and kept general on purpose: fees, thresholds and processing times change, so pages point to a consultant for those.
 
+import { longPages } from './long-pages';
 import { businessSetup, companyPro } from './page-content-business';
 import { canadaWorkPermit, ukWorkPermit } from './page-content-work-permits';
 
@@ -405,7 +406,7 @@ export const pageContent: Record<string, Page> = {
 };
 
 export function pageContentHtml(path: string): string | null {
-  const c = pageContent[path];
+  const c = longPages[path] ?? pageContent[path];
   if (!c) return null;
   const list = (items?: string[]) => (items ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '');
   return (
