@@ -10,9 +10,9 @@ Order: business setup and PRO pages, Europe work permits, manpower, UAE visas, c
 
 ## Queue
 
-- [ ] 1. /trade-license-renewal/ — Trade License Renewal
-- [ ] 2. /instant-license-services/ — Instant License Services
-- [ ] 3. /e-trader-license/ — E-Trader License
+- [x] 1. /trade-license-renewal/ — Trade License Renewal
+- [x] 2. /instant-license-services/ — Instant License Services
+- [x] 3. /e-trader-license/ — E-Trader License
 - [ ] 4. /amendment-of-trade-license/ — Amendment Of Trade License
 - [ ] 5. /local-sponsership-arrange/ — Local Sponsership Arrange
 - [ ] 6. /trade-license-liquidation-cancellation/ — Trade License Liquidation/ Cancellation
@@ -121,3 +121,7 @@ Order: business setup and PRO pages, Europe work permits, manpower, UAE visas, c
 
 Add one line per finished page: `N. YYYY-MM-DD – /slug/ – <word count> words`.
 Add `N. skipped YYYY-MM-DD – <reason>` when a page cannot be written from official sources.
+
+1. 2026-12-20 – /trade-license-renewal/ – 2910 words
+2. 2026-12-20 – /instant-license-services/ – 2607 words
+3. 2026-12-20 – /e-trader-license/ – 2755 words
