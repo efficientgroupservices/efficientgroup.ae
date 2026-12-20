@@ -12,7 +12,7 @@ similar pages made at once as "scaled content abuse", so every page must be its 
 
 ## Where a page lives
 
-- One file per page: `src/lib/long-pages/<slug>.ts`, default-exporting a `LongPage` (types and the `faq()` helper are in `src/lib/long-pages/index.ts`).
+- One file per page: `src/lib/long-pages/<slug>.ts`, default-exporting a `LongPage`. Start the file with `import { faq } from './faq';` and `import type { LongPage } from './index';`. Never import a value (such as `faq`) from `./index`: index.ts imports every page file, so that circular import makes `npm run build` fail with "Cannot access ... before initialization".
 - Add one import and one line to `longPages` in `src/lib/long-pages/index.ts`, keyed by the path (`'/trade-license-renewal/'`). That replaces the short version in `src/lib/page-content.ts`; do not delete the short version.
 - Format models: `src/lib/page-content-business.ts` and `src/lib/page-content-work-permits.ts`. Read one in full before writing.
 - A section is `{ h, p?, list?, note?, html? }`. `p` and `note` are wrapped in `<p>` by the site, list items in `<li>`. Links are plain HTML: `<a href="/ejari/">Ejari registration</a>`. The FAQ section uses `html: faq([[question, answer], ...])`.
