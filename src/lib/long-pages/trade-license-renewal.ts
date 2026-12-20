@@ -10,11 +10,8 @@
 // Not confirmed on an official page in this run, so not stated: the current DET renewal document list and any 2026 change to the 2011 fee and fine schedules.
 // Figures are "as of December 2026" and quote the source they come from. Re-check the official page before changing a number.
 
+import { faq } from './faq';
 import type { LongPage } from './index';
-
-// Same helper as faq() in ./index. It is defined here because index.ts imports this file, and importing a value back from it
-// fails at build time ("Cannot access before initialization"). The type import above is safe.
-const faq = (items: [string, string][]) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 const page: LongPage = {
   lead: `Trade licence renewal in Dubai is a yearly task with the Dubai Department of Economy and Tourism (DET): a mainland licence is valid for one year from the date of issue, and Dubai's licensing law asks the business to renew during the last month before it expires. You renew on the Invest in Dubai portal or at an authorised service centre, with a tenancy contract registered in Ejari, and pay the fees shown on the payment voucher. Efficient Group of Companies prepares the renewal for you and gives you the full cost in writing before you pay.`,

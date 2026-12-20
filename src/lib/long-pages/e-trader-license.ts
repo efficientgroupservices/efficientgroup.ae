@@ -10,11 +10,8 @@
 // Not confirmed on an official page in this run, so not stated: the current E-Trader licence fee, a nationality or age list, and rules for food made at home.
 // The licence conditions come partly from Dubai Economy (now DET) announcements of 2020 and 2021 and are dated in the text. Figures are "as of December 2026".
 
+import { faq } from './faq';
 import type { LongPage } from './index';
-
-// Same helper as faq() in ./index. It is defined here because index.ts imports this file, and importing a value back from it
-// fails at build time ("Cannot access before initialization"). The type import above is safe.
-const faq = (items: [string, string][]) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 const page: LongPage = {
   lead: `The E-Trader licence in Dubai is a home-based business licence from the Dubai Department of Economy and Tourism (DET) for individuals who sell products or services through social media and other online platforms. It is issued only as a sole establishment, the holder cannot open a shop, and dubai.ae states that a no-objection certificate from the telecoms regulator TDRA is needed for all eTrade licences. Efficient Group of Companies checks that your activity fits this licence, prepares the application and tells you when a full trade licence would serve you better.`,

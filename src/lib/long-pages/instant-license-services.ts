@@ -12,11 +12,8 @@
 // Not confirmed on an official page in this run, so not stated: a current fee for the instant licence, and the exact second-year documents.
 // The detailed description of the instant licence comes from DET announcements of 2020 to 2022 and is dated in the text. Figures are "as of December 2026".
 
+import { faq } from './faq';
 import type { LongPage } from './index';
-
-// Same helper as faq() in ./index. It is defined here because index.ts imports this file, and importing a value back from it
-// fails at build time ("Cannot access before initialization"). The type import above is safe.
-const faq = (items: [string, string][]) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 const page: LongPage = {
   lead: `The instant licence in Dubai is a mainland trade licence that the Dubai Department of Economy and Tourism (DET) issues online in one step. DET has described it as taking about five minutes on the Invest in Dubai platform, for four legal forms, with an electronic memorandum of association and a virtual site for the first year only. Efficient Group of Companies checks whether your activity qualifies, files the application and plans the second year with you, when an office and Ejari are needed.`,
