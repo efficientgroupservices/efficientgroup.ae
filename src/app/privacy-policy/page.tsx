@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: `How ${site.name} collects, uses and protects your personal information, including cookies.`,
+  description: `How ${site.name} collects, uses and protects your personal information: enquiry forms, WhatsApp messages, cookies, analytics and your rights.`,
   alternates: { canonical: '/privacy-policy/' },
 };
 
@@ -52,6 +52,14 @@ export default function PrivacyPolicy() {
 
         <h2>Cookies</h2>
         <p>Our website uses cookies. Some are needed for the site to work; others help us understand how the site is used.</p>
+        <p>
+          We use Google Analytics to count visits and to see which pages and buttons (such as call and WhatsApp) people use. It does not tell us
+          who you are. You can block these cookies in your browser settings or with Google&rsquo;s{' '}
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">
+            Analytics opt-out add-on
+          </a>
+          .
+        </p>
 
         <h2>Sharing your information</h2>
         <p>We share your information only when needed to provide our services or when the law requires it, for example with:</p>

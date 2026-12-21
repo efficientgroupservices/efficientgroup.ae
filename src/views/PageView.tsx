@@ -148,7 +148,13 @@ export function PageView({ e }: { e: Entry }) {
   const { lead, blocks } = toBlocks(html, name);
   const price = priceOf(e.content_html);
   const group = groups.find((g) => g.links.some((l) => l.href === e.path));
-  const related = (group?.links ?? groups[0].links).filter((l) => l.href !== e.path).slice(0, 6);
+  // The next six pages of the same group (wrapping round), so every page in a group is linked from its neighbours,
+  // not only the first six of the list.
+  const siblings = group?.links ?? groups[0].links;
+  const at = siblings.findIndex((l) => l.href === e.path);
+  const related = at < 0
+    ? siblings.slice(0, 6)
+    : Array.from({ length: Math.min(6, siblings.length - 1) }, (_, k) => siblings[(at + 1 + k) % siblings.length]);
   const faqs = faqsOf(html);
   const wa = isService ? whatsappLink(`Hello Efficient Group, I am interested in ${name}.`) : whatsappLink();
   const crumbs = [{ name: 'Home', path: '/' }, ...(isService ? [{ name: 'Services', path: '/services/' }] : []), { name, path: e.path }];
@@ -248,7 +254,11 @@ export function PageView({ e }: { e: Entry }) {
                   { label: 'Phone 2', value: site.phone2Display, href: `tel:${site.phone2}` },
                   { label: 'WhatsApp', value: site.phoneDisplay, href: wa },
                   { label: 'Email', value: site.email },
-                  { label: 'Office', value: `${site.address.street}, ${site.address.display}` },
+                  {
+                    label: 'Office',
+                    value: `${site.address.street}, ${site.address.display}`,
+                    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address.street}, ${site.address.locality}`)}`,
+                  },
                   { label: 'Office hours', value: site.hours.display },
                 ].map((c) => (
                   <li key={c.label} className={`rounded-xl border border-line p-5 ${c.label.startsWith('Office') ? 'sm:col-span-2' : ''}`}>
@@ -256,7 +266,11 @@ export function PageView({ e }: { e: Entry }) {
                     {c.label === 'Email' ? (
                       <EmailLink className="font-bold text-brand-600 hover:underline" />
                     ) : c.href ? (
-                      <a href={c.href} className="font-bold text-brand-600 hover:underline">
+                      <a
+                        href={c.href}
+                        className="font-bold text-brand-600 hover:underline"
+                        {...(c.href.startsWith('https://') ? { target: '_blank', rel: 'noopener' } : {})}
+                      >
                         {c.value}
                       </a>
                     ) : (

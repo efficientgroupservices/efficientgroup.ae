@@ -345,7 +345,7 @@ export const companyPro = {
     },
     {
       h: 'How we help',
-      p: 'We are the PRO for companies across Dubai: new companies that need their files opened after <a href="/business-setup/">business setup</a>, and established companies that want renewals and staff visas handled without delay. Decisions on every application are made by the authorities, and no PRO can guarantee an approval or a processing time. What we do guarantee is a complete, correct application, honest fees and an answer when you message us.',
+      p: 'We are the PRO for companies across Dubai: new companies that need their files opened after <a href="/business-setup/">business setup</a>, and established companies that want renewals and staff visas handled without delay. Decisions on every application are made by the authorities, and no PRO can guarantee an approval or a processing time. What we do promise is a complete, carefully checked application, honest fees and an answer when you message us.',
     },
     {
       h: 'Company PRO services: frequently asked questions',

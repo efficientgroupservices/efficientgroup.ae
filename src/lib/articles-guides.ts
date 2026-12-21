@@ -219,7 +219,7 @@ ${sourceList([
 <p>Dubai Police and MOHRE repeat the same warning in every scam alert: never pay to get a job, and never share bank details or one-time passwords (OTPs) with a "recruiter".</p>
 <p>The common scam demands are a "visa fee", a "processing fee", a "training fee", a "medical fee" or a "security deposit", usually paid by bank transfer, a mobile wallet or cash to an agent.</p>
 
-<h2>5 checks before you accept a UAE job offer</h2>
+<h2>How do you check a UAE job offer before you accept it?</h2>
 
 <h3>1. Ask for the MOHRE offer letter</h3>
 <p>Every legal job in the UAE private sector starts with an offer letter issued through MOHRE's system and signed by the employer's authorised manager. It sets out the job title, salary, benefits and contract length. A PDF made in Word, a WhatsApp message or a letter on company letterhead is <em>not</em> a MOHRE offer.</p>
@@ -273,7 +273,7 @@ ${sourceList([
 </tbody>
 </table>
 
-<h2>What a genuine MOHRE offer letter contains</h2>
+<h2>What does a genuine MOHRE offer letter contain?</h2>
 <p>Read the offer carefully before you sign. A real MOHRE offer letter shows:</p>
 <ul>
 <li>the employer's name and MOHRE establishment number</li>
@@ -301,7 +301,7 @@ ${sourceList([
 <li>If you have a problem with your employer, you can file a labour complaint with MOHRE. For claims under AED 100,000, workers do not pay court fees.</li>
 </ul>
 
-<h2>Where to look for real UAE jobs</h2>
+<h2>Where can you find real UAE jobs?</h2>
 <p>Apply through a company's own careers page, well-known job boards, or a licensed recruitment agency. TheJobSeek, a jobs news site, keeps a list of <a href="https://thejobseek.com/jobs/uae/">current UAE job announcements</a>, each linked to its source and, where one exists, the official application page. Whatever the source, run the five checks above before you share documents or pay anything.</p>
 
 <h2>Already paid or shared your details? Do this now</h2>

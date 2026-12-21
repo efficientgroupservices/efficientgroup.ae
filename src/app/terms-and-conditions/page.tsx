@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
-  description: `Terms and conditions for using the ${site.name} website and services in the UAE.`,
+  description: `Terms for using the ${site.name} website and our visa, work permit, manpower, PRO and business setup services in the UAE: fees and refunds.`,
   alternates: { canonical: '/terms-and-conditions/' },
 };
 
