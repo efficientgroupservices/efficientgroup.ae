@@ -12,9 +12,9 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 
 ## Queue
 
-- [ ] 34. /manpower-supplier-in-uae/ — Manpower Supplier In UAE
-- [ ] 35. /recruitment-services/ — Recruitment Services
-- [ ] 36. /technical-and-maintenance-services/ — Technical And Maintenance Services
+- [x] 34. /manpower-supplier-in-uae/ — Manpower Supplier In UAE
+- [x] 35. /recruitment-services/ — Recruitment Services
+- [x] 36. /technical-and-maintenance-services/ — Technical And Maintenance Services
 - [ ] 26. /poland-work-permit/ — Poland Work Permit
 - [ ] 27. /romania-work-permit/ — Romania Work Permit
 - [ ] 28. /hungary-work-permit/ — Hungary Work Permit
@@ -127,3 +127,6 @@ Add `N. skipped YYYY-MM-DD – <reason>` when a page cannot be written from offi
 1. 2026-12-20 – /trade-license-renewal/ – 2910 words
 2. 2026-12-20 – /instant-license-services/ – 2607 words
 3. 2026-12-20 – /e-trader-license/ – 2755 words
+34. 2026-12-21 – /manpower-supplier-in-uae/ – 3190 words
+35. 2026-12-21 – /recruitment-services/ – 3256 words
+36. 2026-12-21 – /technical-and-maintenance-services/ – 3429 words

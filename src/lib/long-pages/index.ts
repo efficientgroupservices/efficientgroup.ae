@@ -6,6 +6,9 @@
 import tradeLicenseRenewal from './trade-license-renewal';
 import instantLicenseServices from './instant-license-services';
 import eTraderLicense from './e-trader-license';
+import manpowerSupplierInUae from './manpower-supplier-in-uae';
+import recruitmentServices from './recruitment-services';
+import technicalAndMaintenanceServices from './technical-and-maintenance-services';
 
 export type LongSection = { h: string; p?: string; list?: string[]; note?: string; html?: string };
 // `reviewed`: the date (YYYY-MM-DD) the page was written or its facts were last checked. It is shown on the page
@@ -19,4 +22,7 @@ export const longPages: Record<string, LongPage> = {
   '/trade-license-renewal/': tradeLicenseRenewal,
   '/instant-license-services/': instantLicenseServices,
   '/e-trader-license/': eTraderLicense,
+  '/manpower-supplier-in-uae/': manpowerSupplierInUae,
+  '/recruitment-services/': recruitmentServices,
+  '/technical-and-maintenance-services/': technicalAndMaintenanceServices,
 };
