@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string) => `${site.url}${path}`;
   const posts = getPosts();
   const newest = posts[0]?.modified;
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: u('/'), lastModified: newest, priority: 1 },
     { url: u('/services/'), priority: 0.9 },
     // The date the page text really changed: the review date of a long page, 16 Dec 2026 for the short pages written then,
@@ -22,4 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u('/privacy-policy/'), priority: 0.2 },
     { url: u('/terms-and-conditions/'), priority: 0.2 },
   ];
+  // Google rejects a <lastmod> with a time but no timezone ("2026-12-20T09:00:00" gave 152 "Invalid date" errors
+  // in Search Console on 16 Dec 2026). Write every date as YYYY-MM-DD, which is always valid.
+  return entries.map((e) => {
+    const d = e.lastModified;
+    if (!d) return e;
+    const day = typeof d === 'string' ? d.slice(0, 10) : d.toISOString().slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(day) ? { ...e, lastModified: day } : { url: e.url, priority: e.priority };
+  });
 }
