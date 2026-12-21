@@ -153,6 +153,8 @@ export function cleanHtml(html: string, title = ''): string {
   // Empty leftovers.
   for (let i = 0; i < 3; i++) s = s.replace(/<(p|h[2-6]|li|ul|ol|strong|em|span|a)\b[^>]*>(?:\s|&nbsp;)*<\/\1>/g, '');
   s = s.replace(/\bCertifcate\b/g, 'Certificate');
+  // The old visa pages styled the first letter of "visa" separately, which left "UAE v isa" and "V isa Type" in the text.
+  s = s.replace(/\b([Vv]) isa(s?)\b/g, '$1isa$2');
   // Cards: the old theme's stock icons go (they rendered huge and said nothing); real logos stay.
   s = s.replace(/<article class="card">[\s\S]*?<\/article>/g, (m) => m.replace(/<img\b[^>]*\/wp-content\/uploads\/2023\/07\/[^>]*>/g, ''));
   // A run of cards that are only a title becomes a tick list; other runs of cards sit in a grid.
@@ -175,7 +177,7 @@ export function cleanHtml(html: string, title = ''): string {
 // the theme's sample founder stories ("Our journey began in 2009 when our founder, Mr. John Smith…").
 // A sentence that only states a doubt ("Nobody can guarantee…", "cannot be guaranteed") is kept.
 const CLAIM =
-  /approval rate|no embassy visit|no interview required|\b\d{2,3}%\s*(?:ongoing|client|project|completed)|\bguarantee(?:d|s)?\b|journey began|\bfounder\b|john smith|industry leader|leading (?:name|provider|company|providers)|one of the leading|unparalleled|top-notch|trusted name/i;
+  /approval rate|rate of approval|no embassy visit|no interview required|\b\d{2,3}%\s*(?:ongoing|client|project|completed)|\bguarantee(?:d|s)?\b|journey began|\bfounder\b|john smith|industry leader|leading (?:name|provider|company|providers)|one of the leading|unparalleled|top-notch|trusted name/i;
 const DOUBT = /\b(?:not|cannot|can not|nobody|no one|never)\b[^.]*\bguarantee/i;
 const sentencesOf = (t: string) => t.split(/(?<=[.!?])\s+(?=[A-Z"“(])/);
 
@@ -196,14 +198,14 @@ export function dropClaims(html: string, name = ''): string {
       const t = textOf(s);
       if (!CLAIM.test(t) || DOUBT.test(t)) return true;
       // Only a sales line that opens with "Apply…" or "Get…" is replaced; a bare "No embassy visit" line just goes.
-      if (/approval rate|embassy visit/i.test(t) && /^\s*(?:apply|get)\b/i.test(t) && plain && !replaced) {
+      if (/approval rate|rate of approval|embassy visit/i.test(t) && /^\s*(?:apply|get)\b/i.test(t) && plain && !replaced) {
         replaced = true;
         return true; // replaced below
       }
       return false;
     });
     return kept
-      .map((s) => (/approval rate|embassy visit/i.test(textOf(s)) && /^\s*(?:apply|get)\b/i.test(textOf(s)) && !DOUBT.test(textOf(s)) ? plain : s))
+      .map((s) => (/approval rate|rate of approval|embassy visit/i.test(textOf(s)) && /^\s*(?:apply|get)\b/i.test(textOf(s)) && !DOUBT.test(textOf(s)) ? plain : s))
       .join(' ')
       .trim();
   };

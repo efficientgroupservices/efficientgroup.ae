@@ -41,9 +41,10 @@ import { getLatestPosts } from '@/lib/content';
 import { allGroups, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
 
-const title = 'Manpower Recruitment & Supply, Business Setup, Visas & Work Permits in UAE';
+// Search title of at most 65 characters (the old one had 74 and was cut in results); audit F-05, 21 Dec 2026.
+const title = 'Manpower Supply, Work Permits & Visas in Dubai | Efficient Group';
 const description =
-  'Manpower Recruitment & Supply, business setup in the UAE, visas for Europe and countries worldwide, and Europe work permits. Dubai team since 2010.';
+  'Manpower recruitment and supply, Europe work permits, visas worldwide, business setup and PRO services from one Dubai team in Al Qusais, since 2010.';
 
 export const metadata: Metadata = {
   title: { absolute: title },

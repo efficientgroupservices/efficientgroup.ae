@@ -15,9 +15,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!t) return {};
   // A term named like a post or service page would share its title: the list page says it is a list of articles.
   const clash = [...getPages(), ...getPosts()].some((e) => e.seo.title === t.seo.title);
-  const named = clash ? { ...t.seo, title: `${t.name} Articles - ${site.name}` } : t.seo;
+  const named = clash ? { ...t.seo, title: `${t.name} Articles | Efficient Group` } : t.seo;
   const seo = termIndexable('category', t.slug) ? named : { ...named, robots: { noindex: true, nofollow: false } };
-  return seoMetadata(seo, t.path, {}, `Articles, guides and news about ${t.name} in the UAE from ${site.name}.`);
+  // A description of 140+ characters that says what the list holds (the old one had about 90).
+  return seoMetadata(seo, t.path, {}, `${t.name}: guides for UAE residents and companies from ${site.name} in Dubai, with the official rules, steps and documents.`);
 }
 
 export default async function TermPage({ params }: Props) {

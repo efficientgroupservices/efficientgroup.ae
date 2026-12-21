@@ -62,6 +62,11 @@ const acronyms = (t: string) =>
     .replace(/\bSEVICES\b/g, 'SERVICES')
     .replace(/\bSevices\b/g, 'Services')
     .replace(/ PAYMENT VOUCHER NEW\b/g, ' PAYMENT VOUCHER')
+    // Misspelt names stay in the URLs (they rank), but headings and titles spell them correctly (PAGE-RULES.md).
+    .replace(/\bCROTIA\b/g, 'CROATIA').replace(/\bCrotia\b/g, 'Croatia')
+    .replace(/\bLITHUNIA\b/g, 'LITHUANIA').replace(/\bLithunia\b/g, 'Lithuania')
+    .replace(/\bINVESTER\b/g, 'INVESTOR').replace(/\bInvester\b/g, 'Investor')
+    .replace(/\bSPONSERSHIP\b/g, 'SPONSORSHIP').replace(/\bSponsership\b/g, 'Sponsorship')
     .replace(/\s*\/\s*(?=[A-Z])/g, ' / ')
     .replace(/^(.{4,}?) \1\b/, '$1');
 const fix = (list: unknown) =>
@@ -82,8 +87,9 @@ const pageList = fix(pages).map((e) =>
         content_html: e.content_html.replace(/Manpower Supply Services in Dubai, UAE/g, `${MANPOWER} in Dubai, UAE`),
         seo: {
           ...e.seo,
-          title: `${MANPOWER} in UAE - Efficient Group of Companies`,
-          description: `${MANPOWER} in Dubai and the UAE: construction labour, electricians, plumbers, technicians and cleaners. Trusted supplier since 2010.`,
+          // Search title and description from data/pages.json (audit F-05, 21 Dec 2026); the visible name stays the owner's wording.
+          title: e.seo.title,
+          description: e.seo.description,
         },
       }
     : e,

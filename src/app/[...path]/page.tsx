@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const name = tidyTitle(e.title);
     // Pages that showed the Manpower article also carried its text as their description: give them their own.
     if (e.path === '/faq/')
-      return seoMetadata({ ...e.seo, title: pageTitle(e.seo.title, name, e.path), description: `Answers to common questions about ${site.name}: our services, office location, contact numbers, costs, processing times and the documents you need.` }, e.path);
+      return seoMetadata({ ...e.seo, title: pageTitle(e.seo.title, name, e.path), description: e.seo.description }, e.path);
     if (e.path === '/2-year-residency-visa/')
       return seoMetadata({ ...e.seo, title: pageTitle(e.seo.title, name, e.path), description: 'A 2-year UAE residence visa through a job, your own company or family sponsorship: routes, steps and documents. We confirm cost and time before you start.' }, e.path);
     // The old description here was the theme's sample text.
