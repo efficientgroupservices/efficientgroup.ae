@@ -397,10 +397,10 @@ export const pageContent: Record<string, Page> = {
   '/romania-work-permit/': workPermit('Romania', '', '/2026/12/16/romania-work-permit-from-dubai-2026-new-rules/'),
   '/hungary-work-permit/': workPermit('Hungary'),
   '/bulgaria-work-permit/': workPermit('Bulgaria'),
-  '/crotia-work-permit/': workPermit('Croatia'),
+  '/crotia-work-permit/': workPermit('Croatia', '', '/2026/12/20/croatia-work-permit-from-dubai-requirements-fees-processing-time/'),
   '/lithunia-work-permit/': workPermit('Lithuania'),
   '/malta-work-permit/': workPermit('Malta'),
-  '/serbia-work-permit/': workPermit('Serbia', 'Serbia is not a member of the European Union, so a Serbian permit does not give the right to work in EU countries.'),
+  '/serbia-work-permit/': workPermit('Serbia', 'Serbia is not a member of the European Union, so a Serbian permit does not give the right to work in EU countries.', '/2026/12/19/serbia-work-permit-from-dubai/'),
   '/uk-work-permit/': ukWorkPermit,
   '/canada-work-permit/': canadaWorkPermit,
 };

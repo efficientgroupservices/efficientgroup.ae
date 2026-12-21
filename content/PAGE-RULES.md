@@ -37,6 +37,15 @@ similar pages made at once as "scaled content abuse", so every page must be its 
 6. A last section "<topic>: frequently asked questions" with 6 to 8 questions, each answer 30 to 60 words and starting with the direct answer.
 7. Three to six internal links with descriptive text to related pages that exist (check the slug in `data/pages.json`).
 
+## One search, one page (website audit, 21 December 2026)
+
+Some topics already have a long blog guide (for example the Poland, Romania, Serbia, Croatia and Malta work permit guides in
+`src/lib/articles.ts` and `content/scheduled/`). Before writing a service page, search those files and `content/posts/` for the same topic.
+If a guide exists, the service page must not repeat it: the guide explains the country's rules step by step, and the service page is the
+page for people who want the service, built around how Efficient Group handles the case (who it is for, what we check and prepare, the
+process with us, documents checklist, costs with government fees separate from our fee, common mistakes, FAQs about the service).
+The service page links to the guide ("<Country> work permit guide"), and the guide already links back. Facts must still match the guide.
+
 ## What a page must never contain
 
 - A promise or guarantee of a visa, permit, licence, job, approval or processing time. No "100%", "guaranteed", "no risk".

@@ -7,9 +7,22 @@ Read `content/PAGE-RULES.md` before writing. Never change a page's URL.
 Already done by hand on 19 December 2026: /business-setup/, /company-pro-services/, /uk-work-permit/, /canada-work-permit/.
 
 Order: business setup and PRO pages, Europe work permits, manpower, UAE visas, country visas, other services.
+Order changed on 21 Dec 2026 (website audit, findings F-01 and F-04): the main business pages first (manpower supply, recruitment,
+technical and maintenance), then the eight Europe work permit pages, then the rest in the old order. The numbers stay as labels.
 
 ## Queue
 
+- [ ] 34. /manpower-supplier-in-uae/ — Manpower Supplier In UAE
+- [ ] 35. /recruitment-services/ — Recruitment Services
+- [ ] 36. /technical-and-maintenance-services/ — Technical And Maintenance Services
+- [ ] 26. /poland-work-permit/ — Poland Work Permit
+- [ ] 27. /romania-work-permit/ — Romania Work Permit
+- [ ] 28. /hungary-work-permit/ — Hungary Work Permit
+- [ ] 29. /malta-work-permit/ — Malta Work Permit
+- [ ] 30. /crotia-work-permit/ — Crotia Work Permit
+- [ ] 31. /bulgaria-work-permit/ — Bulgaria Work Permit
+- [ ] 32. /serbia-work-permit/ — Serbia Work Permit
+- [ ] 33. /lithunia-work-permit/ — Lithunia Work Permit
 - [x] 1. /trade-license-renewal/ — Trade License Renewal
 - [x] 2. /instant-license-services/ — Instant License Services
 - [x] 3. /e-trader-license/ — E-Trader License
@@ -35,17 +48,6 @@ Order: business setup and PRO pages, Europe work permits, manpower, UAE visas, c
 - [ ] 23. /occupational-health-card/ — Occupational Health Card
 - [ ] 24. /fine-reduce-services/ — Fine Reduce Services
 - [ ] 25. /absconding-removal-services/ — Absconding Removal Services
-- [ ] 26. /poland-work-permit/ — Poland Work Permit
-- [ ] 27. /romania-work-permit/ — Romania Work Permit
-- [ ] 28. /hungary-work-permit/ — Hungary Work Permit
-- [ ] 29. /malta-work-permit/ — Malta Work Permit
-- [ ] 30. /crotia-work-permit/ — Crotia Work Permit
-- [ ] 31. /bulgaria-work-permit/ — Bulgaria Work Permit
-- [ ] 32. /serbia-work-permit/ — Serbia Work Permit
-- [ ] 33. /lithunia-work-permit/ — Lithunia Work Permit
-- [ ] 34. /manpower-supplier-in-uae/ — Manpower Supplier In UAE
-- [ ] 35. /recruitment-services/ — Recruitment Services
-- [ ] 36. /technical-and-maintenance-services/ — Technical And Maintenance Services
 - [ ] 37. /uae-visa-services/ — UAE Visa Services
 - [ ] 38. /uae-visa/ — UAE Visa
 - [ ] 39. /golden-visa/ — Golden Visa
