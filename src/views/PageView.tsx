@@ -4,7 +4,7 @@ import { ArrowRight, ChevronRight, CircleCheck, CircleHelp, FileText, Info, List
 import { ContactSection } from '@/components/ContactSection';
 import { WhatsAppIcon } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
-import { calm, cleanHtml, faqsOf, hasWrongContent, priceOf, textOf, tidyTitle, wordCount } from '@/lib/clean';
+import { calm, cleanHtml, dropClaims, faqsOf, hasWrongContent, priceOf, textOf, tidyTitle, wordCount } from '@/lib/clean';
 import type { Entry } from '@/lib/content';
 import { faqHtml } from '@/lib/faqs';
 import { allGroups as groups, catalog } from '@/lib/nav';
@@ -130,7 +130,7 @@ export function PageView({ e }: { e: Entry }) {
   const written = pageContentHtml(e.path);
   const wrong = hasWrongContent(e.path, e.content_html);
   // The old pages opened with a photo taken from other websites: it is dropped.
-  let html = written ?? (wrong ? '' : isFaq ? faqHtml : cleanHtml(e.content_html, e.title).replace(/^\s*(?:<p>\s*)?<img\b[^>]*>(?:\s*<\/p>)?/, ''));
+  let html = written ?? (wrong ? '' : isFaq ? faqHtml : dropClaims(cleanHtml(e.content_html, e.title).replace(/^\s*(?:<p>\s*)?<img\b[^>]*>(?:\s*<\/p>)?/, ''), visaPaths.has(e.path) ? name : ''));
   if (isContact) html = '<p>Call, WhatsApp or email us, or send the enquiry form below. Our consultants reply as soon as possible.</p>';
   else if (wordCount(html) < 40 && isService) {
     const intro = wrong && e.seo.description.startsWith('Manpower Supply Services') ? '' : calm(e.seo.description.replace(/^["“]+|["”]+$/g, ''));

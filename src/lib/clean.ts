@@ -170,6 +170,53 @@ export function cleanHtml(html: string, title = ''): string {
   return s.replace(/\n{3,}/g, '\n\n').trim();
 }
 
+// Claims in the old WordPress text that nothing on the site supports (audit 21 Dec 2026, F-02): approval rates,
+// "no embassy visit" promises, theme counters ("76% Ongoing Projects"), guarantees, "leading/industry leader" lines and
+// the theme's sample founder stories ("Our journey began in 2009 when our founder, Mr. John Smith…").
+// A sentence that only states a doubt ("Nobody can guarantee…", "cannot be guaranteed") is kept.
+const CLAIM =
+  /approval rate|no embassy visit|no interview required|\b\d{2,3}%\s*(?:ongoing|client|project|completed)|\bguarantee(?:d|s)?\b|journey began|\bfounder\b|john smith|industry leader|leading (?:name|provider|company|providers)|one of the leading|unparalleled|top-notch|trusted name/i;
+const DOUBT = /\b(?:not|cannot|can not|nobody|no one|never)\b[^.]*\bguarantee/i;
+const sentencesOf = (t: string) => t.split(/(?<=[.!?])\s+(?=[A-Z"“(])/);
+
+/**
+ * Removes unsupported claims from old page text. On a country visa page the opening sales line ("Apply for Kenya…
+ * with no Embassy visit… very high approval rate") is replaced once by a plain sentence about what we do.
+ */
+export function dropClaims(html: string, name = ''): string {
+  let replaced = false;
+  const plain = name
+    ? `Apply for a ${name.replace(/^(?:application for|apply for)\s+/i, '')} from Dubai through Efficient Group of Companies. We tell you the documents and fees before you start, and the embassy or consulate decides every application.`
+    : '';
+  const fix = (inner: string) => {
+    if (!CLAIM.test(textOf(inner))) return inner;
+    // Blocks with links or formatting inside are kept whole unless the whole block is the claim.
+    if (/<(?!\/?(?:strong|em|b|i|br)\b)[a-z]/i.test(inner)) return DOUBT.test(textOf(inner)) ? inner : '';
+    const kept = sentencesOf(inner.replace(/<br\s*\/?>/g, ' ')).filter((s) => {
+      const t = textOf(s);
+      if (!CLAIM.test(t) || DOUBT.test(t)) return true;
+      // Only a sales line that opens with "Apply…" or "Get…" is replaced; a bare "No embassy visit" line just goes.
+      if (/approval rate|embassy visit/i.test(t) && /^\s*(?:apply|get)\b/i.test(t) && plain && !replaced) {
+        replaced = true;
+        return true; // replaced below
+      }
+      return false;
+    });
+    return kept
+      .map((s) => (/approval rate|embassy visit/i.test(textOf(s)) && /^\s*(?:apply|get)\b/i.test(textOf(s)) && !DOUBT.test(textOf(s)) ? plain : s))
+      .join(' ')
+      .trim();
+  };
+  let s = html.replace(/<(p|li)>([\s\S]*?)<\/\1>/g, (_m, tag: string, inner: string) => {
+    const out = fix(inner);
+    return out ? `<${tag}>${out}</${tag}>` : '';
+  });
+  // A list or a heading left with nothing under it goes too.
+  s = s.replace(/<(ul|ol)>\s*<\/\1>/g, '');
+  for (let i = 0; i < 3; i++) s = s.replace(/<h([2-6])>(?:(?!<\/h\1>)[\s\S])*<\/h\1>\s*(?=<h([2-6])>|$)/g, (m, a: string, b?: string) => (!b || Number(b) <= Number(a) ? '' : m));
+  return s.trim();
+}
+
 /** Question/answer pairs from <details> blocks, for FAQPage structured data. */
 export function faqsOf(html: string): { q: string; a: string }[] {
   return [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
