@@ -125,6 +125,6 @@
  },
  {
   "source": "/comments/feed",
-  "destination": "/feed/"
+  "destination": "/feed.xml"
  }
 ]

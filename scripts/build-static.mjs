@@ -13,14 +13,21 @@ const out = join(root, 'out');
 const build = spawnSync('npx', ['next', 'build'], { cwd: root, stdio: 'inherit', shell: true, env: { ...process.env, STATIC_EXPORT: '1' } });
 if (build.status !== 0) process.exit(build.status ?? 1);
 
-// The RSS feed is exported as a file called "feed"; static hosts serve /feed/ from feed/index.html.
+// The RSS feed is exported as a file called "feed". It is published as /feed.xml, which the host serves as XML.
+// /feed/ (the WordPress address) would be served as a web page, so Google could index the XML as an empty page:
+// it becomes a small noindex page that sends people and feed readers (via rel="alternate") to /feed.xml.
 const feed = join(out, 'feed');
 if (existsSync(feed) && !existsSync(join(feed, 'index.html'))) {
   const xml = readFileSync(feed);
   rmSync(feed);
   mkdirSync(feed);
-  writeFileSync(join(feed, 'index.html'), xml);
   writeFileSync(join(out, 'feed.xml'), xml);
+  writeFileSync(
+    join(feed, 'index.html'),
+    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>RSS feed | Efficient Group of Companies</title>' +
+      '<meta name="robots" content="noindex, follow"><link rel="alternate" type="application/rss+xml" title="Efficient Group of Companies" href="https://efficientgroup.ae/feed.xml">' +
+      '<meta http-equiv="refresh" content="0;url=/feed.xml"></head><body><p>Our RSS feed has moved to <a href="/feed.xml">https://efficientgroup.ae/feed.xml</a>.</p></body></html>',
+  );
 }
 
 const site = 'https://efficientgroup.ae';

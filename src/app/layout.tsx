@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   openGraph: { type: 'website', siteName: site.name, locale: 'en_AE', images: ['/images/dubai-skyline-burj-khalifa-sunset.jpg'] },
-  alternates: { types: { 'application/rss+xml': '/feed/' } },
   twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   formatDetection: { telephone: false },
@@ -25,6 +24,10 @@ export const viewport: Viewport = { themeColor: '#0a2552', width: 'device-width'
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* In the head of every page; a page's own `alternates` (its canonical) would replace one set in metadata. */}
+        <link rel="alternate" type="application/rss+xml" title={site.name} href={`${site.url}/feed.xml`} />
+      </head>
       <body suppressHydrationWarning>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">
           Skip to content
