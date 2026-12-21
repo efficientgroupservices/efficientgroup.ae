@@ -494,12 +494,12 @@ export default function HomePage() {
         <div>
           <Eyebrow>About Us</Eyebrow>
           <h2 id="about-title" className="mt-2 text-2xl font-extrabold leading-tight text-navy-900 md:text-[2rem]">
-            Your Dubai Partner for Work Abroad, Travel and Manpower
+            Your Dubai Partner for Manpower, Work Permits and Visas
           </h2>
           <p className="mt-4 leading-relaxed text-muted">
-            {site.name} has worked from Dubai since 2010. Our main work is helping people work and travel abroad, with Europe work permits and visas for
-            European and non-European countries, and supplying construction labour and skilled tradesmen to companies in the UAE. We also handle
-            business setup, PRO services and UAE visas, so you can manage all your paperwork in one place.
+            {site.name} has worked from Dubai since 2010. Our main work is manpower recruitment and supply: construction labour, skilled tradesmen and
+            helpers for companies across the UAE. We also help people work and travel abroad, with Europe, UK and Canada work permits and visas
+            worldwide, and we handle business setup, PRO services and UAE visas, so you can manage all your paperwork in one place.
           </p>
           <Link href="/about/" className="mt-5 inline-flex items-center gap-1.5 font-bold text-leaf-600 hover:underline">
             Learn more about us <ArrowRight className="h-4 w-4" aria-hidden="true" />
