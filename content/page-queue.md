@@ -1,6 +1,9 @@
-# Page queue: bring every service page to 2,000+ words
+# Page queue: bring every service page and blog post to 2,500+ words
 
 Owner's instruction (19 December 2026): every page on efficientgroup.ae should have at least 2,000 words of content.
+Raised on 21 December 2026: at least 2,500 words, for service pages AND blog posts. Pages finished earlier with fewer
+words are queued again (37a, 37b). Items "P1" to "P33" are blog posts: see "Blog posts" in content/PAGE-RULES.md.
+Order after the eight Europe work permit pages: the two pages to top up, then the blog posts (business topics first), then the rest.
 The daily task takes the first three unticked pages, in this order, and writes them as `src/lib/long-pages/<slug>.ts`.
 Read `content/PAGE-RULES.md` before writing. Never change a page's URL.
 
@@ -23,6 +26,41 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [ ] 31. /bulgaria-work-permit/ — Bulgaria Work Permit
 - [ ] 32. /serbia-work-permit/ — Serbia Work Permit
 - [ ] 33. /lithunia-work-permit/ — Lithunia Work Permit
+- [ ] 37a. /business-setup/ — Business Setup (expand from 2,457 to 2,500+ words; raised minimum, 21 Dec 2026)
+- [ ] 37b. /company-pro-services/ — Company PRO Services (expand from 2,216 to 2,500+ words; raised minimum, 21 Dec 2026)
+- [ ] P1. post /2026/12/16/poland-work-permit-from-dubai-requirements-processing-time/ — Blog post: src/lib/articles.ts
+- [ ] P2. post /2026/12/16/romania-work-permit-from-dubai-2026-new-rules/ — Blog post: src/lib/articles.ts
+- [ ] P3. post /2026/12/16/how-to-check-uae-job-offer-is-real/ — Blog post: src/lib/articles-guides.ts
+- [ ] P4. post /2026/12/16/visit-visa-for-parents-from-pakistan-to-dubai/ — Blog post: src/lib/articles-guides.ts
+- [ ] P5. post /2024/10/30/manpower-supply-in-the-uae-meeting-workforce-demands-with-efficiency-and-expertise/ — Blog post: content/posts/manpower-supply-in-the-uae-meeting-workforce-demands-with-efficiency-and-expertise.html (+ .json)
+- [ ] P6. post /2024/10/30/business-setup-in-the-uae-a-comprehensive-guide-to-starting-and-expanding-your-enterprise/ — Blog post: content/posts/business-setup-in-the-uae-a-comprehensive-guide-to-starting-and-expanding-your-enterprise.html (+ .json)
+- [ ] P7. post /2025/08/10/pro-services-in-dubai-uae-business-setup-consultancy/ — Blog post: content/posts/pro-services-in-dubai-uae-business-setup-consultancy.html (+ .json)
+- [ ] P8. post /2024/10/30/pro-services-in-the-uae-essential-corporate-support-for-business-success/ — Blog post: content/posts/pro-services-in-the-uae-essential-corporate-support-for-business-success.html (+ .json)
+- [ ] P9. post /2025/08/10/how-to-improve-your-pro-service-execution-margins-and-on-time-delivery/ — Blog post: content/posts/how-to-improve-your-pro-service-execution-margins-and-on-time-delivery.html (+ .json)
+- [ ] P10. post /2024/12/02/trade-license-renewal-in-uae-a-complete-guide-for-businesses/ — Blog post: content/posts/trade-license-renewal-in-uae-a-complete-guide-for-businesses.html (+ .json)
+- [ ] P11. post /2024/12/02/expert-consultation-services-in-uae-unlocking-business-growth-and-success/ — Blog post: content/posts/expert-consultation-services-in-uae-unlocking-business-growth-and-success.html (+ .json)
+- [ ] P12. post /2024/12/02/expert-vat-services-in-uae-your-guide-to-navigating-tax-compliance/ — Blog post: content/posts/expert-vat-services-in-uae-your-guide-to-navigating-tax-compliance.html (+ .json)
+- [ ] P13. post /2024/11/20/document-clearing-services-in-uae-simplifying-legal-and-business-processes/ — Blog post: content/posts/document-clearing-services-in-uae-simplifying-legal-and-business-processes.html (+ .json)
+- [ ] P14. post /2024/10/12/a-comprehensive-overview-of-business-laws-in-the-uae/ — Blog post: content/posts/a-comprehensive-overview-of-business-laws-in-the-uae.html (+ .json)
+- [ ] P15. post /2024/11/20/business-village-a-hub-for-economic-growth-and-collaboration/ — Blog post: content/posts/business-village-a-hub-for-economic-growth-and-collaboration.html (+ .json)
+- [ ] P16. post /2024/10/12/the-uae-golden-visa-a-comprehensive-guide-to-long-term-residency-in-the-uae/ — Blog post: content/posts/the-uae-golden-visa-a-comprehensive-guide-to-long-term-residency-in-the-uae.html (+ .json)
+- [ ] P17. post /2024/11/20/golden-visa-requirements-a-comprehensive-guide-to-secure-your-path-to-residency/ — Blog post: content/posts/golden-visa-requirements-a-comprehensive-guide-to-secure-your-path-to-residency.html (+ .json)
+- [ ] P18. post /2024/09/25/visit-visa-validity-check/ — Blog post: content/posts/visit-visa-validity-check.html (+ .json)
+- [ ] P19. post /2024/08/25/visa-free-countries-for-uae-residents/ — Blog post: content/posts/visa-free-countries-for-uae-residents.html (+ .json)
+- [ ] P20. post /2024/12/13/emirates-id-fines-check-in-the-uae-a-complete-guide/ — Blog post: content/posts/emirates-id-fines-check-in-the-uae-a-complete-guide.html (+ .json)
+- [ ] P21. post /2024/09/29/jobs-in-dubai/ — Blog post: content/posts/jobs-in-dubai.html (+ .json)
+- [ ] P22. post /2024/09/29/online-jobs-in-uae/ — Blog post: content/posts/online-jobs-in-uae.html (+ .json)
+- [ ] P23. post /2024/10/04/a-comprehensive-guide-to-rta-fines-in-the-uae/ — Blog post: content/posts/a-comprehensive-guide-to-rta-fines-in-the-uae.html (+ .json)
+- [ ] P24. post /2024/10/08/etisalat-quick-pay-a-comprehensive-guide-for-convenient-bill-payments/ — Blog post: content/posts/etisalat-quick-pay-a-comprehensive-guide-for-convenient-bill-payments.html (+ .json)
+- [ ] P25. post /2024/10/22/nol-card-recharge-online/ — Blog post: content/posts/nol-card-recharge-online.html (+ .json)
+- [ ] P26. post /2024/10/22/etisalat/ — Blog post: content/posts/etisalat.html (+ .json)
+- [ ] P27. post /2024/09/13/how-to-check-etisalat-balance-a-step-by-step-guide/ — Blog post: content/posts/how-to-check-etisalat-balance-a-step-by-step-guide.html (+ .json)
+- [ ] P28. post /2024/09/13/how-to-check-du-balance/ — Blog post: content/posts/how-to-check-du-balance.html (+ .json)
+- [ ] P29. post /2024/12/13/du-quick-pay-the-easiest-way-to-pay-your-bills/ — Blog post: content/posts/du-quick-pay-the-easiest-way-to-pay-your-bills.html (+ .json)
+- [ ] P30. post /2024/10/22/dubai-world-trade-centre/ — Blog post: content/posts/dubai-world-trade-centre.html (+ .json)
+- [ ] P31. post /2024/12/06/uaes-national-day-celebrations-a-grand-tribute-to-unity-and-progress/ — Blog post: content/posts/uaes-national-day-celebrations-a-grand-tribute-to-unity-and-progress.html (+ .json)
+- [ ] P32. post /2024/12/06/uaes-efforts-to-achieve-net-zero-by-2050-a-sustainable-future/ — Blog post: content/posts/uaes-efforts-to-achieve-net-zero-by-2050-a-sustainable-future.html (+ .json)
+- [ ] P33. post /2024/12/06/expo-city-dubai-major-developments-and-the-future-of-global-innovation/ — Blog post: content/posts/expo-city-dubai-major-developments-and-the-future-of-global-innovation.html (+ .json)
 - [x] 1. /trade-license-renewal/ — Trade License Renewal
 - [x] 2. /instant-license-services/ — Instant License Services
 - [x] 3. /e-trader-license/ — E-Trader License

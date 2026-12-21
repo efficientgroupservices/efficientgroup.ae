@@ -1,11 +1,13 @@
-# Rules for long service pages (2,000+ words)
+# Rules for long service pages and blog posts (2,500+ words)
 
 Owner: Jay, for Efficient Group of Companies (efficientgroup.ae). Set on 19 December 2026.
+Raised on 21 December 2026: the minimum is now 2,500 words (normally 2,500 to 3,200). This replaces every "2,000" in older
+instructions, including the daily task's prompt.
 These rules are for anyone, person or AI session, who writes or expands a service page.
 
 ## The goal
 
-Every service page has at least 2,000 words of useful content that fully answers the reader's question,
+Every service page and blog post has at least 2,500 words of useful content that fully answers the reader's question,
 ranks on Google and can be quoted by AI search (ChatGPT, Claude, Perplexity, Google AI Overviews).
 Publishing nothing is better than publishing a padded or unverified page. Google treats many thin,
 similar pages made at once as "scaled content abuse", so every page must be its own work.
@@ -26,7 +28,7 @@ similar pages made at once as "scaled content abuse", so every page must be its 
 - Write the source and the date in a comment at the top of the file, and name the source in the text ("According to GDRFA Dubai, ...").
 - Give amounts with the currency and "as of <Month Year>". If the authority publishes no figure, say so and say where to check. Never invent or estimate a government fee, a processing time or a success rate.
 - Never copy sentences from a source or from another website, including proservice.ae and bizzaxiss.com. Never copy blocks between two pages of this site: a country page must be about that country.
-- If the official facts cannot support 2,000 useful words, skip the page (see the queue file) and take the next one.
+- If the official facts cannot support 2,500 useful words, skip the page (see the queue file) and take the next one.
 
 ## What a page must contain
 
@@ -47,6 +49,27 @@ page for people who want the service, built around how Efficient Group handles t
 process with us, documents checklist, costs with government fees separate from our fee, common mistakes, FAQs about the service).
 The service page links to the guide ("<Country> work permit guide"), and the guide already links back. Facts must still match the guide.
 
+## Blog posts (queue items "P1" to "P33", added 21 December 2026)
+
+A queue item that starts with "post" is an existing blog post to bring to 2,500+ words. The same Facts, Never and Style rules apply.
+
+- Keep the post's URL, date, slug and search topic. Rewrite and extend the body; do not start a new topic.
+- Where the body lives (the queue line names the file):
+  - `content/posts/<slug>.html` with `<slug>.json`: edit the HTML; in the JSON set `"reviewed"` to today's Dubai date, add every
+    source you used to `"sources"`, and keep `title` (70 characters or fewer), `seoTitle` (60 or fewer) and `description` (140 to 160).
+    Allowed tags only: p, h2, h3, ul, ol, li, table, thead, tbody, tr, th, td, strong, em, a, details, summary. No h1, classes or styles.
+  - `src/lib/articles.ts` or `src/lib/articles-guides.ts`: edit that post's `html` and its `REVIEWED` date (that date is shared by
+    the posts in the file: only change it if you re-checked the facts of every post in that file, otherwise add "Updated <date>" in
+    the post's own sources paragraph).
+- Structure: "Short answer" paragraph first (40 to 70 words), question headings, tables for fees and options, a "How Efficient Group of
+  Companies can help" section only where a company service really relates (none for telecom, Nol, events or national news posts),
+  6 to 8 FAQs as `<details><summary>`, and the sources list last.
+- Add depth that a reader needs, never padding: worked examples, step-by-step for each channel (app, website, centre), costs and time
+  limits from official pages, common errors and how to fix them, what to do if something goes wrong, a checklist.
+- If the official facts cannot support 2,500 useful words (likely for the short telecom posts), write "P<n>. skipped YYYY-MM-DD –
+  <reason>" under Done notes and take the next item. A shorter, accurate post is better than a padded one.
+- Check: `python3 scripts/page-words.py /YYYY/MM/DD/<slug>/` (the post's path) prints OK after `npm run build`.
+
 ## What a page must never contain
 
 - A promise or guarantee of a visa, permit, licence, job, approval or processing time. No "100%", "guaranteed", "no risk".
@@ -65,9 +88,10 @@ British spelling as on the rest of the site (licence as a noun, authorise, centr
 
 1. `npx tsc --noEmit` passes.
 2. `npm run build` passes.
-3. `python3 scripts/page-words.py <slug> ...` prints OK for each new page (2,000+ words and at least 6 FAQs).
+3. `python3 scripts/page-words.py <slug> ...` prints OK for each new page (2,500+ words and at least 6 FAQs).
 4. Every internal link points to a slug that exists in `data/pages.json`.
-5. `git status` shows only the page files, `src/lib/long-pages/index.ts`, `data/pages.json` and `content/page-queue.md`.
+5. `git status` shows only the page files, `src/lib/long-pages/index.ts`, `data/pages.json` and `content/page-queue.md`
+   (for a blog post: its file in `content/posts/` or `src/lib/articles*.ts`, and `content/page-queue.md`).
 6. Never touch `.github/workflows/`: a change there stops the automatic copy to the company repository.
 
 ## Publishing
