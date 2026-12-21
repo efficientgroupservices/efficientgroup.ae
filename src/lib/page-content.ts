@@ -7,9 +7,17 @@ import { businessSetup, companyPro } from './page-content-business';
 import { canadaWorkPermit, ukWorkPermit } from './page-content-work-permits';
 
 type Section = { h: string; p?: string; list?: string[]; note?: string; html?: string };
-type Page = { lead: string; sections: Section[]; noNote?: boolean };
+type Page = { lead: string; sections: Section[]; noNote?: boolean; reviewed?: string };
 
+// Pages written in December 2026 without their own date (the short pages above were written on 14-16 December).
 export const REVIEWED = 'December 2026';
+
+/** The date a written page was last reviewed, as YYYY-MM-DD, when it has one. */
+export const reviewedOn = (path: string): string | undefined => (longPages[path] ?? pageContent[path])?.reviewed;
+/** "20 December 2026" from "2026-12-20". */
+export const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** True when the page shows text written in December 2026, not the old WordPress text. */
+export const isWritten = (path: string) => path in longPages || path in pageContent;
 
 const DOCS_RESIDENT = ['Passport copy (valid for at least six months)', 'Passport-size photo with a white background', 'Current visa or entry stamp copy, if you are inside the UAE'];
 
@@ -56,6 +64,7 @@ export const pageContent: Record<string, Page> = {
           '<a href="/recruitment-services/">Recruitment</a> of skilled and general staff',
           '<a href="/business-setup/">Business setup</a>, <a href="/company-pro-services/">PRO services</a> and <a href="/services/#uae-visas">UAE visas</a>',
         ],
+        note: 'Some services are delivered with our <a href="/partners/">partner companies in the UAE</a>, so one team can take a case from start to finish.',
       },
       {
         h: 'How we work',
@@ -370,8 +379,8 @@ export const pageContent: Record<string, Page> = {
       { h: 'Important', p: 'MOHRE makes the decision, so the result cannot be guaranteed.' },
     ],
   },
-  '/company-pro-services/': companyPro,
-  '/business-setup/': businessSetup,
+  '/company-pro-services/': { ...companyPro, reviewed: '2026-12-19' },
+  '/business-setup/': { ...businessSetup, reviewed: '2026-12-19' },
   '/documents-clearing-services/': {
     lead: 'Document clearing means preparing, typing and submitting your paperwork to UAE government departments and collecting the result for you.',
     sections: [
@@ -401,8 +410,8 @@ export const pageContent: Record<string, Page> = {
   '/lithunia-work-permit/': workPermit('Lithuania'),
   '/malta-work-permit/': workPermit('Malta'),
   '/serbia-work-permit/': workPermit('Serbia', 'Serbia is not a member of the European Union, so a Serbian permit does not give the right to work in EU countries.', '/2026/12/19/serbia-work-permit-from-dubai/'),
-  '/uk-work-permit/': ukWorkPermit,
-  '/canada-work-permit/': canadaWorkPermit,
+  '/uk-work-permit/': { ...ukWorkPermit, reviewed: '2026-12-19' },
+  '/canada-work-permit/': { ...canadaWorkPermit, reviewed: '2026-12-19' },
 };
 
 export function pageContentHtml(path: string): string | null {
@@ -412,6 +421,6 @@ export function pageContentHtml(path: string): string | null {
   return (
     `<p>${c.lead}</p>` +
     c.sections.map((s) => `<h2>${s.h}</h2>${s.p ? `<p>${s.p}</p>` : ''}${list(s.list)}${s.note ? `<p>${s.note}</p>` : ''}${s.html ?? ''}`).join('') +
-    (c.noNote ? '' : `<h2>Please note</h2><p>Rules, fees and processing times are set by the authorities and change. We confirm the current requirements for your case before you apply. Last reviewed: ${REVIEWED}.</p>`)
+    (c.noNote ? '' : `<h2>Please note</h2><p>Rules, fees and processing times are set by the authorities and change. We confirm the current requirements for your case before you apply. Last reviewed: ${c.reviewed ? longDate(c.reviewed) : REVIEWED}.</p>`)
   );
 }

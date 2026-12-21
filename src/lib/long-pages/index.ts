@@ -8,7 +8,9 @@ import instantLicenseServices from './instant-license-services';
 import eTraderLicense from './e-trader-license';
 
 export type LongSection = { h: string; p?: string; list?: string[]; note?: string; html?: string };
-export type LongPage = { lead: string; sections: LongSection[]; noNote?: boolean };
+// `reviewed`: the date (YYYY-MM-DD) the page was written or its facts were last checked. It is shown on the page
+// ("Updated …") and used as the sitemap date, so it changes only when the content really changes.
+export type LongPage = { lead: string; sections: LongSection[]; noNote?: boolean; reviewed?: string };
 
 // The faq() helper is in ./faq.ts. Page files import it from there, never from this file (circular import breaks the build).
 export { faq } from './faq';

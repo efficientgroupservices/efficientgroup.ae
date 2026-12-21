@@ -16,6 +16,7 @@ import { faq } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
+  reviewed: '2026-12-20',
   lead: `The instant licence in Dubai is a mainland trade licence that the Dubai Department of Economy and Tourism (DET) issues online in one step. DET has described it as taking about five minutes on the Invest in Dubai platform, for four legal forms, with an electronic memorandum of association and a virtual site for the first year only. Efficient Group of Companies checks whether your activity qualifies, files the application and plans the second year with you, when an office and Ejari are needed.`,
   sections: [
     {

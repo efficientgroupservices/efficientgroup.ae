@@ -94,6 +94,9 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       >
         {state === 'sending' ? 'Sending…' : 'Submit Enquiry'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
+      <p className="text-xs leading-relaxed opacity-80 sm:col-span-2">
+        We use your details only to answer your enquiry. See our <a href="/privacy-policy/" className="underline">Privacy Policy</a>.
+      </p>
       {state === 'error' && (
         <p role="alert" className="text-sm text-red-300 sm:col-span-2">
           Something went wrong. Please WhatsApp us on {site.phoneDisplay}.

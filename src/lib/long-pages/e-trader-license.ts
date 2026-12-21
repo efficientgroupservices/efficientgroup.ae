@@ -14,6 +14,7 @@ import { faq } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
+  reviewed: '2026-12-20',
   lead: `The E-Trader licence in Dubai is a home-based business licence from the Dubai Department of Economy and Tourism (DET) for individuals who sell products or services through social media and other online platforms. It is issued only as a sole establishment, the holder cannot open a shop, and dubai.ae states that a no-objection certificate from the telecoms regulator TDRA is needed for all eTrade licences. Efficient Group of Companies checks that your activity fits this licence, prepares the application and tells you when a full trade licence would serve you better.`,
   sections: [
     {

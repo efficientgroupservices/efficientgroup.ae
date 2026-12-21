@@ -8,7 +8,8 @@ import { calm, cleanHtml, dropClaims, faqsOf, hasWrongContent, priceOf, textOf, 
 import type { Entry } from '@/lib/content';
 import { faqHtml } from '@/lib/faqs';
 import { allGroups as groups, catalog } from '@/lib/nav';
-import { pageContentHtml, REVIEWED } from '@/lib/page-content';
+import { isWritten, longDate, pageContentHtml, REVIEWED, reviewedOn } from '@/lib/page-content';
+import { EmailLink } from '@/components/EmailLink';
 import { breadcrumbSchema, faqSchema, graph, serviceSchema } from '@/lib/schema';
 import { site, whatsappLink } from '@/lib/site';
 
@@ -140,6 +141,10 @@ export function PageView({ e }: { e: Entry }) {
       `<h2>Cost and processing time</h2><p>Requirements and government fees depend on your case. Message us on WhatsApp or call ${site.phoneDisplay} or ${site.phone2Display} and a consultant will confirm the exact documents, cost and processing time for ${name}.</p>`;
   }
   if (!written && visaPaths.has(e.path) && wordCount(html) < 250 && !/<h2>How /i.test(html)) html += visaExtra(name);
+  // The visa hub lists every country page, so none of them depends on one link (audit F-13).
+  if (e.path === '/international-visa-services/')
+    html += `<h2>Visas by country</h2><ul class="checklist">${[...visaPaths].map((href) => `<li><a href="${href}">${groups.flatMap((g) => g.links).find((l) => l.href === href)?.label ?? href}</a></li>`).join('')}</ul>`;
+  const reviewed = reviewedOn(e.path);
   const { lead, blocks } = toBlocks(html, name);
   const price = priceOf(e.content_html);
   const group = groups.find((g) => g.links.some((l) => l.href === e.path));
@@ -175,6 +180,11 @@ export function PageView({ e }: { e: Entry }) {
             <p className="mt-6 text-[0.8rem] font-bold uppercase tracking-[0.14em] text-brand-600">{isService ? (group?.title ?? 'Our Services') : site.name}</p>
             <h1 className="mt-2 text-4xl font-extrabold leading-[1.1] text-navy-900 md:text-5xl">{name}</h1>
             {lead && <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted" dangerouslySetInnerHTML={{ __html: lead }} />}
+            {reviewed && (
+              <p className="mt-4 text-sm font-semibold text-muted">
+                Updated <time dateTime={reviewed}>{longDate(reviewed)}</time>
+              </p>
+            )}
           </div>
           <div className="relative isolate flex items-center justify-center px-4 py-10 lg:px-10">
             {/* The photo runs from the middle of the page to the edge of the screen. */}
@@ -211,7 +221,13 @@ export function PageView({ e }: { e: Entry }) {
                   </a>
                 ))}
               </div>
-              {isService && <p className="mt-4 text-[0.8rem] leading-relaxed text-muted">Government fees are extra and can change. Information last reviewed: {REVIEWED}.</p>}
+              {/* A review date only where the text was written and checked in December 2026; the old WordPress pages (and
+                  their prices) have not been re-checked, so they show none (audit F-07). */}
+              {isService && (
+                <p className="mt-4 text-[0.8rem] leading-relaxed text-muted">
+                  Government fees are extra and can change.{isWritten(e.path) ? ` Information last reviewed: ${reviewed ? longDate(reviewed) : REVIEWED}.` : ''}
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -231,13 +247,15 @@ export function PageView({ e }: { e: Entry }) {
                   { label: 'Phone', value: site.phoneDisplay, href: `tel:${site.phone}` },
                   { label: 'Phone 2', value: site.phone2Display, href: `tel:${site.phone2}` },
                   { label: 'WhatsApp', value: site.phoneDisplay, href: wa },
-                  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+                  { label: 'Email', value: site.email },
                   { label: 'Office', value: `${site.address.street}, ${site.address.display}` },
                   { label: 'Office hours', value: site.hours.display },
                 ].map((c) => (
                   <li key={c.label} className={`rounded-xl border border-line p-5 ${c.label.startsWith('Office') ? 'sm:col-span-2' : ''}`}>
                     <span className="block text-sm font-semibold text-muted">{c.label}</span>
-                    {c.href ? (
+                    {c.label === 'Email' ? (
+                      <EmailLink className="font-bold text-brand-600 hover:underline" />
+                    ) : c.href ? (
                       <a href={c.href} className="font-bold text-brand-600 hover:underline">
                         {c.value}
                       </a>

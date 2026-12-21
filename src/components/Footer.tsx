@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ChevronRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialIcons } from './SocialIcons';
-import { WhatsAppIcon } from './Header';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { EmailLink } from './EmailLink';
 import { footerNews, footerOther, footerQuick, footerServices, type NavLink } from '@/lib/nav';
 import { site, whatsappLink } from '@/lib/site';
 
@@ -51,9 +52,9 @@ export function Footer() {
             <a href={whatsappLink()} target="_blank" rel="noopener" className="flex items-center gap-2.5 hover:text-white">
               <WhatsAppIcon className="h-4 w-4 shrink-0" /> WhatsApp {site.phoneDisplay}
             </a>
-            <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 hover:text-white">
-              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> {site.email}
-            </a>
+            <span className="flex items-center gap-2.5">
+              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> <EmailLink className="hover:text-white" />
+            </span>
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>

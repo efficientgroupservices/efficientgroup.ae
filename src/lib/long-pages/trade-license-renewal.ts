@@ -14,6 +14,7 @@ import { faq } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
+  reviewed: '2026-12-20',
   lead: `Trade licence renewal in Dubai is a yearly task with the Dubai Department of Economy and Tourism (DET): a mainland licence is valid for one year from the date of issue, and Dubai's licensing law asks the business to renew during the last month before it expires. You renew on the Invest in Dubai portal or at an authorised service centre, with a tenancy contract registered in Ejari, and pay the fees shown on the payment voucher. Efficient Group of Companies prepares the renewal for you and gives you the full cost in writing before you pay.`,
   sections: [
     {

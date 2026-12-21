@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { blogPageCount, getPages, getPosts, postsForTerm, termIndexable, termsWithPosts } from '@/lib/content';
 import { site } from '@/lib/site';
+import { isWritten, reviewedOn } from '@/lib/page-content';
 
 export const dynamic = 'force-static';
 
@@ -11,7 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: u('/'), lastModified: newest, priority: 1 },
     { url: u('/services/'), priority: 0.9 },
-    ...getPages().map((p) => ({ url: u(p.path), lastModified: p.modified, priority: 0.8 })),
+    // The date the page text really changed: the review date of a long page, 16 Dec 2026 for the short pages written then,
+    // otherwise the old WordPress date (audit F-10).
+    ...getPages().map((p) => ({ url: u(p.path), lastModified: reviewedOn(p.path) ?? (isWritten(p.path) ? '2026-12-16' : p.modified), priority: 0.8 })),
     { url: u('/blog/'), lastModified: newest, priority: 0.7 },
     ...Array.from({ length: blogPageCount() - 1 }, (_, i) => ({ url: u(`/blog/page/${i + 2}/`) })),
     ...posts.map((p) => ({ url: u(p.path), lastModified: p.modified, priority: 0.6 })),

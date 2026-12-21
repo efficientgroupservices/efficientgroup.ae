@@ -6,10 +6,12 @@ import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { PostCard, formatDate } from '@/components/PostCard';
 import { cleanHtml, faqsOf, tidyPost, withHeadingIds } from '@/lib/clean';
-import { getPosts, postImage, type Entry } from '@/lib/content';
+import { getPosts, postImage, termsWithPosts, type Entry } from '@/lib/content';
 import { serviceFor } from '@/lib/post-review';
 import { articleSchema, faqSchema, graph } from '@/lib/schema';
 import { site, whatsappLink } from '@/lib/site';
+
+const liveTags = new Set(termsWithPosts('post_tag').map((t) => t.slug));
 
 export function PostView({ e }: { e: Entry }) {
   const { html, toc } = withHeadingIds(tidyPost(cleanHtml(e.content_html, e.title)));
@@ -70,9 +72,10 @@ export function PostView({ e }: { e: Entry }) {
             </p>
           </aside>
         )}
-        {e.tags.length > 0 && (
+        {/* Only tags that still have a list page: the others now forward to the blog (audit F-13). */}
+        {e.tags.some((t) => liveTags.has(t.slug)) && (
           <ul className="mt-10 flex flex-wrap gap-2 border-t border-line pt-6" aria-label="Tags">
-            {e.tags.map((t) => (
+            {e.tags.filter((t) => liveTags.has(t.slug)).map((t) => (
               <li key={t.slug}>
                 <Link href={t.path} className="rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-600 hover:bg-brand-600 hover:text-white">
                   {t.name}

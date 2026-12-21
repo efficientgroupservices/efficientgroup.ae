@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { whatsappLink } from '@/lib/site';
-import { WhatsAppIcon } from './Header';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 // Round WhatsApp button fixed to the bottom-right corner of every page.
 // The pre-filled message names the page the visitor is reading, so the team knows what they are asking about.
