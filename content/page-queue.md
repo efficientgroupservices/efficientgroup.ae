@@ -18,9 +18,9 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [x] 34. /manpower-supplier-in-uae/ — Manpower Supplier In UAE
 - [x] 35. /recruitment-services/ — Recruitment Services
 - [x] 36. /technical-and-maintenance-services/ — Technical And Maintenance Services
-- [ ] 26. /poland-work-permit/ — Poland Work Permit
-- [ ] 27. /romania-work-permit/ — Romania Work Permit
-- [ ] 28. /hungary-work-permit/ — Hungary Work Permit
+- [x] 26. /poland-work-permit/ — Poland Work Permit
+- [x] 27. /romania-work-permit/ — Romania Work Permit
+- [x] 28. /hungary-work-permit/ — Hungary Work Permit
 - [ ] 29. /malta-work-permit/ — Malta Work Permit
 - [ ] 30. /crotia-work-permit/ — Crotia Work Permit
 - [ ] 31. /bulgaria-work-permit/ — Bulgaria Work Permit
@@ -168,3 +168,6 @@ Add `N. skipped YYYY-MM-DD – <reason>` when a page cannot be written from offi
 34. 2026-12-21 – /manpower-supplier-in-uae/ – 3190 words
 35. 2026-12-21 – /recruitment-services/ – 3256 words
 36. 2026-12-21 – /technical-and-maintenance-services/ – 3429 words
+26. 2026-12-22 – /poland-work-permit/ – 3656 words
+27. 2026-12-22 – /romania-work-permit/ – 3255 words
+28. 2026-12-22 – /hungary-work-permit/ – 3549 words
