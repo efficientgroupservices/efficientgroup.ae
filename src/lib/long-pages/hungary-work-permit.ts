@@ -13,7 +13,7 @@
 // Not stated because no official page opened today gives it: the EU Blue Card salary threshold, the seasonal permit details
 //   (the factsheet did not load), and a list of refusal grounds. Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -229,6 +229,21 @@ const page: LongPage = {
         [`Can I bring my family on a Hungary work permit?`, `Not on the employment or guest worker permit. The immigration authority states that these permits do not allow family reunification, except for a child born in Hungary during the permit. Ask us to check the rules for your permit type before you plan a family move.`],
         [`Can I change employer in Hungary?`, `Only with a new application. The permit names one employer, so moving to another employer means applying again before you start the new job. For the employment permit, a change of position or workplace also needs an application.`],
         [`Do you provide jobs in Hungary?`, `No. We do not provide jobs or act as an employer or sponsor in Hungary. We check the offer you already have, tell you which permit it fits, and prepare your file. Never pay anyone for a job offer itself.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://oif.gov.hu/factsheets/residence-permit-for-the-purpose-of-employment`, `Hungarian immigration authority: Residence permit for employment`],
+        [`https://oif.gov.hu/factsheets/residence-permit-for-guest-workers`, `Hungarian immigration authority: Residence permit for guest workers`],
+        [`https://oif.gov.hu/factsheets/residence-permit-for-hungarian-card`, `Hungarian immigration authority: Hungarian Card`],
+        [`https://oif.gov.hu/factsheets/single-application-procedure`, `Hungarian immigration authority: Single application procedure`],
+        [`https://oif.gov.hu/factsheets/procedural-fees`, `Hungarian immigration authority: Procedural fees`],
+        [`https://oif.gov.hu/en/frequently-asked-question`, `Hungarian immigration authority: Frequently asked questions`],
+        [`https://abudhabi.mfa.gov.hu/en/visa-information`, `Embassy of Hungary in Abu Dhabi: Visa information`],
+        [`https://www.vfsglobal.com/one-pager/hungary/uae/english/index.html`, `VFS Global: Hungary visa in the UAE`],
+        [`https://u.ae/en/information-and-services/justice-safety-and-the-law/Services-and-resources/justice-eservices-and-updates`, `UAE Government portal: Police clearance certificate`],
       ]),
     },
   ],

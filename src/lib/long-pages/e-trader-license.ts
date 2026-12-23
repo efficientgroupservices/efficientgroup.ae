@@ -10,7 +10,7 @@
 // Not confirmed on an official page in this run, so not stated: the current E-Trader licence fee, a nationality or age list, and rules for food made at home.
 // The licence conditions come partly from Dubai Economy (now DET) announcements of 2020 and 2021 and are dated in the text. Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -204,6 +204,19 @@ const page: LongPage = {
         [`How many activities can I add to an E-Trader licence?`, `Up to ten, provided they belong to the same activity category, according to a Dubai Economy statement of May 2020. The Invest in Dubai portal shows which activities can be combined when you select them.`],
         [`How long is an E-Trader licence valid?`, `Dubai Law No. 13 of 2011 sets the licence period at one year, renewable for the same period, and asks the holder to renew within the last month before it expires. Late renewal carries a monthly fine.`],
         [`Do I have to register for VAT as an online seller?`, `Only when your turnover reaches the threshold. The Federal Tax Authority requires registration once taxable supplies and imports exceed AED 375,000 in 12 months, and allows voluntary registration from AED 187,500. The VAT rate is 5 per cent.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://www.dubai.ae/en/investing/starting-a-business/ecommerce`, `dubai.ae: eCommerce`],
+        [`https://tdra.gov.ae/en/Services/noc-for-practicing-e-activity`, `TDRA: NOC for practising e-activity`],
+        [`https://mediaoffice.ae/en/news/2020/may/02-05/ded-trader-licence-sees-strong-interest-with-online-business-and-ecommerce-growing`, `Government of Dubai Media Office: DED Trader licence`],
+        [`https://app.invest.dubai.ae/kb/KA-09400`, `Invest in Dubai: Request to issue a business licence`],
+        [`https://app.invest.dubai.ae/kb/KA-09506`, `Invest in Dubai: Request to book a business name`],
+        [`https://dlp.dubai.gov.ae/Legislation%20Reference/2011/Law%20No.%20(13)%20of%202011.html`, `Dubai Legislation Portal: Law No. (13) of 2011 on economic activities in Dubai`],
+        [`https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland`, `UAE Government portal: Steps to start a business on the mainland`],
       ]),
     },
   ],

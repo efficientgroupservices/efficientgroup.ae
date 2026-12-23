@@ -7,6 +7,8 @@
 //       work permit types, Employer Portal guide) and the IRCC overview of temporary work permit programs.
 // Every figure is "as of December 2026". Re-check the official page before changing a number.
 
+import { sources } from './long-pages/faq';
+
 const faq = (items: [string, string][]) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 export const ukWorkPermit = {
@@ -195,6 +197,15 @@ export const ukWorkPermit = {
         ['What English level is required?', 'Level B2 on the CEFR scale in reading, writing, speaking and understanding. People extending a visa granted before 8 January 2026 need level B1.'],
         ['Can my family come with me?', 'Your partner and children under 18 can usually apply as dependants. They apply separately, and you need to show £285 for a partner, £315 for one child and £200 for each additional child, unless your employer covers this. Care workers and medium-skilled jobs have restrictions.'],
         ['Do you provide UK jobs?', 'No. We do not provide jobs or certificates of sponsorship. We check your offer and help you prepare the visa application. Never pay anyone for a job offer.'],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://www.gov.uk/skilled-worker-visa/how-much-it-costs`, `GOV.UK: Skilled Worker visa, how much it costs`],
+        [`https://www.gov.uk/skilled-worker-visa/your-job`, `GOV.UK: Skilled Worker visa, your job`],
+        [`https://www.gov.uk/government/collections/sponsorship-information-for-employers-and-educators`, `GOV.UK: Sponsorship guidance for employers`],
       ]),
     },
   ],
@@ -402,6 +413,16 @@ export const canadaWorkPermit = {
         ['Can I apply from Dubai if I am not a UAE citizen?', 'Yes. You apply online, and IRCC asks for proof of your immigration status in the country where you apply, which for UAE residents is your residence visa and Emirates ID.'],
         ['Why would a Canada work permit be refused?', 'IRCC lists reasons such as medical inadmissibility, a criminal record, misrepresentation, an ineligible employer, or the employer not submitting the offer and fee before you apply. Missing documents can also lead to a refusal.'],
         ['Do you provide jobs in Canada?', 'No. We do not provide jobs, LMIAs or job offers. We check your offer and help you prepare the application. Never pay anyone for a job offer.'],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit-outside/eligibility.html`, `Canada.ca: Work permit from outside Canada, eligibility`],
+        [`https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit-outside/forms-documents.html`, `Canada.ca: Work permit forms and documents`],
+        [`https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/international-mobility-program/how-to-hire.html`, `Canada.ca: How to hire under the International Mobility Program`],
+        [`https://www.canada.ca/en/immigration-refugees-citizenship/corporate/partners-service-providers/employer-portal/user-guide.html`, `Canada.ca: Employer Portal user guide`],
       ]),
     },
   ],

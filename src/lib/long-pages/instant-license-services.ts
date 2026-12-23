@@ -12,7 +12,7 @@
 // Not confirmed on an official page in this run, so not stated: a current fee for the instant licence, and the exact second-year documents.
 // The detailed description of the instant licence comes from DET announcements of 2020 to 2022 and is dated in the text. Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -185,6 +185,20 @@ const page: LongPage = {
         [`Is an instant licence different from a normal trade licence?`, `It is a normal Dubai mainland licence issued through a faster route. The differences are the speed, the electronic memorandum and the virtual site in year one. It is valid for one year and is renewed with DET.`],
         [`Can a foreigner apply for an instant licence?`, `Yes, in most cases. Invest in Dubai states that commercial and industrial activities, apart from strategic ones, allow full foreign ownership, and that a licence can be issued from outside the UAE through the portal. Some activities and forms still need a UAE partner or service agent.`],
         [`Can every activity get an instant licence?`, `No. The Invest in Dubai platform shows which licence types are open to each activity. For an activity that needs approval from another authority, DET says the remaining requirements must still be completed after the licence is issued.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://mediaoffice.ae/en/news/2022/may/18-05/32564-instant-licences-issued-by-det-since-the-launch-of-the-initiative-in-august-2017`, `Government of Dubai Media Office: instant licences issued by DET`],
+        [`https://www.mediaoffice.ae/en/news/2023/December/11-12/Dubai-Department-of-Economy-and-Tourism-launches-Dubai-Unified-Licence`, `Government of Dubai Media Office: Dubai Unified Licence`],
+        [`https://app.invest.dubai.ae/kb/KA-09400`, `Invest in Dubai: Request to issue a business licence`],
+        [`https://app.invest.dubai.ae/kb/KA-09506`, `Invest in Dubai: Request to book a business name`],
+        [`https://dlp.dubai.gov.ae/Legislation%20Reference/2011/Law%20No.%20(13)%20of%202011.html`, `Dubai Legislation Portal: Law No. (13) of 2011 on economic activities in Dubai`],
+        [`https://dlp.dubai.gov.ae/Legislation%20Reference/2011/Executive%20Council%20Resolution%20No.%20(13)%20of%202011.html`, `Dubai Legislation Portal: Executive Council Resolution No. (13) of 2011, fees and fines`],
+        [`https://dubailand.gov.ae/en/eservices/register-renew-tenancy-contract/`, `Dubai Land Department: Register or renew a tenancy contract (Ejari)`],
+        [`https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland`, `UAE Government portal: Steps to start a business on the mainland`],
       ]),
     },
   ],

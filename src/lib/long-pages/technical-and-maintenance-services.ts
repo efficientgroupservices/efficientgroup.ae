@@ -15,7 +15,7 @@
 //   tank guidelines (the PDF links did not open today), any official price for a repair, and a list of works that need a municipal permit.
 // Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -237,6 +237,19 @@ const page: LongPage = {
         [`How often should a water tank be cleaned in Dubai?`, `At least every six months. Dubai Municipality advised residents in March 2025 to disinfect and clean water tanks and plumbing systems at least every six months, using companies approved by the Municipality. Ask the company to show its approval before it starts.`],
         [`How much does a maintenance visit cost?`, `There is no official price, and it depends on the trade, the fault and the materials. We review photos or inspect, then send a written quotation that separates labour from materials. Ordinary repairs carry no government fee. Any official fee is shown separately.`],
         [`Is the developer responsible for defects in a new apartment?`, `For a time, yes. Under Article 40 of Dubai Law No. 6 of 2019, the developer is liable for structural defects for ten years from the completion certificate, and for defective mechanical, electrical and sanitary installations for one year from handover of the unit.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://dlp.dubai.gov.ae/Legislation%20Reference/2019/Law%20No.%20(6)%20of%202019%20Concerning%20Ownership%20of%20Jointly%20Owned%20Real%20Property%20in%20the%20Emirate%20of%20Dubai.html`, `Dubai Legislation Portal: Law No. (6) of 2019 on jointly owned property`],
+        [`https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae`, `UAE Government portal: Leasing a property in the UAE`],
+        [`https://mediaoffice.ae/en/news/2023/august/13-08/dubai-municipality-launches-new-service`, `Government of Dubai Media Office: building self-maintenance permit`],
+        [`https://www.dewa.gov.ae/-/media/DEWA_Regulations_for_Electrical_Installations_2017_Edition.ashx`, `DEWA: Regulations for Electrical Installations, 2017 edition`],
+        [`https://www.dewa.gov.ae/en/about-us/service-guide/general-information/enrollment-of-consultants-contractors`, `DEWA: Enrolment of consultants and contractors`],
+        [`https://dewa.gov.ae/en/customer/sustainability/spread-the-message/24-degrees-campaign`, `DEWA: Set your AC to 24°C`],
+        [`https://www.mohre.gov.ae/en/guidance-and-awareness-portal-new/the-midday-break`, `MOHRE: The midday break`],
       ]),
     },
   ],

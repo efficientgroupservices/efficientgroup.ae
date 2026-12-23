@@ -13,7 +13,7 @@
 // The step-by-step country guide is the blog post /2026/12/16/poland-work-permit-from-dubai-requirements-processing-time/ ;
 //   this page is the service page and must not repeat it. Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -224,6 +224,20 @@ const page: LongPage = {
         [`What is the minimum salary for a work permit in Poland?`, `Pay must be at least the Polish minimum wage and not lower than that of comparable employees. The Polish labour ministry gives the minimum wage as PLN 4,806 a month from 1 January 2026 and PLN 4,950 a month from 1 January 2027.`],
         [`Should I cancel my UAE visa before I apply?`, `No. The embassy accepts applications only from UAE residents with a valid Emirates ID. Keep your UAE residence and your job until the Polish visa is in your passport, and cancel only when you are ready to travel.`],
         [`What does your service include?`, `Our service includes a check of your work permit and job offer, a document list for your case, insurance from an insurer the embassy accepts, translation and attestation, guidance on the e-Konsulat form and a final check of your file. Official fees are shown separately from our fee.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://www.gov.pl/web/uae/d-type-national-visa`, `Embassy of Poland in Abu Dhabi: D-type national visa`],
+        [`https://www.gov.pl/web/uae/important-changes-in-applying-for-d-type-visa-national-visa-for-work-purpose`, `Embassy of Poland in Abu Dhabi: applying for a work visa`],
+        [`https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/`, `Polish Office for Foreigners: Work permit`],
+        [`https://www.mos.cudzoziemcy.gov.pl/en/question-and-answer-database/permits-residence-and-work/`, `Polish Office for Foreigners: Residence and work permit questions`],
+        [`https://www.gov.pl/web/family/thats-a-given-labour-market-laws-will-come-into-effect-on-1-june-2025`, `Polish labour ministry: laws in force from 1 June 2025`],
+        [`https://www.gov.pl/web/rodzina/minimum-wage`, `Polish labour ministry: Minimum wage`],
+        [`https://migrant.poznan.uw.gov.pl/en/node/5024`, `Poznan Voivodeship Office: fees from 1 December 2025`],
+        [`https://u.ae/en/information-and-services/justice-safety-and-the-law/Services-and-resources/justice-eservices-and-updates`, `UAE Government portal: Police clearance certificate`],
       ]),
     },
   ],

@@ -37,7 +37,9 @@ similar pages made at once as "scaled content abuse", so every page must be its 
 3. Question-style headings, the way people search ("How much does ... cost?", "Which documents do I need?").
 4. Who can apply or who needs it, the documents, numbered steps with the official channel, cost (government fee separate from our service fee), how long it takes if officially published, common mistakes or refusal reasons, a checklist.
 5. "How we help": only what the company really does. Efficient Group of Companies is a private consultancy in Al Qusais, Dubai, working since 2010. Main business: manpower recruitment and supply. Also work permits, visas, business setup and PRO services. It is not a government office, an employer, a sponsor or a recruiter for overseas jobs, and it does not sell job offers.
-6. A last section "<topic>: frequently asked questions" with 6 to 8 questions, each answer 30 to 60 words and starting with the direct answer.
+6. A section "<topic>: frequently asked questions" with 6 to 8 questions, each answer 30 to 60 words and starting with the direct answer.
+   After it, as the very last section, "Official sources": `html: sources([[url, text], ...])` with 4 to 9 official pages opened in this run
+   (added 23 December 2026: readers and AI search must see the sources, not only the comment in the file). Import it: `import { faq, sources } from './faq';`.
 7. Three to six internal links with descriptive text to related pages that exist (check the slug in `data/pages.json`).
 
 ## One search, one page (website audit, 21 December 2026)

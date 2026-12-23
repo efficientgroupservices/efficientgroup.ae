@@ -3,8 +3,9 @@
 Owner's instruction (19 December 2026): every page on efficientgroup.ae should have at least 2,000 words of content.
 Raised on 21 December 2026: at least 2,500 words, for service pages AND blog posts. Pages finished earlier with fewer
 words are queued again (37a, 37b). Items "P1" to "P33" are blog posts: see "Blog posts" in content/PAGE-RULES.md.
-Order after the eight Europe work permit pages: the two pages to top up, then the blog posts (business topics first), then the rest.
 The daily task takes the first three unticked pages, in this order, and writes them as `src/lib/long-pages/<slug>.ts`.
+Order changed again on 23 December 2026 (approved by Jay): Europe work permits, business setup and PRO, main UAE visa and government services, the
+business and visa blog posts, country visas, IT services, and the telecom, Nol and event posts last. The numbers stay as labels.
 Read `content/PAGE-RULES.md` before writing. Never change a page's URL.
 
 Already done by hand on 19 December 2026: /business-setup/, /company-pro-services/, /uk-work-permit/, /canada-work-permit/.
@@ -21,13 +22,52 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [x] 26. /poland-work-permit/ — Poland Work Permit
 - [x] 27. /romania-work-permit/ — Romania Work Permit
 - [x] 28. /hungary-work-permit/ — Hungary Work Permit
+- [x] 1. /trade-license-renewal/ — Trade License Renewal
+- [x] 2. /instant-license-services/ — Instant License Services
+- [x] 3. /e-trader-license/ — E-Trader License
 - [ ] 29. /malta-work-permit/ — Malta Work Permit
 - [ ] 30. /crotia-work-permit/ — Crotia Work Permit
 - [ ] 31. /bulgaria-work-permit/ — Bulgaria Work Permit
 - [ ] 32. /serbia-work-permit/ — Serbia Work Permit
 - [ ] 33. /lithunia-work-permit/ — Lithunia Work Permit
 - [ ] 37a. /business-setup/ — Business Setup (expand from 2,457 to 2,500+ words; raised minimum, 21 Dec 2026)
-- [ ] 37b. /company-pro-services/ — Company PRO Services (expand from 2,216 to 2,500+ words; raised minimum, 21 Dec 2026)
+- [ ] 37b. /company-pro-services/ — Company PRO Services (expand from 2,216 to 2,500+ words; raised minimum, 21 Dec 2026) Also re-check the AED 200 establishment card fee: the GDRFA service page opened on 23 Dec 2026 did not show it.
+- [ ] 42. /employment-visa/ — Employment Visa
+- [ ] 39. /golden-visa/ — Golden Visa
+- [ ] 46. /family-dependents-visa/ — Family / Dependents Visa
+- [ ] 45. /freelance-visa/ — Freelance Visa
+- [ ] 15. /amer-services/ — Amer Services
+- [ ] 16. /tasheel-services/ — Tasheel Services
+- [ ] 10. /ejari/ — Ejari
+- [ ] 11. /vat-services/ — VAT Services
+- [ ] 41. /2-year-residency-visa/ — 2 Year Residency Visa
+- [ ] 40. /green-visa/ — Green Visa
+- [ ] 43. /partner-invester-visa/ — Partner/Invester Visa
+- [ ] 44. /property-owner-visa/ — Property Owner Visa
+- [ ] 47. /housemaid-visa/ — Housemaid Visa
+- [ ] 48. /tourist-visa/ — Tourist Visa
+- [ ] 49. /multiple-visa/ — Multiple Visa
+- [ ] 50. /jobseeker-visa/ — Jobseeker Visa
+- [ ] 38. /uae-visa/ — UAE Visa
+- [ ] 37. /uae-visa-services/ — UAE Visa Services
+- [ ] 17. /tadbeer-services/ — Tadbeer Services
+- [ ] 18. /labour-services/ — Labour Services
+- [ ] 19. /uae-immigration-services/ — UAE Immigration Services
+- [ ] 21. /documents-clearing-services/ — Documents Clearing Services
+- [ ] 20. /dubai-economic-dept-services/ — Dubai Economic Dept Services
+- [ ] 22. /medical-and-id-typing/ — Medical And ID Typing
+- [ ] 23. /occupational-health-card/ — Occupational Health Card
+- [ ] 24. /fine-reduce-services/ — Fine Reduce Services
+- [ ] 25. /absconding-removal-services/ — Absconding Removal Services
+- [ ] 4. /amendment-of-trade-license/ — Amendment Of Trade License
+- [ ] 5. /local-sponsership-arrange/ — Local Sponsership Arrange
+- [ ] 6. /trade-license-liquidation-cancellation/ — Trade License Liquidation/ Cancellation
+- [ ] 7. /freeze-your-license/ — Freeze Your License
+- [ ] 8. /trade-license-reduction-of-payment-voucher-new/ — Trade License Reduction Of Payment Voucher New
+- [ ] 9. /consultation-services/ — Consultation Services
+- [ ] 12. /office-for-rent/ — Office For Rent
+- [ ] 13. /insurance-sevices/ — Insurance Sevices
+- [ ] 14. /biz-solutions/ — Biz Solutions
 - [ ] P1. post /2026/12/16/poland-work-permit-from-dubai-requirements-processing-time/ — Blog post: src/lib/articles.ts
 - [ ] P2. post /2026/12/16/romania-work-permit-from-dubai-2026-new-rules/ — Blog post: src/lib/articles.ts
 - [ ] P3. post /2026/12/16/how-to-check-uae-job-offer-is-real/ — Blog post: src/lib/articles-guides.ts
@@ -50,63 +90,14 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [ ] P20. post /2024/12/13/emirates-id-fines-check-in-the-uae-a-complete-guide/ — Blog post: content/posts/emirates-id-fines-check-in-the-uae-a-complete-guide.html (+ .json)
 - [ ] P21. post /2024/09/29/jobs-in-dubai/ — Blog post: content/posts/jobs-in-dubai.html (+ .json)
 - [ ] P22. post /2024/09/29/online-jobs-in-uae/ — Blog post: content/posts/online-jobs-in-uae.html (+ .json)
-- [ ] P23. post /2024/10/04/a-comprehensive-guide-to-rta-fines-in-the-uae/ — Blog post: content/posts/a-comprehensive-guide-to-rta-fines-in-the-uae.html (+ .json)
-- [ ] P24. post /2024/10/08/etisalat-quick-pay-a-comprehensive-guide-for-convenient-bill-payments/ — Blog post: content/posts/etisalat-quick-pay-a-comprehensive-guide-for-convenient-bill-payments.html (+ .json)
-- [ ] P25. post /2024/10/22/nol-card-recharge-online/ — Blog post: content/posts/nol-card-recharge-online.html (+ .json)
-- [ ] P26. post /2024/10/22/etisalat/ — Blog post: content/posts/etisalat.html (+ .json)
-- [ ] P27. post /2024/09/13/how-to-check-etisalat-balance-a-step-by-step-guide/ — Blog post: content/posts/how-to-check-etisalat-balance-a-step-by-step-guide.html (+ .json)
-- [ ] P28. post /2024/09/13/how-to-check-du-balance/ — Blog post: content/posts/how-to-check-du-balance.html (+ .json)
-- [ ] P29. post /2024/12/13/du-quick-pay-the-easiest-way-to-pay-your-bills/ — Blog post: content/posts/du-quick-pay-the-easiest-way-to-pay-your-bills.html (+ .json)
-- [ ] P30. post /2024/10/22/dubai-world-trade-centre/ — Blog post: content/posts/dubai-world-trade-centre.html (+ .json)
-- [ ] P31. post /2024/12/06/uaes-national-day-celebrations-a-grand-tribute-to-unity-and-progress/ — Blog post: content/posts/uaes-national-day-celebrations-a-grand-tribute-to-unity-and-progress.html (+ .json)
-- [ ] P32. post /2024/12/06/uaes-efforts-to-achieve-net-zero-by-2050-a-sustainable-future/ — Blog post: content/posts/uaes-efforts-to-achieve-net-zero-by-2050-a-sustainable-future.html (+ .json)
-- [ ] P33. post /2024/12/06/expo-city-dubai-major-developments-and-the-future-of-global-innovation/ — Blog post: content/posts/expo-city-dubai-major-developments-and-the-future-of-global-innovation.html (+ .json)
-- [x] 1. /trade-license-renewal/ — Trade License Renewal
-- [x] 2. /instant-license-services/ — Instant License Services
-- [x] 3. /e-trader-license/ — E-Trader License
-- [ ] 4. /amendment-of-trade-license/ — Amendment Of Trade License
-- [ ] 5. /local-sponsership-arrange/ — Local Sponsership Arrange
-- [ ] 6. /trade-license-liquidation-cancellation/ — Trade License Liquidation/ Cancellation
-- [ ] 7. /freeze-your-license/ — Freeze Your License
-- [ ] 8. /trade-license-reduction-of-payment-voucher-new/ — Trade License Reduction Of Payment Voucher New
-- [ ] 9. /consultation-services/ — Consultation Services
-- [ ] 10. /ejari/ — Ejari
-- [ ] 11. /vat-services/ — VAT Services
-- [ ] 12. /office-for-rent/ — Office For Rent
-- [ ] 13. /insurance-sevices/ — Insurance Sevices
-- [ ] 14. /biz-solutions/ — Biz Solutions
-- [ ] 15. /amer-services/ — Amer Services
-- [ ] 16. /tasheel-services/ — Tasheel Services
-- [ ] 17. /tadbeer-services/ — Tadbeer Services
-- [ ] 18. /labour-services/ — Labour Services
-- [ ] 19. /uae-immigration-services/ — UAE Immigration Services
-- [ ] 20. /dubai-economic-dept-services/ — Dubai Economic Dept Services
-- [ ] 21. /documents-clearing-services/ — Documents Clearing Services
-- [ ] 22. /medical-and-id-typing/ — Medical And ID Typing
-- [ ] 23. /occupational-health-card/ — Occupational Health Card
-- [ ] 24. /fine-reduce-services/ — Fine Reduce Services
-- [ ] 25. /absconding-removal-services/ — Absconding Removal Services
-- [ ] 37. /uae-visa-services/ — UAE Visa Services
-- [ ] 38. /uae-visa/ — UAE Visa
-- [ ] 39. /golden-visa/ — Golden Visa
-- [ ] 40. /green-visa/ — Green Visa
-- [ ] 41. /2-year-residency-visa/ — 2 Year Residency Visa
-- [ ] 42. /employment-visa/ — Employment Visa
-- [ ] 43. /partner-invester-visa/ — Partner/Invester Visa
-- [ ] 44. /property-owner-visa/ — Property Owner Visa
-- [ ] 45. /freelance-visa/ — Freelance Visa
-- [ ] 46. /family-dependents-visa/ — Family / Dependents Visa
-- [ ] 47. /housemaid-visa/ — Housemaid Visa
-- [ ] 48. /tourist-visa/ — Tourist Visa
-- [ ] 49. /multiple-visa/ — Multiple Visa
-- [ ] 50. /jobseeker-visa/ — Jobseeker Visa
+- [ ] 55. /international-visa-services/ — International Visa Services
+- [ ] 90. /schengen-visa/ — Schengen Visa
+- [ ] 57. /united-kingdom-visa/ — United Kingdom Visa
+- [ ] 56. /usa-visa/ — USA Visa
+- [ ] 53. /saudi-arabia-visa/ — Saudi Arabia Visa
 - [ ] 51. /saudi-multiple-entry-visa/ — Saudi Multiple Entry Visa
 - [ ] 52. /saudi-1-year-multiple-visa/ — Saudi 1 Year Multiple Visa
-- [ ] 53. /saudi-arabia-visa/ — Saudi Arabia Visa
 - [ ] 54. /umrah-visa/ — Umrah Visa
-- [ ] 55. /international-visa-services/ — International Visa Services
-- [ ] 56. /usa-visa/ — USA Visa
-- [ ] 57. /united-kingdom-visa/ — United Kingdom Visa
 - [ ] 58. /albania-visa/ — Albania Visa
 - [ ] 59. /algeria-visa/ — Algeria Visa
 - [ ] 60. /armenia-visa/ — Armenia Visa
@@ -139,7 +130,6 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [ ] 87. /pakistan-visa/ — Pakistan Visa
 - [ ] 88. /romania-visa/ — Romania Visa
 - [ ] 89. /russia-visa/ — Russia Visa
-- [ ] 90. /schengen-visa/ — Schengen Visa
 - [ ] 91. /singapore-visa/ — Singapore Visa
 - [ ] 92. /south-africa-visa/ — South Africa Visa
 - [ ] 93. /south-korea-visa/ — South Korea Visa
@@ -151,11 +141,22 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [ ] 99. /turkey-visa/ — Turkey Visa
 - [ ] 100. /ukraine-visa/ — Ukraine Visa
 - [ ] 101. /venezuela-visa/ — Venezuela Visa
-- [ ] 102. /cloud-computing/ — Cloud Computing
 - [ ] 103. /web-design/ — Web Design
 - [ ] 104. /websites-development-services/ — Websites Development Services
 - [ ] 105. /digital-marketing/ — Digital Marketing
 - [ ] 106. /app-development/ — App Development
+- [ ] P23. post /2024/10/04/a-comprehensive-guide-to-rta-fines-in-the-uae/ — Blog post: content/posts/a-comprehensive-guide-to-rta-fines-in-the-uae.html (+ .json)
+- [ ] P30. post /2024/10/22/dubai-world-trade-centre/ — Blog post: content/posts/dubai-world-trade-centre.html (+ .json)
+- [ ] P33. post /2024/12/06/expo-city-dubai-major-developments-and-the-future-of-global-innovation/ — Blog post: content/posts/expo-city-dubai-major-developments-and-the-future-of-global-innovation.html (+ .json)
+- [ ] P32. post /2024/12/06/uaes-efforts-to-achieve-net-zero-by-2050-a-sustainable-future/ — Blog post: content/posts/uaes-efforts-to-achieve-net-zero-by-2050-a-sustainable-future.html (+ .json)
+- [ ] P31. post /2024/12/06/uaes-national-day-celebrations-a-grand-tribute-to-unity-and-progress/ — Blog post: content/posts/uaes-national-day-celebrations-a-grand-tribute-to-unity-and-progress.html (+ .json)
+- [ ] P24. post /2024/10/08/etisalat-quick-pay-a-comprehensive-guide-for-convenient-bill-payments/ — Blog post: content/posts/etisalat-quick-pay-a-comprehensive-guide-for-convenient-bill-payments.html (+ .json)
+- [ ] P25. post /2024/10/22/nol-card-recharge-online/ — Blog post: content/posts/nol-card-recharge-online.html (+ .json)
+- [ ] P26. post /2024/10/22/etisalat/ — Blog post: content/posts/etisalat.html (+ .json)
+- [ ] P27. post /2024/09/13/how-to-check-etisalat-balance-a-step-by-step-guide/ — Blog post: content/posts/how-to-check-etisalat-balance-a-step-by-step-guide.html (+ .json)
+- [ ] P28. post /2024/09/13/how-to-check-du-balance/ — Blog post: content/posts/how-to-check-du-balance.html (+ .json)
+- [ ] P29. post /2024/12/13/du-quick-pay-the-easiest-way-to-pay-your-bills/ — Blog post: content/posts/du-quick-pay-the-easiest-way-to-pay-your-bills.html (+ .json)
+- [x] 102. /cloud-computing/ — Cloud Computing (skipped: the page was retired from the site in December 2026)
 
 ## Done notes
 

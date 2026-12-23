@@ -10,7 +10,7 @@
 // Not confirmed on an official page in this run, so not stated: the current DET renewal document list and any 2026 change to the 2011 fee and fine schedules.
 // Figures are "as of December 2026" and quote the source they come from. Re-check the official page before changing a number.
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -180,6 +180,19 @@ const page: LongPage = {
         [`How much does it cost to renew a trade licence in Dubai?`, `It depends on the licence type, legal form and activities. The legal schedule lists AED 600 for the renewal itself, and the voucher adds other government fees. We give you an itemised quotation that separates government fees from our service fee.`],
         [`Can I renew a licence that expired months ago?`, `The fine schedule provides for late renewal: AED 250, plus AED 200 for each month of delay. Dubai law also allows a settlement request within two months of a violation in some cases. If the business has really stopped, freezing or cancelling the licence may be the better choice.`],
         [`Is a free zone licence renewed with DET?`, `No. A free zone company is licensed by its free zone authority, so the renewal, the documents and the fees follow that zone's rules. DET renews licences of businesses on the Dubai mainland.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://dlp.dubai.gov.ae/Legislation%20Reference/2011/Law%20No.%20(13)%20of%202011.html`, `Dubai Legislation Portal: Law No. (13) of 2011 on economic activities in Dubai`],
+        [`https://dlp.dubai.gov.ae/Legislation%20Reference/2011/Executive%20Council%20Resolution%20No.%20(13)%20of%202011.html`, `Dubai Legislation Portal: Executive Council Resolution No. (13) of 2011, fees and fines`],
+        [`https://app.invest.dubai.ae/kb/KA-09400`, `Invest in Dubai: Request to issue a business licence`],
+        [`https://dubailand.gov.ae/en/eservices/register-renew-tenancy-contract/`, `Dubai Land Department: Register or renew a tenancy contract (Ejari)`],
+        [`https://mediaoffice.ae/en/news/2021/Feb/16-02/6464-licences-auto-renewed-in-January-2021says-Dubai-Economy`, `Government of Dubai Media Office: licence auto renewal by SMS`],
+        [`https://www.mediaoffice.ae/en/news/2023/December/11-12/Dubai-Department-of-Economy-and-Tourism-launches-Dubai-Unified-Licence`, `Government of Dubai Media Office: Dubai Unified Licence`],
+        [`https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland`, `UAE Government portal: Steps to start a business on the mainland`],
       ]),
     },
   ],
