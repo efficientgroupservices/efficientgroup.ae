@@ -101,3 +101,10 @@ British spelling as on the rest of the site (licence as a noun, authorise, centr
 
 Push to `main` of `mrjaved121/efficientgroup.ae`. The workflow `.github/workflows/sync-from-source.yml` in the company
 repository (`efficientgroupservices/efficientgroup.ae`) copies new commits across twice a day, and the host rebuilds the live site.
+
+## Links to the owner's other websites (owner, 23 Dec 2026)
+
+Exactly two on the whole site, one per website. Do not add more, and keep these when the page is rewritten:
+
+- `content/posts/visit-visa-validity-check.html` → https://travelaxis.me/blog/uae-visit-visa-extension/
+- `content/posts/manpower-supply-in-the-uae-meeting-workforce-demands-with-efficiency-and-expertise.html` → https://bizzaxiss.com/en/guides/wps-uae-wage-protection-system
