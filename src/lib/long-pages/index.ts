@@ -13,6 +13,7 @@ import polandWorkPermit from './poland-work-permit';
 import romaniaWorkPermit from './romania-work-permit';
 import hungaryWorkPermit from './hungary-work-permit';
 import maltaWorkPermit from './malta-work-permit';
+import canadaWorkPermit from './canada-work-permit';
 
 export type LongSection = { h: string; p?: string; list?: string[]; note?: string; html?: string };
 // `reviewed`: the date (YYYY-MM-DD) the page was written or its facts were last checked. It is shown on the page
@@ -33,4 +34,5 @@ export const longPages: Record<string, LongPage> = {
   '/romania-work-permit/': romaniaWorkPermit,
   '/hungary-work-permit/': hungaryWorkPermit,
   '/malta-work-permit/': maltaWorkPermit,
+  '/canada-work-permit/': canadaWorkPermit,
 };
