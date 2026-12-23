@@ -3,6 +3,7 @@
 // and kept general on purpose: fees, thresholds and processing times change, so pages point to a consultant for those.
 
 import { longPages } from './long-pages';
+import { refreshedServicePages, refreshedVisaPages } from './page-content-refresh';
 import { businessSetup, companyPro } from './page-content-business';
 import { canadaWorkPermit, ukWorkPermit } from './page-content-work-permits';
 
@@ -46,6 +47,9 @@ const workPermit = (country: string, note = '', guide = ''): Page => ({
 });
 
 export const pageContent: Record<string, Page> = {
+  // Old WordPress pages, cleaned and corrected on 23 December 2026 (short texts; see that file).
+  ...refreshedVisaPages,
+  ...refreshedServicePages,
   '/about/': {
     lead: 'Efficient Group of Companies is a Dubai-based consultancy that has helped people and businesses with work permits, visas, manpower and company paperwork since 2010.',
     noNote: true,

@@ -10,18 +10,19 @@
 //   u.ae "Justice eServices and updates" (police clearance certificate channels).
 // The embassy in Abu Dhabi (abudhabi.mae.ro) and the consulate general in Dubai (dubai.mae.ro) were found in search results,
 //   but their pages did not load today, so the page gives no appointment rules, hours or document list from them.
-// Not stated because no official page opened today gives it: the yearly contingent (quota) figure, a fee for the single
+// Added 23 Dec 2026: quota of 90,000 for 2026, from the Government of Romania press information of 30 Dec 2025 (published by Agerpres).
+// Not stated because no official page opened today gives it: how many quota places are left, a fee for the single
 //   application, and the appointment rules and hours of the Romanian missions in the UAE (their pages did not load today).
 // IGI's older English page (dated 27 Jan 2022) and parts of the eViza "Type of visa" page still describe the former work
 //   permit model; they were not used for the current procedure.
 // The step-by-step country guide is the blog post /2026/12/16/romania-work-permit-from-dubai-2026-new-rules/ ;
 //   this page is the service page and must not repeat it. Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
-  reviewed: '2026-12-22',
+  reviewed: '2026-12-23',
   lead: `A Romania work permit is no longer a separate paper: since 2026 your employer in Romania, or a licensed placement agency acting for it, files one single application on the government platform WorkinRomania.gov.ro, and you then collect a D/AM1 or D/AM2 work visa in person at a Romanian mission. Efficient Group of Companies helps UAE residents with their own side of the file: checking the employer and agency against the official registers, preparing the personal documents and explaining each step. The long-stay visa fee is EUR 300 as of December 2026.`,
   sections: [
     {
@@ -65,7 +66,7 @@ const page: LongPage = {
         `D/AM1: according to the WorkinRomania employers page, this is for highly qualified workers, with higher education or advanced professional skills, on a placement of at least six months. It also covers teaching, scientific and artistic work and professional athletes. The registered employer files, and the job does not have to be on the shortage list.`,
         `D/AM2: for permanent, seasonal and cross-border workers, for example a cook, driver, carpenter or electrician. The occupation must be on the official list of shortage occupations.`,
         `The shortage list: approved by Order no. 1714/2026 of the Romanian labour minister, published on 11 November 2026, and updated every six months or when needed. Examples on its first page include farmer, kitchen assistant, bartender, asphalt layer, commercial agent and management assistant.`,
-        `The yearly number: the ordinance says a Government Decision sets how many new foreign workers are admitted each year. We could not confirm the current figure on an official page in December 2026, so ask your employer or agency whether places remain.`,
+        `The yearly number: the ordinance says a Government Decision sets how many new foreign workers are admitted each year. The Government of Romania announced 90,000 for 2026 on 30 December 2025. We found no official count of the places left, so ask your employer or agency.`,
       ],
       note: `The published list is informative. It says that foreign workers cannot send a CV or an application through the platform themselves: the offer and the application come from the employer's side.`,
     },
@@ -217,6 +218,21 @@ const page: LongPage = {
         [`Can I change employer after I arrive in Romania?`, `Not in the first six months after your contract is registered, unless the employer seriously breaches its duties. From six months until two years, a change is made only through the placement agency. Read this rule before you accept an offer.`],
         [`How long is the Romanian work visa valid?`, `Long-stay visas are granted for 90 days, with one or more entries. After you arrive, you apply in person for a residence permit at the immigration office for your area, at least 30 days before your permitted stay ends.`],
         [`What does your service include?`, `Our service includes a check of the employer, agency and offer against the official registers and legal minimums, a document list for your case, help with the criminal record certificate, translation and legalisation, insurance, and a final file check. Official fees are shown separately from our fee.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://igi.mai.gov.ro/wp-content/uploads/2026/05/ORDONANTA-DE-URGENTA-nr.-32-din-23-aprilie-2026.pdf`, `Emergency Ordinance no. 32/2026 (in Romanian)`],
+        [`https://hub.mai.gov.ro/workinro/default/angajatori`, `WorkinRomania: Employers (in Romanian)`],
+        [`https://workinromania.gov.ro/workinro/default/agentii-plasare`, `WorkinRomania: Placement agencies (in Romanian)`],
+        [`https://hub.mai.gov.ro/workinro/default/lista-ocupatii-deficitare`, `WorkinRomania: Shortage occupations list (in Romanian)`],
+        [`https://igi.mai.gov.ro/platforma-workinromania-este-functionala/`, `Romanian immigration inspectorate: platform update, 12 November 2026`],
+        [`https://agerpres.ro/comunicate/2025/12/30/comunicat-de-presa---guvern--1515698`, `Government of Romania press release, 30 December 2025: quota for 2026`],
+        [`https://eviza.mae.ro/VisaFees`, `Romanian Ministry of Foreign Affairs eViza: Visa fees`],
+        [`https://eviza.mae.ro/SupportingDocuments`, `Romanian Ministry of Foreign Affairs eViza: Supporting documents`],
+        [`https://u.ae/en/information-and-services/justice-safety-and-the-law/Services-and-resources/justice-eservices-and-updates`, `UAE Government portal: Police clearance certificate`],
       ]),
     },
   ],

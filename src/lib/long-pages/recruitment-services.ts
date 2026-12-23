@@ -12,7 +12,7 @@
 //   the fine for employing a worker without a permit, and the detailed work permit fee table (published as images on u.ae).
 // Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -225,6 +225,19 @@ const page: LongPage = {
         [`Which documents does an employer need to apply for a work permit?`, `u.ae lists a copy of the business licence, the establishment e-signature card, a colour photo of the worker on a white background, a passport valid for at least six months and qualifications authenticated by the UAE Ministry of Foreign Affairs. Some professions also need an approval letter.`],
         [`How much does a UAE work permit cost?`, `According to u.ae, issuing or renewing a work permit costs from AED 250 to AED 3,450, depending on the company's MOHRE classification (A, B or C), as of December 2026. A guarantee or insurance for the worker, health insurance and visa costs are added to this.`],
         [`Can you find me a job in Dubai?`, `No. Our recruitment service works for employers who have a vacancy, and we do not sell job offers or charge job seekers. If you are looking for work, apply to employers directly and never pay anyone for a job or a visa.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/Job-offers-and-the-employment-process`, `UAE Government portal: Job offers and the employment process`],
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/skill-levels-of-jobs-in-the-uae`, `UAE Government portal: Professional levels of jobs`],
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/emiratis-employment-in-private-sector`, `UAE Government portal: Employing Emiratis in the private sector`],
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/work-permits`, `UAE Government portal: Work permits`],
+        [`https://www.mohre.gov.ae/en/services/issuance-of-a-new-license-for-temporary-employment-and-mediation-agency-2022`, `MOHRE: New licence for a temporary employment and mediation agency`],
+        [`https://www.mohre.gov.ae/assets/download/46bdbfda/Cabinet%20Resolution%20_Executive%20Regulations%20Decree-Law%20No.%2033.pdf.aspx`, `MOHRE: Cabinet Resolution No. (1) of 2022 (unofficial translation)`],
+        [`https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law`, `MOHRE news, 17 December 2026: changes to the labour relations law`],
       ]),
     },
   ],

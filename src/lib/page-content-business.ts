@@ -5,6 +5,8 @@
 //   and gdrfad.gov.ae (establishment card for private sector / free zone).
 // Figures are "as of December 2026". Re-check the official page before changing a number.
 
+import { sources } from './long-pages/faq';
+
 const faq = (items: [string, string][]) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 export const businessSetup = {
@@ -187,6 +189,18 @@ export const businessSetup = {
         ['Do you guarantee the licence?', 'No. The licence is issued by the authorities. We make sure the application is complete and correct, which is what we can control.'],
       ]),
     },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://www.dubai.ae/web/dubai.ae/starting-a-business`, `dubai.ae: Starting a business`],
+        [`https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland`, `UAE Government portal: Steps to start a business on the mainland`],
+        [`https://app.invest.dubai.ae/kb/KA-09400`, `Invest in Dubai: Request to issue a business licence`],
+        [`https://app.invest.dubai.ae/kb/KA-09506`, `Invest in Dubai: Request to book a business name`],
+        [`https://dubailand.gov.ae/en/eservices/register-renew-tenancy-contract/`, `Dubai Land Department: Register or renew a tenancy contract (Ejari)`],
+        [`https://www.gdrfad.gov.ae/en/services/0bae0953-6749-11ea-0320-0050569629e8`, `GDRFA Dubai: Establishment card for the private sector and free zones`],
+      ]),
+    },
   ],
 };
 
@@ -358,6 +372,17 @@ export const companyPro = {
         ['What do I need before I can hire my first employee?', 'A valid trade licence, an immigration establishment card and a MOHRE establishment file. After that the company applies for a work permit and then the entry permit and residence visa.'],
         ['Can you handle PRO work for free zone companies?', 'Yes. Free zone companies apply for work approvals through their free zone authority, and for visas through the immigration authority. We handle both.'],
         ['Do you charge more than the government fee?', 'The government fee is fixed by the authority. We add a service fee, shown separately on the quotation, and give you the government receipt.'],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://mohre.gov.ae/en/services/issuance-of-establishment-card-2022`, `MOHRE: Issuance of an establishment card`],
+        [`https://www.mohre.gov.ae/en/services/issuance-of-a-public-relations-officer-card-pro-2022`, `MOHRE: Issuance of a PRO card`],
+        [`https://www.gdrfad.gov.ae/en/services/0bae0953-6749-11ea-0320-0050569629e8`, `GDRFA Dubai: Establishment card for the private sector and free zones`],
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/work-permits`, `UAE Government portal: Work permits`],
+        [`https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland`, `UAE Government portal: Steps to start a business on the mainland`],
       ]),
     },
   ],

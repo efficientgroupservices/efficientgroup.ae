@@ -4,3 +4,6 @@
 
 /** Builds the FAQ block for a section's `html` field. The site turns <details> into FAQ markup. */
 export const faq = (items: [string, string][]) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/** Builds the list of links for the last section, "Official sources". Only pages opened while writing or checking the page. */
+export const sources = (links: [string, string][]) => `<ul>${links.map(([href, text]) => `<li><a href="${href}" target="_blank" rel="noopener">${text}</a></li>`).join('')}</ul>`;

@@ -51,13 +51,13 @@ const posts: NewPost[] = [
 <li>The old "labour market test" (proof that no local worker was available) has been removed. Instead, local offices can restrict certain protected occupations.</li>
 <li>The government fee for a work permit longer than three months is PLN 400 (since 1 December 2025). The employer pays it with the application.</li>
 </ul>
-<p>The permit is issued by the voivode (regional governor) where the employer is based. Processing time depends on the office: commonly one to three months for a complete application, longer in busy regions.</p>
+<p>The permit is issued by the voivode (regional governor) where the employer is based. The official pages we checked give no fixed number of days for this decision. It depends on the office and on how complete the employer's application is, so ask the employer for the application date and any update.</p>
 <p>The permit names you, the employer, the job and the period of work. Check every detail against your passport before you book a visa appointment, because the visa is issued only to the person named in the permit.</p>
 
 <h2>Step 2: Book your visa appointment on e-Konsulat</h2>
 <p>UAE residents apply at the Consular Section of the Embassy of Poland in Abu Dhabi (CI Tower, office 1502, Al Bateen Street, Khalidiyah). You need a UAE residence visa and a valid Emirates ID.</p>
 <ol>
-<li>Register on e-Konsulat and choose "National visa - work".</li>
+<li>Register on e-Konsulat and choose "National visa - employment".</li>
 <li>Fill in the preliminary form with your details and your work permit details. They must match your documents exactly.</li>
 <li>Confirm the form from your email within 48 hours.</li>
 <li>When your form is approved, complete the full application within 48 hours, or the booking is cancelled.</li>
@@ -82,7 +82,7 @@ const posts: NewPost[] = [
 <thead><tr><th>Item</th><th>Details (as of ${REVIEWED})</th></tr></thead>
 <tbody>
 <tr><td>Work permit fee (paid by the employer)</td><td>PLN 400 for a permit longer than 3 months</td></tr>
-<tr><td>Work permit processing</td><td>Commonly 1 to 3 months, depending on the voivode's office</td></tr>
+<tr><td>Work permit processing</td><td>No fixed official time; it depends on the voivode's office</td></tr>
 <tr><td>D visa fee</td><td>AED 861, paid at the embassy in cash or by card, not refunded if refused</td></tr>
 <tr><td>D visa decision</td><td>Within 15 days of applying; up to 30 days in justified cases</td></tr>
 <tr><td>D visa validity</td><td>Up to one year</td></tr>
@@ -107,7 +107,7 @@ const posts: NewPost[] = [
 ${faq([
   ['Can I apply for a Poland work permit myself?', 'No. A Polish employer applies for the work permit online through praca.gov.pl. Once it is issued, you apply for the national (D) work visa yourself.'],
   ['How much is the Poland work visa fee in the UAE?', `AED 861 as of ${REVIEWED}, paid at the embassy in cash or by card. It is not refunded if the visa is refused.`],
-  ['How long does a Poland work visa take?', 'The embassy aims to decide within 15 days of your application, and up to 30 days in justified cases. The work permit before it commonly takes one to three months.'],
+  ['How long does a Poland work visa take?', 'The embassy aims to decide within 15 days of your application, and up to 30 days in justified cases. The work permit comes before that, and no official page we checked gives a fixed time for it.'],
   ['Where do UAE residents apply for a Poland work visa?', 'At the Consular Section of the Embassy of Poland in Abu Dhabi, with an appointment booked through e-Konsulat. You need a UAE residence visa and a valid Emirates ID.'],
 ])}
 
@@ -117,7 +117,8 @@ ${sourceList([
   ['https://www.gov.pl/web/family/thats-a-given-labour-market-laws-will-come-into-effect-on-1-june-2025', 'Polish Ministry of Family, Labour and Social Policy: new labour laws from 1 June 2025'],
   ['https://migrant.poznan.uw.gov.pl/en/node/5024', 'Poznan Voivodeship Office: new fees from 1 December 2025'],
   ['https://www.praca.gov.pl', 'praca.gov.pl (employer applications)'],
-])}`,
+])}
+<p>Updated 23 December 2026: work permit processing time and the e-Konsulat visa type corrected.</p>`,
   },
   {
     slug: 'romania-work-permit-from-dubai-2026-new-rules',
@@ -134,7 +135,7 @@ ${sourceList([
 <h2>What changed in 2026</h2>
 <ul>
 <li>Romania's Emergency Ordinance 32/2026, published on 27 April 2026, replaced the old system of separate work permits and visas with one digital procedure.</li>
-<li>The platform WorkinRomania.gov.ro now handles employer registration and work applications. It was planned to open fully on 8 August 2026.</li>
+<li>The platform WorkinRomania.gov.ro now handles employer registration and work applications. The Romanian immigration inspectorate announced its launch on 7 August 2026.</li>
 <li>There are now two work visas: <strong>D/AM1</strong> and <strong>D/AM2</strong> (explained below).</li>
 <li>Placement agencies must now be authorised, and the reform removed any commission or fee charged to the foreign worker by these agencies.</li>
 </ul>
@@ -147,7 +148,7 @@ ${sourceList([
 <tr><td>For whom</td><td>Highly qualified workers (higher education or advanced skills, for example IT specialists, engineers, managers), plus teaching, research, artistic work and professional athletes</td><td>Permanent, seasonal and cross-border workers who do not qualify for D/AM1, for example cooks, drivers, carpenters and electricians</td></tr>
 <tr><td>Who files the application</td><td>The registered employer</td><td>Usually an authorised placement agency for the employer; some authorised employers can file directly</td></tr>
 <tr><td>Job must be on the shortage list</td><td>No</td><td>Yes</td></tr>
-<tr><td>Annual quota</td><td>No</td><td>Yes: 90,000 places for 2026</td></tr>
+<tr><td>Annual quota</td><td>No</td><td>Yes: 90,000 newly admitted workers for 2026</td></tr>
 </tbody>
 </table>
 <p>The shortage occupations list is published on WorkinRomania.gov.ro. D/AM2 applications were paused from mid-September 2026 after a court suspended the list, and restarted on 12 November 2026. Check the platform for the current status before you commit to a job.</p>
@@ -164,7 +165,7 @@ ${sourceList([
 </ol>
 
 <h2>Where do UAE residents apply?</h2>
-<p>Romania has an embassy in Abu Dhabi and a consulate general in Dubai. The office you use depends on the emirate you live in. Visa applications are started on the Romanian Foreign Ministry's eViza portal and then submitted in person. Ask the mission for its current document list and fee before your appointment: the long-stay visa fee changed in 2026, so older figures online may be wrong.</p>
+<p>Romania has an embassy in Abu Dhabi and a consulate general in Dubai. The office you use depends on the emirate you live in. Visa applications are started on the Romanian Foreign Ministry's eViza portal and then submitted in person. Ask the mission for its current document list and fee before your appointment: the long-stay visa fee rose from EUR 120 to EUR 300 for applications made from 27 April 2026, according to the eViza portal, so older figures online are wrong.</p>
 
 <h2>How can you avoid Romania job scams?</h2>
 <ul>
@@ -191,12 +192,15 @@ ${faq([
 ])}
 
 ${sourceList([
+  ['https://agerpres.ro/comunicate/2025/12/30/comunicat-de-presa---guvern--1515698', 'Government of Romania press release, 30 December 2025: quota of 90,000 for 2026'],
+  ['https://eviza.mae.ro/VisaFees', 'Romanian Ministry of Foreign Affairs eViza: visa fees'],
   ['https://workinromania.gov.ro/workinro/default/vize-si-sedere?lang=en', 'WorkinRomania.gov.ro: visas and residence (official platform)'],
   ['https://assets.kpmg.com/content/dam/kpmgsites/ro/pdf/2026/tnf_oug_immigration_EN.pdf.coredownload.inline.pdf', 'KPMG Romania: Emergency Ordinance 32/2026 summary'],
   ['https://www.ey.com/en_ro/technical/tax-alerts/ey-tax-alert-30-april-2026', 'EY Romania: new rules on employing foreign nationals (April 2026)'],
   ['https://www.fragomen.com/insights/romania-new-unified-work-permit-system-and-online-system-implemented.html', 'Fragomen: Romania unified work permit system (updated November 2026)'],
   ['https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/2026-work-and-secondment-permit-quota-announced', 'DLA Piper: 2026 quota of 90,000'],
-])}`,
+])}
+<p>Updated 23 December 2026: visa fee, platform launch date and the source for the 2026 quota added.</p>`,
   },
 ];
 

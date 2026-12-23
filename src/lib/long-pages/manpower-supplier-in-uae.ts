@@ -13,7 +13,7 @@
 // Not confirmed on an official page in this run, so not stated: any market rate per hour or per worker, and a penalty amount for
 //   employing a worker without a permit (official pages opened today give different figures). Figures are "as of December 2026".
 
-import { faq } from './faq';
+import { faq, sources } from './faq';
 import type { LongPage } from './index';
 
 const page: LongPage = {
@@ -205,6 +205,19 @@ const page: LongPage = {
         [`Can supplied workers work outdoors in summer afternoons?`, `Not between 12:30 pm and 3:00 pm from 15 June to 15 September. Work under the sun and in open places stops during these hours each year. A few urgent or continuous jobs are exempt. For 2025, MOHRE announced fines of AED 5,000 per worker, up to AED 50,000.`],
         [`What is the difference between manpower supply and recruitment?`, `In manpower supply the agency stays the employer and you pay for the worker's time. In recruitment, which MOHRE calls mediation, the agency introduces a candidate and you employ that person yourself. Supply suits temporary needs. Recruitment suits permanent roles.`],
         [`Do you supply workers of a particular nationality?`, `No. We match workers to the trade, the experience and the site requirements you describe, and every worker we send must hold a valid UAE work permit. We do not select or refuse workers by nationality, and we do not charge workers any fee for a job.`],
+      ]),
+    },
+    {
+      h: `Official sources`,
+      p: `The main official pages behind the facts on this page. Rules and fees change, so check them again before you apply.`,
+      html: sources([
+        [`https://www.mohre.gov.ae/en/services/issuance-of-a-new-license-for-temporary-employment-and-mediation-agency-2022`, `MOHRE: New licence for a temporary employment and mediation agency`],
+        [`https://www.mohre.gov.ae/en/services/renewal-of-recruitmenttemporary-employment-and-mediation-agency-license-2022`, `MOHRE: Renewal of an agency licence`],
+        [`https://www.mohre.gov.ae/assets/download/46bdbfda/Cabinet%20Resolution%20_Executive%20Regulations%20Decree-Law%20No.%2033.pdf.aspx`, `MOHRE: Cabinet Resolution No. (1) of 2022 (unofficial translation)`],
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/working-hours`, `UAE Government portal: Working hours and overtime`],
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/labour-accommodation`, `UAE Government portal: Labour accommodation`],
+        [`https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/work-permits`, `UAE Government portal: Work permits`],
+        [`https://www.mohre.gov.ae/en/guidance-and-awareness-portal-new/the-midday-break`, `MOHRE: The midday break`],
       ]),
     },
   ],

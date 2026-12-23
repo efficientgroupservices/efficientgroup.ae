@@ -17,6 +17,7 @@ similar pages made at once as "scaled content abuse", so every page must be its 
 - One file per page: `src/lib/long-pages/<slug>.ts`, default-exporting a `LongPage`. Start the file with `import { faq } from './faq';` and `import type { LongPage } from './index';`. Never import a value (such as `faq`) from `./index`: index.ts imports every page file, so that circular import makes `npm run build` fail with "Cannot access ... before initialization".
 - Give the page `reviewed: 'YYYY-MM-DD'` (the Dubai date you wrote it). The site shows it as "Updated <date>" and uses it as the sitemap date; change it only when the content really changes.
 - Add one import and one line to `longPages` in `src/lib/long-pages/index.ts`, keyed by the path (`'/trade-license-renewal/'`). That replaces the short version in `src/lib/page-content.ts`; do not delete the short version.
+  The current short text of the country visa pages and of 15 service pages is in `src/lib/page-content-refresh.ts` (cleaned 23 December 2026); the old text in `data/pages.json` is no longer shown.
 - Format models: `src/lib/page-content-business.ts` and `src/lib/page-content-work-permits.ts`. Read one in full before writing.
 - A section is `{ h, p?, list?, note?, html? }`. `p` and `note` are wrapped in `<p>` by the site, list items in `<li>`. Links are plain HTML: `<a href="/ejari/">Ejari registration</a>`. The FAQ section uses `html: faq([[question, answer], ...])`.
 - Title and description: update `seo.title` (60 characters or fewer, main keyword first) and `seo.description` (140 to 158 characters) of the page in `data/pages.json`. Load and save that file with Python `json.dumps(pages, ensure_ascii=False, indent=1)` so the rest of the file does not change. Never change `slug`, `path`, `url` or `id`.
@@ -37,7 +38,9 @@ similar pages made at once as "scaled content abuse", so every page must be its 
 3. Question-style headings, the way people search ("How much does ... cost?", "Which documents do I need?").
 4. Who can apply or who needs it, the documents, numbered steps with the official channel, cost (government fee separate from our service fee), how long it takes if officially published, common mistakes or refusal reasons, a checklist.
 5. "How we help": only what the company really does. Efficient Group of Companies is a private consultancy in Al Qusais, Dubai, working since 2010. Main business: manpower recruitment and supply. Also work permits, visas, business setup and PRO services. It is not a government office, an employer, a sponsor or a recruiter for overseas jobs, and it does not sell job offers.
-6. A last section "<topic>: frequently asked questions" with 6 to 8 questions, each answer 30 to 60 words and starting with the direct answer.
+6. A section "<topic>: frequently asked questions" with 6 to 8 questions, each answer 30 to 60 words and starting with the direct answer.
+   After it, as the very last section, "Official sources": `html: sources([[url, text], ...])` with 4 to 9 official pages opened in this run
+   (added 23 December 2026: readers and AI search must see the sources, not only the comment in the file). Import it: `import { faq, sources } from './faq';`.
 7. Three to six internal links with descriptive text to related pages that exist (check the slug in `data/pages.json`).
 
 ## One search, one page (website audit, 21 December 2026)
