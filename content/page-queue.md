@@ -3,7 +3,7 @@
 Owner's instruction (19 December 2026): every page on efficientgroup.ae should have at least 2,000 words of content.
 Raised on 21 December 2026: at least 2,500 words, for service pages AND blog posts. Pages finished earlier with fewer
 words are queued again (37a, 37b). Items "P1" to "P33" are blog posts: see "Blog posts" in content/PAGE-RULES.md.
-The daily task takes the first three unticked pages, in this order, and writes them as `src/lib/long-pages/<slug>.ts`.
+The daily task takes the first unticked item, ONE a day (Jay, 23 December 2026; before that, three a day), and writes it as `src/lib/long-pages/<slug>.ts`.
 Order changed again on 23 December 2026 (approved by Jay): Europe work permits, business setup and PRO, main UAE visa and government services, the
 business and visa blog posts, country visas, IT services, and the telecom, Nol and event posts last. The numbers stay as labels.
 Read `content/PAGE-RULES.md` before writing. Never change a page's URL.
