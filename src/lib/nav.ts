@@ -62,6 +62,7 @@ const LABELS: Record<string, string> = {
   'websites-development-services': 'Website Development',
   'digital-marketing': 'Digital Marketing',
   'app-development': 'Mobile App Development',
+  'uk-work-permit': 'UK Work Permit',
   'crotia-work-permit': 'Croatia Work Permit',
   'lithunia-work-permit': 'Lithuania Work Permit',
 };

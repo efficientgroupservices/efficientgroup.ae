@@ -6,6 +6,7 @@ import { formEndpoint, site } from '@/lib/site';
 
 export const serviceOptions = [
   'Europe Work Permit',
+  'UK or Canada Work Permit',
   'Europe Visa (Schengen, UK…)',
   'Other International Visa',
   'Manpower Recruitment & Supply',

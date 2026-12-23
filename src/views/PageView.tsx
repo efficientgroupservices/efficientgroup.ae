@@ -152,9 +152,11 @@ export function PageView({ e }: { e: Entry }) {
   // not only the first six of the list.
   const siblings = group?.links ?? groups[0].links;
   const at = siblings.findIndex((l) => l.href === e.path);
-  const related = at < 0
+  const near = at < 0
     ? siblings.slice(0, 6)
     : Array.from({ length: Math.min(6, siblings.length - 1) }, (_, k) => siblings[(at + 1 + k) % siblings.length]);
+  // A small group (UK & Canada work permits) is filled up with the first pages of the main group.
+  const related = near.length >= 3 ? near : [...near, ...groups[0].links.filter((l) => l.href !== e.path && !near.some((n) => n.href === l.href))].slice(0, 6);
   const faqs = faqsOf(html);
   const wa = isService ? whatsappLink(`Hello Efficient Group, I am interested in ${name}.`) : whatsappLink();
   const crumbs = [{ name: 'Home', path: '/' }, ...(isService ? [{ name: 'Services', path: '/services/' }] : []), { name, path: e.path }];

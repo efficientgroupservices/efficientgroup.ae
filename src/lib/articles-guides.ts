@@ -1,7 +1,6 @@
 // Two guides added on 16 December 2026: visit visa for parents from Pakistan, and checking a UAE job offer.
 // Facts were checked on that date against the sources listed at the end of each article.
-// Each guide has one plain reference link to another site (travelaxis.me, thejobseek.com), placed where it helps
-// the reader, with descriptive link text. Do not add "partner" wording or more links to these sites.
+// No links to the owner's other websites here: see the two allowed ones in content/PAGE-RULES.md.
 import type { NewPost } from './articles';
 
 const REVIEWED = '16 December 2026';
@@ -112,7 +111,6 @@ export const guidePosts: NewPost[] = [
 
 <h2>What your parents need on the Pakistan side</h2>
 <p>Before they fly, your parents should carry their passport (with at least 6 months' validity), a printed copy of the UAE visa, their CNIC and their return ticket. Airlines check travel documents at check-in in Pakistan, so keep copies of your Emirates ID and your address in Dubai with them too.</p>
-<p>If your parents need help preparing documents in Pakistan, Travelaxis, a visa consultancy with offices in Lahore and Dubai, has a guide to the <a href="https://travelaxis.me/visit-visa/uae/">UAE visit visa from Pakistan</a> that covers the paperwork on the Pakistan side.</p>
 
 <h2>While they are in the UAE: extending and leaving</h2>
 <ul>
@@ -302,7 +300,7 @@ ${sourceList([
 </ul>
 
 <h2>Where can you find real UAE jobs?</h2>
-<p>Apply through a company's own careers page, well-known job boards, or a licensed recruitment agency. TheJobSeek, a jobs news site, keeps a list of <a href="https://thejobseek.com/jobs/uae/">current UAE job announcements</a>, each linked to its source and, where one exists, the official application page. Whatever the source, run the five checks above before you share documents or pay anything.</p>
+<p>Apply through a company's own careers page, well-known job boards, or a licensed recruitment agency. Whatever the source, run the five checks above before you share documents or pay anything.</p>
 
 <h2>Already paid or shared your details? Do this now</h2>
 <ol>
