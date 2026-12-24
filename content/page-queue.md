@@ -173,4 +173,4 @@ Add `N. skipped YYYY-MM-DD – <reason>` when a page cannot be written from offi
 27. 2026-12-22 – /romania-work-permit/ – 3255 words
 28. 2026-12-22 – /hungary-work-permit/ – 3549 words
 29. 2026-12-23 – /malta-work-permit/ – 4466 words
-30. 2026-12-24 – /crotia-work-permit/ – 4596 words
+30. 2026-12-24 – /crotia-work-permit/ – 4713 words

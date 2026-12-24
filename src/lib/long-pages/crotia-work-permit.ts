@@ -19,6 +19,10 @@
 //     revocation of visa" (15 days, EUR 130, 60 days).
 //   VFS Global "Croatia visa information - UAE" and its "Checklist for a long-term visa (visa D)" (walk-in for visa D, rule of
 //     15 March 2025, UAE residence valid one month after submission, AED fees).
+//   Narodne novine 55/2026 (27 May 2026): amendments to the Aliens Act. Read in full text: articles 18 (90 + 30 days), 19 (exam,
+//     employer pays, exemptions), 22 (employer alone reports the end of the contract), 26, 29 and 32 (change of employer). Article 51
+//     (address: 3 to 15 days) came only as an extract; the same change is in the government's announcement of 5 Feb 2026 on
+//     vlada.gov.hr. MUP's English page still says three days, so the page gives both.
 //   Narodne novine 124/2026: decree on the minimum wage for 2027 (EUR 1,130 gross a month).
 //   u.ae "Justice eServices and updates" (police clearance certificate; updated 1 Oct 2026).
 // Not stated because no official page opened today gives it: the address and opening hours of the visa centre in Dubai, the
@@ -186,7 +190,7 @@ const page: LongPage = {
       list: [
         `Labour market test: HZZ must notify the employer within 15 days of the request, according to Invest Croatia. It does not apply to shortage occupations.`,
         `Application window: the employer can apply within 90 days of the HZZ notice.`,
-        `Permit decision: up to 90 days from a complete application.`,
+        `Permit decision: up to 90 days from a complete application. The 2026 amendments to the Aliens Act let the police add 30 days in exceptional and justified cases.`,
         `Visa: VFS gives an average of 15 working days at the mission and an expected 4 to 8 weeks in all. It says the time can reach 60 days when documents are missing or for other justified reasons.`,
         `Busy periods: VFS warns that Eid, July and August, UAE national holidays, Christmas and New Year can add time.`,
       ],
@@ -195,22 +199,23 @@ const page: LongPage = {
     {
       h: `What happens after you land in Croatia?`,
       list: [
-        `Register your address. MUP states that foreigners must report their temporary residence address to the police no later than three days after entering Croatia.`,
+        `Register your address with the police. The Croatian government announced in 2026 that the deadline for people with a temporary stay goes from three days to 15 days. MUP's English page still shows three days, so doing it in the first three days is the safe choice.`,
         `Report for your residence card. MVEP says a visa D holder must contact the police within 30 days from the start of the visa to register and obtain the biometric residence permit. MUP asks for a photo of 30 x 35 mm and your passport, and the card is collected in person.`,
         `Work only in the job and for the employer named on the permit. HZZ and MUP both state this.`,
         `Watch your time abroad. MUP says a stay of up to one year can be withdrawn after more than 30 days outside Croatia in one trip, or more than 90 days in total.`,
         `Renew in time. MUP says the renewal application must be filed at least 30 days before the permit expires.`,
-        `Learn basic Croatian. From 4 June 2027, Invest Croatia says workers must pass an exam at A1.1 level after one year of residence to renew the permit.`,
+        `Learn basic Croatian. From 4 June 2027, Invest Croatia says workers must pass an exam at A1.1 level after one year of residence to renew the permit. The law says the employer pays for the exam, and that seasonal workers and speakers of a South Slavic language are exempt.`,
       ],
       note: `If your employer provides your housing, the Ministry of the Interior's announcement of the ordinance on the stay of third-country nationals (April 2026) says the rent may not be more than 30% of your net salary and may not be deducted from your pay automatically. It also sets a minimum of 14 square metres for the first worker and 6 square metres for each further worker. We do not handle applications inside Croatia. We explain these points so that you arrive knowing what to ask for.`,
     },
     {
       h: `Can I change employer in Croatia, and what if the job ends?`,
       list: [
-        `Changing employer: Invest Croatia says a worker can change employer after six months with the first employer without a new stay and work permit. MUP adds that the new employer still goes through HZZ, with a labour market test for a job that is not a shortage occupation and a positive opinion.`,
+        `Changing employer: Invest Croatia says a worker can change employer after six months with the first employer without a new stay and work permit. MUP adds that the new employer still goes through HZZ, with a labour market test for a job that is not a shortage occupation and a positive opinion. The 2026 law allows an earlier change in some cases, for example when wages were not paid on time.`,
         `Changing occupation with the same employer: allowed, subject to a labour market test.`,
         `A second job with another employer: MUP says this also needs a positive HZZ opinion.`,
         `If the job ends: HZZ says you must register with it within 5 days of the end of the contract. You may then stay unemployed for up to three months if your permit is for less than two years, or up to six months if it is for longer.`,
+        `Telling the police: under the 2026 law this is the employer's duty, not yours.`,
         `If you miss the 5 days: HZZ informs the police, who can start withdrawing the permit.`,
       ],
     },
@@ -267,7 +272,7 @@ const page: LongPage = {
         [`Can you get me a Croatia work permit without a job offer?`, `No. A Croatia stay and work permit is applied for by an employer in Croatia, and HZZ accepts only a signed employment contract. We are not an employer or a recruiter for jobs abroad. We help once you have a real employer: we check the contract and prepare your documents and visa file.`],
         [`Can I apply for the Croatia work permit myself from Dubai?`, `No, not on the usual route. The employer asks HZZ for the labour market test and applies online, and the Croatian police decide. Your own steps are the documents, the long-stay (D) visa application in person in Dubai, and registration with the police after you arrive in Croatia.`],
         [`How much does a Croatia work permit cost in 2026?`, `The permit costs EUR 74.32, the residence card EUR 31.85 and its issue EUR 9.29, as of December 2026, according to the Croatian Ministry of the Interior. The D visa costs EUR 93 (AED 403.28 in Dubai), plus a visa centre service fee of AED 150.25 and AED 122 for the courier.`],
-        [`How long does a Croatia work permit take from the UAE?`, `The permit decision can take up to 90 days from a complete application, after a labour market test of up to 15 days where one is needed. VFS then gives an expected 4 to 8 weeks for the visa, and up to 60 days in some cases. Nobody can promise a total.`],
+        [`How long does a Croatia work permit take from the UAE?`, `The permit decision can take up to 90 days from a complete application, or 120 in exceptional cases, after a labour market test of up to 15 days where one is needed. VFS then gives an expected 4 to 8 weeks for the visa, and up to 60 days in some cases. Nobody can promise a total.`],
         [`Do I need an appointment for the Croatia D visa in Dubai?`, `No. VFS Global's page for the UAE says applicants for a long-stay (D) visa do not need a prior online appointment and can attend the centre as walk-ins. Short-stay visas do need an appointment. You must apply in person, because fingerprints are taken when you submit.`],
         [`Which police clearance do I need for a Croatia work permit?`, `You need proof of no final conviction from your home country or from the country where you lived for more than one year just before going to Croatia. For most UAE residents that means a UAE certificate. Ask the employer how the Croatian police want it legalised.`],
         [`Should I cancel my UAE visa before I apply for the Croatia visa?`, `No. The visa centre checklist asks for a UAE residence visa valid for at least one month after you submit, and the decision can take up to 60 days. Keep your UAE residence and your job until the Croatian visa is in your passport.`],
@@ -276,7 +281,7 @@ const page: LongPage = {
     },
     {
       h: `Official sources`,
-      p: `The main official pages behind the facts on this page, opened on 24 December 2026. Rules and fees change, so check them again before you apply.`,
+      p: `The main official pages behind the facts on this page, opened on 24 December 2026. Rules and fees change, so check them again before you apply. The 2026 changes are in the <a href="https://narodne-novine.nn.hr/clanci/sluzbeni/2026_05_55_692.html" target="_blank" rel="noopener">amendments to the Aliens Act, Official Gazette 55/2026</a> (in Croatian).`,
       html: sources([
         [`https://mup.gov.hr/aliens-281621/stay-and-work/work-of-third-country-nationals/281663`, `Croatian Ministry of the Interior: Work of third-country nationals (fees and fines)`],
         [`https://mup.gov.hr/radne-dozvole/286764`, `Croatian Ministry of the Interior: Stay and work permits (in Croatian)`],
