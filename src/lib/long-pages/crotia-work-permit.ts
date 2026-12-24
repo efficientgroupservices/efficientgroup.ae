@@ -25,8 +25,8 @@
 //   age limit of the criminal record certificate, the fee and provider of the Croatian language exam, the 2026 minimum wage,
 //   a promissory note or penalty for employers, and how the UAE police clearance must be legalised for Croatia.
 // The EU Immigration Portal page and the MVEP visa overview could not be opened today and are not used.
-// Two figures differ from our blog guide of 20 Dec 2026 (which used a March 2025 summary): HZZ now lists a 20% / 10% share of
-//   local workers and an account inflow over 12 months. This page follows HZZ.
+// The blog guide of 20 Dec 2026 was updated on 24 Dec 2026 to the same HZZ figures (20% / 10% share of local workers,
+//   account inflow over 12 months, decision within up to 90 days), so the two pages agree.
 // The step-by-step country guide is the blog post /2026/12/20/croatia-work-permit-from-dubai-requirements-fees-processing-time/ ;
 //   this page is the service page and must not repeat it. Figures are "as of December 2026".
 
