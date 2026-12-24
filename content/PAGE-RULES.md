@@ -52,6 +52,21 @@ page for people who want the service, built around how Efficient Group handles t
 process with us, documents checklist, costs with government fees separate from our fee, common mistakes, FAQs about the service).
 The service page links to the guide ("<Country> work permit guide"), and the guide already links back. Facts must still match the guide.
 
+### When a guide disagrees with today's official figures (Jay, 24 December 2026)
+
+If the research for a page shows that an existing blog guide on the same topic states an outdated or wrong fact, correct the guide
+in the same run, so the two pages agree:
+
+- Only the facts that an official page opened in this run contradicts. Do not rewrite the guide, and do not touch its URL, slug, date,
+  title, search title or image. If a corrected figure also appears in its description, correct it there too (140 to 160 characters).
+- Fix it everywhere it appears in the guide: short answer, tables, steps, mistakes and FAQs. Add the official page to its sources and
+  write "Updated on <date>: <what changed>" in its sources paragraph.
+- The guide's file (`content/scheduled/`, `content/posts/`, `src/lib/articles.ts` or `src/lib/articles-guides.ts`) may then be in the
+  commit. This does not count as a second page for the day, and the guide's own queue item stays unticked.
+- If the official pages cannot be opened, leave the guide as it is and report the difference.
+- Use the page for the reader's own case. Example: Malta has one checklist for applicants already in Malta and another for applicants
+  still abroad, and only the second fits UAE residents.
+
 ## Blog posts (queue items "P1" to "P33", added 21 December 2026)
 
 A queue item that starts with "post" is an existing blog post to bring to 2,500+ words. The same Facts, Never and Style rules apply.
@@ -93,7 +108,8 @@ British spelling as on the rest of the site (licence as a noun, authorise, centr
 2. `npm run build` passes.
 3. `python3 scripts/page-words.py <slug> ...` prints OK for each new page (2,500+ words and at least 6 FAQs).
 4. Every internal link points to a slug that exists in `data/pages.json`.
-5. `git status` shows only the page files, `src/lib/long-pages/index.ts`, `data/pages.json` and `content/page-queue.md`
+5. `git status` shows only the page files, `src/lib/long-pages/index.ts`, `data/pages.json` and `content/page-queue.md`, plus a guide corrected under
+   "When a guide disagrees with today's official figures"
    (for a blog post: its file in `content/posts/` or `src/lib/articles*.ts`, and `content/page-queue.md`).
 6. Never touch `.github/workflows/`: a change there stops the automatic copy to the company repository.
 

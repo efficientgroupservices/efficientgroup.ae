@@ -26,7 +26,7 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [x] 2. /instant-license-services/ — Instant License Services
 - [x] 3. /e-trader-license/ — E-Trader License
 - [x] 29. /malta-work-permit/ — Malta Work Permit
-- [ ] 30. /crotia-work-permit/ — Crotia Work Permit
+- [x] 30. /crotia-work-permit/ — Crotia Work Permit
 - [ ] 31. /bulgaria-work-permit/ — Bulgaria Work Permit
 - [ ] 32. /serbia-work-permit/ — Serbia Work Permit
 - [ ] 33. /lithunia-work-permit/ — Lithunia Work Permit
@@ -173,3 +173,4 @@ Add `N. skipped YYYY-MM-DD – <reason>` when a page cannot be written from offi
 27. 2026-12-22 – /romania-work-permit/ – 3255 words
 28. 2026-12-22 – /hungary-work-permit/ – 3549 words
 29. 2026-12-23 – /malta-work-permit/ – 4466 words
+30. 2026-12-24 – /crotia-work-permit/ – 4713 words
