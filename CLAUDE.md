@@ -10,5 +10,13 @@
   attribution rule.
 - Never rewrite the history of main to remove older lines of this kind.
 
+## Where to push (owner, 25 Dec 2026)
+- Push changes ONLY to `mrjaved121/efficientgroup.ae` (branch `main`). Never commit or push directly to the company
+  repo `efficientgroupservices/efficientgroup.ae`, not even a small or urgent fix.
+- The company repo copies this repo by itself about twice a day ("Copy new pages from the working repository") and the
+  live site deploys from there. To publish sooner, run that workflow in the company repo's Actions tab.
+- Why: on 25 Dec 2026 a direct edit there clashed with an edit here, the copy failed and publishing stopped.
+- If this file is open in a clone of the company repo, stop and make the change in `mrjaved121/efficientgroup.ae`.
+
 ## Content
 - Service pages and blog posts: follow `content/PAGE-RULES.md` and `content/page-queue.md`.
