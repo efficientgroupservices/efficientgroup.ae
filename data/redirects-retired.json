@@ -126,5 +126,13 @@
  {
   "source": "/comments/feed",
   "destination": "/feed.xml"
+ },
+ {
+  "source": "/job-seeker-visa",
+  "destination": "/jobseeker-visa/"
+ },
+ {
+  "source": "/uae-visa-service",
+  "destination": "/uae-visa-services/"
  }
 ]
