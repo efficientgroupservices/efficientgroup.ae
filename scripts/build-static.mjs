@@ -69,6 +69,12 @@ for (const line of csv) {
   if (m) paths.add(m[1]);
 }
 
+// The year, month and day archives WordPress had (/2024/, /2024/12/, /2024/12/06/): one forward page for each that has posts.
+for (const p of read('data/posts.json')) {
+  const [, y, m, d] = p.path.match(/^\/(\d{4})\/(\d{2})\/(\d{2})\//) ?? [];
+  if (y) for (const a of [`/${y}/`, `/${y}/${m}/`, `/${y}/${m}/${d}/`]) paths.add(a);
+}
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 let written = 0;
 for (const path of paths) {

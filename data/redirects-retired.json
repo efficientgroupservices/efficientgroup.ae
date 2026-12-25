@@ -100,15 +100,15 @@
   "destination": "/blog/"
  },
  {
-  "source": "/:year(\\\\d{4})",
+  "source": "/:year(\\d{4})",
   "destination": "/blog/"
  },
  {
-  "source": "/:year(\\\\d{4})/:month(\\\\d{2})",
+  "source": "/:year(\\d{4})/:month(\\d{2})",
   "destination": "/blog/"
  },
  {
-  "source": "/:year(\\\\d{4})/:month(\\\\d{2})/:day(\\\\d{2})",
+  "source": "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})",
   "destination": "/blog/"
  },
  {
@@ -126,5 +126,17 @@
  {
   "source": "/comments/feed",
   "destination": "/feed.xml"
+ },
+ {
+  "source": "/Home",
+  "destination": "/"
+ },
+ {
+  "source": "/uae-visa-service",
+  "destination": "/uae-visa-services/"
+ },
+ {
+  "source": "/job-seeker-visa",
+  "destination": "/jobseeker-visa/"
  }
 ]
