@@ -29,7 +29,7 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [x] 30. /crotia-work-permit/ — Crotia Work Permit
 - [x] 31. /bulgaria-work-permit/ — Bulgaria Work Permit
 - [x] 32. /serbia-work-permit/ — Serbia Work Permit
-- [ ] 33. /lithunia-work-permit/ — Lithunia Work Permit
+- [x] 33. /lithunia-work-permit/ — Lithunia Work Permit
 - [ ] 37a. /business-setup/ — Business Setup (expand from 2,457 to 2,500+ words; raised minimum, 21 Dec 2026)
 - [ ] 37b. /company-pro-services/ — Company PRO Services (expand from 2,216 to 2,500+ words; raised minimum, 21 Dec 2026) Also re-check the AED 200 establishment card fee: the GDRFA service page opened on 23 Dec 2026 did not show it.
 - [ ] 42. /employment-visa/ — Employment Visa
@@ -176,3 +176,4 @@ Add `N. skipped YYYY-MM-DD – <reason>` when a page cannot be written from offi
 30. 2026-12-24 – /crotia-work-permit/ – 4713 words
 31. 2026-12-25 – /bulgaria-work-permit/ – 4492 words
 32. 2026-12-26 – /serbia-work-permit/ – 4667 words
+33. 2026-12-27 – /lithunia-work-permit/ – 5006 words
