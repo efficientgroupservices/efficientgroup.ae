@@ -15,6 +15,7 @@
 //   card (KA-09573, "content unavailable"), corporate tax registration deadlines and penalties, the list of the five dual-licence free zones.
 // Removed on 28 Dec 2026 because no page opened that day supported it: "work with government entities" and "premises must meet municipality rules".
 // Figures are "as of December 2026" and name their source. Re-check the official page before changing a number.
+// 29 Dec 2026: the e-signature card lines now say that MOHRE replaced the card with an electronic authorisation service (MOHRE news, 9 Feb 2026).
 // The blog guide on this topic (content/posts/business-setup-in-the-uae-a-comprehensive-guide-...) explains the rules; this page is the service page.
 
 import { faq, sources } from './faq';
@@ -200,7 +201,7 @@ const page: LongPage = {
       p: `The licence lets you trade, but a company that wants to hire staff and sponsor visas has more registrations to complete. u.ae describes them in two stages, and this is where setup turns into PRO work:`,
       list: [
         `MOHRE establishment file: the company registers with the Ministry of Human Resources and Emiratisation and receives an establishment card and number linked to its licence. MOHRE asks for a valid trade licence, the rental contract and the owners' Emirates ID or residence copies.`,
-        `E-signature card: issued by MOHRE for the owner or authorised signatory. u.ae says it is needed before the company can apply for work permits.`,
+        `Electronic authorisation: u.ae describes an e-signature card that is needed before work permits. MOHRE announced in February 2026 that a free electronic authorisation service in its app has replaced that card.`,
         `Immigration establishment card: the company opens its file with GDRFA Dubai. GDRFA asks for the list of partners and the passport copies of the authorised signatories. MOHRE in turn asks for a copy of this card, so the names on both files must match.`,
         `Visas: the investor or partner visa, then <a href="/employment-visa/">employment visas</a> for staff and <a href="/family-dependents-visa/">family visas</a>. u.ae says a work entry permit is valid for two months, and in that time the employee completes the medical test and the Emirates ID application.`,
         `A corporate bank account, and a Wages Protection System (WPS) account for paying salaries.`,
@@ -284,7 +285,7 @@ const page: LongPage = {
         [`Do I need an office to open a company in Dubai?`, `Yes, for a standard mainland licence. u.ae says every business needs a physical address, and in Dubai the tenancy contract must be registered with Ejari. Some licence options differ: an E-Trader works from home with a Makani number and may not open a business office.`],
         [`How long does it take to set up a company in Dubai?`, `It depends on your documents and approvals. Invest in Dubai says a mainland licence is usually issued the same day once the application is complete, or in around three working days when outside approvals are needed. Attestation, the lease and the MoA usually take longer than the licence itself.`],
         [`How much does a trade licence cost in Dubai?`, `There is no single price. Invest in Dubai says licence fees vary with the licence type, legal form and activities. As of December 2026 the trade name costs AED 620 and Ejari costs AED 177.75 online. We give you an itemised quotation before you pay anything.`],
-        [`What do I need after the licence to hire staff?`, `You need a MOHRE establishment file with an e-signature card, and an immigration establishment card from GDRFA Dubai. After that the company can apply for work permits, entry permits and residence visas for its employees. Our PRO team opens both files for you.`],
+        [`What do I need after the licence to hire staff?`, `You need a MOHRE establishment file with its electronic authorisation, and an immigration establishment card from GDRFA Dubai. After that the company can apply for work permits, entry permits and residence visas for its employees. Our PRO team opens both files for you.`],
         [`Does a new company have to pay corporate tax and VAT?`, `It depends on the figures. According to u.ae, corporate tax is 0% on taxable income up to AED 375,000 and 9% above that. VAT registration is mandatory once taxable supplies and imports pass AED 375,000 in 12 months, and voluntary from AED 187,500.`],
       ]),
     },
