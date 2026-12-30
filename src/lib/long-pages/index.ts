@@ -20,6 +20,7 @@ import serbiaWorkPermit from './serbia-work-permit';
 import lithuniaWorkPermit from './lithunia-work-permit';
 import businessSetup from './business-setup';
 import companyProServices from './company-pro-services';
+import employmentVisa from './employment-visa';
 
 export type LongSection = { h: string; p?: string; list?: string[]; note?: string; html?: string };
 // `reviewed`: the date (YYYY-MM-DD) the page was written or its facts were last checked. It is shown on the page
@@ -47,4 +48,5 @@ export const longPages: Record<string, LongPage> = {
   '/lithunia-work-permit/': lithuniaWorkPermit,
   '/business-setup/': businessSetup,
   '/company-pro-services/': companyProServices,
+  '/employment-visa/': employmentVisa,
 };
