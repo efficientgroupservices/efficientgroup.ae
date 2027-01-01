@@ -33,7 +33,7 @@ technical and maintenance), then the eight Europe work permit pages, then the re
 - [x] 37a. /business-setup/ — Business Setup (expand from 2,457 to 2,500+ words; raised minimum, 21 Dec 2026)
 - [x] 37b. /company-pro-services/ — Company PRO Services (expand from 2,216 to 2,500+ words; raised minimum, 21 Dec 2026) Also re-check the AED 200 establishment card fee: the GDRFA service page opened on 23 Dec 2026 did not show it (and again showed no base fee on 28 Dec 2026). Done 29 Dec 2026: the AED 200 figure was removed, because the GDRFA page shows no base fee for the card.
 - [x] 42. /employment-visa/ — Employment Visa
-- [ ] 39. /golden-visa/ — Golden Visa
+- [x] 39. /golden-visa/ — Golden Visa
 - [ ] 46. /family-dependents-visa/ — Family / Dependents Visa
 - [ ] 45. /freelance-visa/ — Freelance Visa
 - [ ] 15. /amer-services/ — Amer Services
@@ -180,3 +180,4 @@ Add `N. skipped YYYY-MM-DD – <reason>` when a page cannot be written from offi
 37a. 2026-12-28 – /business-setup/ – 4443 words
 37b. 2026-12-29 – /company-pro-services/ – 4091 words
 42. 2026-12-30 – /employment-visa/ – 4193 words
+39. 2027-01-01 – /golden-visa/ – 4941 words
