@@ -232,7 +232,7 @@ const page: LongPage = {
     },
     {
       h: `How we help`,
-      p: `Efficient Group of Companies is a private consultancy in Al Qusais, Dubai, working since 2010. Our main business is manpower recruitment and supply, and we also handle work permits, visas, business setup and PRO services. For an employment visa we work for the employer:`,
+      p: `Efficient Group of Companies is a private consultancy in Al Qusais, Dubai, working since 2010. Our main business is <a href="/manpower-supplier-in-uae/">manpower supply in the UAE</a> and recruitment, and we also handle work permits, visas, business setup and PRO services. For an employment visa we work for the employer:`,
       list: [
         `We check the company's files and quota, and the worker's documents, before anything is submitted.`,
         `We prepare the job offer and the work permit application for the authorised signatory.`,

@@ -274,7 +274,7 @@ const page: LongPage = {
     },
     {
       h: `How we help`,
-      p: `Efficient Group of Companies is a private consultancy in Dubai, working since 2010. We are not a government office, an employer or a sponsor. We are the PRO for companies across Dubai: new companies that need their files opened after <a href="/business-setup/">business setup</a>, and established companies that want renewals and staff visas handled without delay. Decisions on every application are made by the authorities, and no PRO can promise an approval or a processing time. What we do promise is a complete, carefully checked application, honest fees and an answer when you message us.`,
+      p: `Efficient Group of Companies is a private consultancy in Dubai, working since 2010. We are not a government office, an employer or a sponsor. We are the PRO for companies across Dubai: new companies that need their files opened after <a href="/business-setup/">business setup</a>, and established companies that want renewals and staff visas handled without delay. If you need the workers too, see our <a href="/manpower-supplier-in-uae/">manpower supply service</a>. Decisions on every application are made by the authorities, and no PRO can promise an approval or a processing time. What we do promise is a complete, carefully checked application, honest fees and an answer when you message us.`,
     },
     {
       h: `Company PRO services: frequently asked questions`,
