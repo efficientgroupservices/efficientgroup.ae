@@ -44,6 +44,12 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         `Service: ${data.service}`,
         `Message: ${data.message}`,
       ].join('\n');
+      // A form enquiry opens WhatsApp from code, not from a link, so the listener in Analytics.tsx cannot see it: count it here.
+      (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'whatsapp_click', {
+        link_text: 'Enquiry form',
+        service: data.service,
+        page_path: window.location.pathname,
+      });
       window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       setState('sent');
       return;
